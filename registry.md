@@ -1,5 +1,5 @@
 # Equation Registry
-_Last updated: 2026-11-15_
+_Last updated: 2026-11-22_
 
 This is the canonical ranking registry for existing and newly derived equations.
 
