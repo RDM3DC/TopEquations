@@ -797,7 +797,7 @@ def build_index(repo_root: Path, docs: Path) -> None:
 
 <div class='panel' id='matrix-pi-research'>
   <h2>Latest research: Matrix Adaptive π</h2>
-  <p>Flagship v0.8, five gold-equation companion updates, 131 registry records reviewed and 112 passing local regression tests. Experimental results and correction holds are separate from ranked equations.</p>
+  <p>Flagship v0.9, five gold-equation companion updates, 131 registry records reviewed and 123 passing local regression tests. Experimental results and correction holds are separate from ranked equations.</p>
   <p><a class='btn' href='./matrix-pi-research.html'>Explore the latest research</a></p>
 </div>
 
