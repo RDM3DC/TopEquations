@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-04-18",
+  "lastUpdated": "2026-12-06",
   "entries": [
     {
       "submissionId": "sub-2026-02-24-mesh-synced-certificate-consistency",
@@ -3651,6 +3651,282 @@
           "artifactCompleteness": 4
         },
         "novelty": 27
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-06-matrix-adaptive-pi-jacobi-transport",
+      "submittedAt": "2026-12-06",
+      "submitter": "RDM3DC",
+      "status": "ready",
+      "name": "Matrix Adaptive Pi Jacobi Transport",
+      "equationLatex": "(s\\boldsymbol{\\Pi}_a)''=-\\mathbf R_{\\mathrm{opt}}(s\\boldsymbol{\\Pi}_a),\\qquad \\boldsymbol{\\Pi}_a=\\pi J/s",
+      "description": "Normalized transverse Jacobi propagation; ordinary Jacobi equation expressed in Adaptive Pi notation. Not a new gravity law.",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "assumptions": [
+        "Parallel orthonormal transverse frames; positive propagation parameter s.",
+        "J(0)=0 and J'(0)=I; symmetric optical tidal operator.",
+        "No claim of certified caustic detection."
+      ],
+      "evidence": [
+        "Flat and diagonal constant-tidal analytic controls; rotated and varying-tidal numerical regression cases: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_pi_bridge.py",
+        "Dimensional check: R has inverse parameter squared; Pi is dimensionless.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 80,
+        "heuristic_score": 80,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 17,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 25,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-06-adaptive-orientation-scale-shape-and-parity",
+      "submittedAt": "2026-12-06",
+      "submitter": "RDM3DC",
+      "status": "ready",
+      "name": "Adaptive Orientation Scale Shape and Parity",
+      "equationLatex": "\\boldsymbol{\\Pi}_a=\\pi\\rho_a\\mathbf O_a\\sqrt{\\boldsymbol{\\Sigma}_a},\\quad P_a=\\det\\mathbf O_a=\\operatorname{sgn}\\det\\boldsymbol{\\Pi}_a",
+      "description": "Retains orientation that the Gram matrix alone discards; conventional right polar decomposition with determinant-normalized shape, not a novel matrix theorem.",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "assumptions": [
+        "Invertible matrix in orthonormal transverse frames.",
+        "Consistent oriented input and output frames for parity.",
+        "Positive definite square root; relative singularity guard is not a caustic certificate."
+      ],
+      "evidence": [
+        "Reconstruction, frame-change, reflection and singularity regression tests: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_symbol_extension.py",
+        "All factors dimensionless; determinant-one shape verified by definition.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 82,
+        "heuristic_score": 82,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 17,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 27,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-06-adaptive-expansion-and-shear-rate",
+      "submittedAt": "2026-12-06",
+      "submitter": "RDM3DC",
+      "status": "ready",
+      "name": "Adaptive Expansion and Shear Rate",
+      "equationLatex": "L=\\boldsymbol{\\Pi}_a'\\boldsymbol{\\Pi}_a^{-1},\\quad H_a=\\frac{\\operatorname{tr}L}{m}=(\\log\\rho_a)',\\quad \\mathbf S_a=\\frac{L+L^T}{2}-H_a I",
+      "description": "Separates normalized expansion and symmetric shear from spin. Standard velocity-gradient identities; not a new physical law.",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "assumptions": [
+        "Differentiable invertible Pi in fixed or parallel orthonormal frames.",
+        "m is transverse dimension; prime uses a declared parameter.",
+        "Raw Jacobi expansion differs by 1/s."
+      ],
+      "evidence": [
+        "Isotropic expansion, shear-spin reconstruction and finite-difference log-scale checks: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_symbol_extension.py",
+        "Rate units are inverse propagation parameter.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 85,
+        "heuristic_score": 85,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 20,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 27,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-06-adaptive-memory-cost-recurrence",
+      "submittedAt": "2026-12-06",
+      "submitter": "RDM3DC",
+      "status": "ready",
+      "name": "Adaptive Memory Cost Recurrence",
+      "equationLatex": "\\mathcal C_a(I,\\epsilon)=\\min\\{B(I,\\epsilon),\\mathcal C_a(I_L,\\epsilon)+\\mathcal C_a(I_R,\\epsilon)+b_{\\mathrm{split}}\\}",
+      "description": "Dynamic programming on a fixed midpoint partition tree chooses the smaller feasible serialized byte cost. It is an optimizer over declared candidates, not a codec or a claim of beating Zstandard.",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "assumptions": [
+        "Leaf feasibility is determined at the stated reconstruction tolerance.",
+        "Charge split metadata and all relevant serialized bytes; shared global costs require explicit accounting.",
+        "Deterministic callback and fixed binary midpoint tree."
+      ],
+      "evidence": [
+        "Split preference, overhead reversal and infeasible encoding regression tests: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_symbol_extension.py",
+        "Dimensional check: every cost term is in bytes.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 76,
+        "heuristic_score": 76,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 17,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 21,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-06-adaptive-memory-uncertainty-hermite-bound",
+      "submittedAt": "2026-12-06",
+      "submitter": "RDM3DC",
+      "status": "ready",
+      "name": "Adaptive Memory Uncertainty Hermite Bound",
+      "equationLatex": "\\mathcal U_a(I)=\\frac{M_4h^4}{384}",
+      "description": "Classical cubic Hermite interpolation remainder used as a Curve Memory subdivision criterion. Not a newly discovered bound.",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "assumptions": [
+        "Exact endpoint values and first derivatives.",
+        "Uniform valid bound M4 on the fourth derivative norm across the interval.",
+        "Quantization, endpoint errors and floating point rounding require separate accounting."
+      ],
+      "evidence": [
+        "Quartic sharpness and factor-of-16 subdivision test: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_symbol_extension.py",
+        "Units: M4 times parameter width to the fourth power has the units of the interpolated quantity.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 74,
+        "heuristic_score": 74,
+        "scores": {
+          "tractability": 17,
+          "plausibility": 18,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 19,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-06-matrix-adaptive-pi-spatial-memory-metric",
+      "submittedAt": "2026-12-06",
+      "submitter": "RDM3DC",
+      "status": "ready",
+      "name": "Matrix Adaptive Pi Spatial Memory Metric",
+      "equationLatex": "g_a=e^{2u}\\operatorname{diag}(e^{2a},e^{-2a}),\\quad K=-e^{-2u}(e^{-2a}u_{xx}+e^{2a}u_{yy})",
+      "description": "Reduced ARP/Curve Memory/ACFN experiment: a smooth path-memory field modifies an explicitly declared material metric. Curvature is computed analytically; this is a modeling proposal, not reconstructed spacetime.",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "assumptions": [
+        "Two-dimensional nondimensional model; constant anisotropy a and smooth bounded u.",
+        "Metric is positive definite; not automatically a Jacobi or optical screen map.",
+        "Network energy comparisons do not include adaptation resource cost."
+      ],
+      "evidence": [
+        "Flat and anisotropic-flat controls, curvature finite differences, quadrature and conservation checks: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_pi_field.py",
+        "The route-reversal counterexample is preserved; no general efficiency claim.",
+        "Dimensional check: curvature has inverse coordinate length squared if physical lengths are restored."
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 73,
+        "heuristic_score": 73,
+        "scores": {
+          "tractability": 17,
+          "plausibility": 17,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 19,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
       }
     }
   ]
