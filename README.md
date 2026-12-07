@@ -14,6 +14,12 @@ Equations are ranked on a composite registry scale backed by a dual-layer review
 
 ---
 
+## Latest research — Matrix Adaptive π
+
+[Public research index](https://rdm3dc.github.io/TopEquations/matrix-pi-research.html) · [Full registry audit](research/matrix-pi-registry-audit-2026-12-06.md) · [Flagship v0.5](research/flagship_matrix_pi/MARGINAL_V05.md)
+
+All five gold equations have reviewed companions; the 131-record registry audit and v0.1–v0.5 prototypes are available for reproduction. The 81 focused local tests do not establish new physical laws or final promotion scores. Historical rankings and certificates are preserved.
+
 ## Live Site
 
 **[rdm3dc.github.io/TopEquations](https://rdm3dc.github.io/TopEquations/)**
