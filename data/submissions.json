@@ -3657,7 +3657,7 @@
       "submissionId": "sub-2026-12-06-matrix-adaptive-pi-jacobi-transport",
       "submittedAt": "2026-12-06",
       "submitter": "RDM3DC",
-      "status": "pending",
+      "status": "ready",
       "name": "Matrix Adaptive Pi Jacobi Transport",
       "equationLatex": "(s\\boldsymbol{\\Pi}_a)''=-\\mathbf R_{\\mathrm{opt}}(s\\boldsymbol{\\Pi}_a),\\qquad \\boldsymbol{\\Pi}_a=\\pi J/s",
       "description": "Normalized transverse Jacobi propagation; ordinary Jacobi equation expressed in Adaptive Pi notation. Not a new gravity law.",
@@ -3683,13 +3683,27 @@
         "path": ""
       },
       "duplicateWarnings": [],
-      "review": {}
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 80,
+        "heuristic_score": 80,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 17,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 25,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
     },
     {
       "submissionId": "sub-2026-12-06-adaptive-orientation-scale-shape-and-parity",
       "submittedAt": "2026-12-06",
       "submitter": "RDM3DC",
-      "status": "pending",
+      "status": "ready",
       "name": "Adaptive Orientation Scale Shape and Parity",
       "equationLatex": "\\boldsymbol{\\Pi}_a=\\pi\\rho_a\\mathbf O_a\\sqrt{\\boldsymbol{\\Sigma}_a},\\quad P_a=\\det\\mathbf O_a=\\operatorname{sgn}\\det\\boldsymbol{\\Pi}_a",
       "description": "Retains orientation that the Gram matrix alone discards; conventional right polar decomposition with determinant-normalized shape, not a novel matrix theorem.",
@@ -3715,13 +3729,27 @@
         "path": ""
       },
       "duplicateWarnings": [],
-      "review": {}
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 82,
+        "heuristic_score": 82,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 17,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 27,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
     },
     {
       "submissionId": "sub-2026-12-06-adaptive-expansion-and-shear-rate",
       "submittedAt": "2026-12-06",
       "submitter": "RDM3DC",
-      "status": "pending",
+      "status": "ready",
       "name": "Adaptive Expansion and Shear Rate",
       "equationLatex": "L=\\boldsymbol{\\Pi}_a'\\boldsymbol{\\Pi}_a^{-1},\\quad H_a=\\frac{\\operatorname{tr}L}{m}=(\\log\\rho_a)',\\quad \\mathbf S_a=\\frac{L+L^T}{2}-H_a I",
       "description": "Separates normalized expansion and symmetric shear from spin. Standard velocity-gradient identities; not a new physical law.",
@@ -3747,13 +3775,27 @@
         "path": ""
       },
       "duplicateWarnings": [],
-      "review": {}
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 85,
+        "heuristic_score": 85,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 20,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 27,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
     },
     {
       "submissionId": "sub-2026-12-06-adaptive-memory-cost-recurrence",
       "submittedAt": "2026-12-06",
       "submitter": "RDM3DC",
-      "status": "pending",
+      "status": "ready",
       "name": "Adaptive Memory Cost Recurrence",
       "equationLatex": "\\mathcal C_a(I,\\epsilon)=\\min\\{B(I,\\epsilon),\\mathcal C_a(I_L,\\epsilon)+\\mathcal C_a(I_R,\\epsilon)+b_{\\mathrm{split}}\\}",
       "description": "Dynamic programming on a fixed midpoint partition tree chooses the smaller feasible serialized byte cost. It is an optimizer over declared candidates, not a codec or a claim of beating Zstandard.",
@@ -3779,13 +3821,27 @@
         "path": ""
       },
       "duplicateWarnings": [],
-      "review": {}
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 76,
+        "heuristic_score": 76,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 17,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 21,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
     },
     {
       "submissionId": "sub-2026-12-06-adaptive-memory-uncertainty-hermite-bound",
       "submittedAt": "2026-12-06",
       "submitter": "RDM3DC",
-      "status": "pending",
+      "status": "ready",
       "name": "Adaptive Memory Uncertainty Hermite Bound",
       "equationLatex": "\\mathcal U_a(I)=\\frac{M_4h^4}{384}",
       "description": "Classical cubic Hermite interpolation remainder used as a Curve Memory subdivision criterion. Not a newly discovered bound.",
@@ -3811,13 +3867,27 @@
         "path": ""
       },
       "duplicateWarnings": [],
-      "review": {}
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 74,
+        "heuristic_score": 74,
+        "scores": {
+          "tractability": 17,
+          "plausibility": 18,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 19,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
     },
     {
       "submissionId": "sub-2026-12-06-matrix-adaptive-pi-spatial-memory-metric",
       "submittedAt": "2026-12-06",
       "submitter": "RDM3DC",
-      "status": "pending",
+      "status": "ready",
       "name": "Matrix Adaptive Pi Spatial Memory Metric",
       "equationLatex": "g_a=e^{2u}\\operatorname{diag}(e^{2a},e^{-2a}),\\quad K=-e^{-2u}(e^{-2a}u_{xx}+e^{2a}u_{yy})",
       "description": "Reduced ARP/Curve Memory/ACFN experiment: a smooth path-memory field modifies an explicitly declared material metric. Curvature is computed analytically; this is a modeling proposal, not reconstructed spacetime.",
@@ -3843,7 +3913,21 @@
         "path": ""
       },
       "duplicateWarnings": [],
-      "review": {}
+      "review": {
+        "date": "2026-12-06",
+        "equationId": "",
+        "score": 73,
+        "heuristic_score": 73,
+        "scores": {
+          "tractability": 17,
+          "plausibility": 17,
+          "validation": 16,
+          "artifactCompleteness": 4
+        },
+        "novelty": 19,
+        "method": "manual-transcription-of-heuristic-v2",
+        "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
     }
   ]
 }
