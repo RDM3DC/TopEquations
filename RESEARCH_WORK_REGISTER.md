@@ -8,6 +8,9 @@ Updated 2026-12-08. This file is the persistent coordination entry point for the
 - Mac v1.0: [draft PR #58](https://github.com/RDM3DC/TopEquations/pull/58), branch research/flagship-v10-mac, head 8c9155114cf831decf3100733271c6a340a5904e. Read [Mac handoff](https://github.com/RDM3DC/TopEquations/blob/research/flagship-v10-mac/MAC_RESEARCH_HANDOFF.md) and [results](https://github.com/RDM3DC/TopEquations/blob/research/flagship-v10-mac/research/flagship_matrix_pi/FLAGSHIP_V10_MAC_RESULTS.md). Mac receipt: 144 focused research tests passed, v0.9 replayed, integrated recovery 2/5 eligible, geometry-only 4/4 on smaller n=3/4 set, general capacity-only 2/4, integrated memory-disabled 2/5. Do not compare differing denominators as a matched effect. Memory signal very small; no measured memory advantage. All 20 integrated runs satisfy implemented stability checks. No physical self-healing or novel mathematics claim.
 - Cloud publication contract repair: [draft PR #59](https://github.com/RDM3DC/TopEquations/pull/59), branch fix/public-export-contract-20261208, head a2efb03a19d87e49040558f9efe9c79284c26981. Test-only change: old equality assertion omitted intentional highlightTier/isGold enrichment; check linkedEquationId and registry/leaderboard aliases. All 117 current public equation exports and 78 submission exports matched independently recomputed contract. Two isolated Python checks of the pinned publisher functions passed. Full repo pytest not run by cloud because direct git clone/network unavailable. Keep draft until full suite confirmed. Do not modify source registry to satisfy the stale test.
 
+- Mac follow-up: PR #58 at efa85890b130f57a00faed85fb586282f2dfaf89 reports 145 focused tests passed, 32 robustness cases, 19 eligible and 2/19 integrated recoveries. All 64 integrated runs passed implemented numerical invariant gates. Memory on/off still identical classifications. Geometry-only and general capacity controls have different eligible sets; not a fully paired superiority test. See the updated Mac handoff and robustness results on its branch.
+- C02: [draft PR #60](https://github.com/RDM3DC/TopEquations/pull/60), branch research/c02-gauge-invariant-memory, head 1239511b178564e7b2db624a9c27c90074721449. 11/11 new local tests passed, 96 paired gauge/plain cases, maximum gauge discrepancy 7.24e-16. Wilson-loop residual rejects pure gauge changes and detects specified local and flat-holonomy kicks; cannot recover compact 2pi aliases. Read its README and protocol. No integrated dynamics or gold changes; full repository suite not rerun.
+
 ## Assigned work (Mac is proposed next owner; assignment is not proof of a running task)
 
 | Work ID | Owner | Scope | Status |
@@ -15,7 +18,8 @@ Updated 2026-12-08. This file is the persistent coordination entry point for the
 | M10 | Mac | Review and retain v1.0 integration, results, environment receipt | Draft PR #58 |
 | M11 | Mac | Robustness and mechanism study of the integrated nonlinear law on fresh cases, in separate research files/branch | Proposed |
 | C01 | Cloud | Site publication regression contract and gold metadata protection | Draft PR #59; awaiting full test |
-| C02 | Cloud | Review gauge invariance of phase surprise and physical/topological coupling; design separate diagnostic, not competing dynamics implementation | Proposed |
+| C02 | Cloud | Compact Wilson-loop phase surprise, local EMA and separate torus holonomies | Draft PR #60; local tests passed |
+| C03 | Cloud/Mac coordinate | Gauge-consistent integration and matched memory ablation, distinct from C02 diagnostic | Proposed; claim before implementing |
 | L01 | Laptop | Engineering work outside this repo, optional cross-platform replay only after branch assignment | Unassigned |
 
 ## Mac next assignment
