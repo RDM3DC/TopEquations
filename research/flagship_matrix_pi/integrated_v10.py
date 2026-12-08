@@ -508,15 +508,18 @@ def fhs_plaquette_fluxes(H, q):
     return flux.ravel()
 
 
-def phase_program(step, n, damaged):
-    """Bounded deterministic external phase drive with one damage-correlated change."""
+def phase_program(step, n, damaged, dt=0.1, drive_scale=1.0):
+    """Bounded phase drive with a physical-time schedule and explicit scale."""
+    if not np.isfinite([dt, drive_scale]).all() or dt <= 0 or drive_scale < 0:
+        raise ValueError("phase-drive time step and scale must be finite and nonnegative")
     E = 2 * n * n
     idx = np.arange(E, dtype=float)
-    phase = 0.22 * np.sin(0.31 * step + 0.17 * idx)
-    if step >= 4:
-        phase = phase + 0.28 * np.asarray(damaged, dtype=float)
-    if step >= 11:
-        phase = phase - 0.12 * np.roll(np.asarray(damaged, dtype=float), 1)
+    normalized_step = step * (dt / 0.1)
+    phase = drive_scale * 0.22 * np.sin(0.31 * normalized_step + 0.17 * idx)
+    if normalized_step >= 4:
+        phase = phase + drive_scale * 0.28 * np.asarray(damaged, dtype=float)
+    if normalized_step >= 11:
+        phase = phase - drive_scale * 0.12 * np.roll(np.asarray(damaged, dtype=float), 1)
     if np.max(np.abs(phase)) > 0.9:
         raise RuntimeError("phase program exceeded declared positive-real cone")
     return phase
@@ -566,18 +569,58 @@ def damaged_health(n, seed, pattern, orientation=None):
     return h
 
 
+def _simulation_parameters(overrides=None):
+    p = dict(DEFAULT_PARAMETERS)
+    if overrides is not None:
+        if not isinstance(overrides, dict):
+            raise ValueError("parameter overrides must be a mapping")
+        unknown = set(overrides) - set(p)
+        if unknown:
+            raise ValueError(f"unknown constitutive parameters: {sorted(unknown)}")
+        p.update(overrides)
+    values = np.asarray(list(p.values()), dtype=float)
+    if (
+        not np.isfinite(values).all()
+        or p["alpha0"] < 0
+        or p["mu0"] <= 0
+        or not 0 <= p["kappa_psi"] <= 1
+        or p["xi"] < 0
+        or not 0 <= p["zeta"] < 1
+        or p["tau_memory"] <= 0
+        or p["alpha_shape"] < 0
+        or p["mu_shape"] <= 0
+        or p["shape_bound"] <= 0
+        or p["shape_step_cap"] <= 0
+        or not 0 < p["conductance_floor"] <= G0
+        or p["conductance_step_cap"] <= 0
+    ):
+        raise ValueError("constitutive parameters leave their bounded admissible ranges")
+    return p
+
+
 def simulate_integrated(
-    n, mass, seed, pattern, memory_enabled=True, steps=24, dt=0.1, orientation=None
+    n,
+    mass,
+    seed,
+    pattern,
+    memory_enabled=True,
+    steps=24,
+    dt=0.1,
+    orientation=None,
+    parameters=None,
+    drive_scale=1.0,
 ):
     """Run bounded ARP + adaptive ruler dynamics; Chern is a diagnostic, not a drive."""
+    p = _simulation_parameters(parameters)
     if (
-        not np.isfinite([mass, dt]).all()
+        not np.isfinite([mass, dt, drive_scale]).all()
         or mass >= 0
         or steps < 1
         or not np.isfinite(steps)
         or dt <= 0
+        or drive_scale < 0
     ):
-        raise ValueError("negative QWZ mass and positive finite integration settings required")
+        raise ValueError("negative mass and positive finite integration settings required")
     edges, axes = lattice_edges(n)
     E = len(edges)
     health = damaged_health(n, seed, pattern, orientation)
@@ -589,7 +632,7 @@ def simulate_integrated(
     G = np.full(E, G0 + 0j, dtype=complex)
     X = np.zeros((2, 2), dtype=float)
     memory = (
-        CurvePhaseMemory(n, DEFAULT_PARAMETERS["tau_memory"])
+        CurvePhaseMemory(n, p["tau_memory"])
         if memory_enabled
         else None
     )
@@ -597,7 +640,7 @@ def simulate_integrated(
         memory.store(np.angle(G))
     theta_previous = np.zeros(E, dtype=float)
     budget = E * G0
-    floor = DEFAULT_PARAMETERS["conductance_floor"] * G0
+    floor = p["conductance_floor"] * G0
     traces = []
     max_kcl = max_power_error = max_budget_error = max_shape_motion = 0.0
     max_g_motion = 0.0
@@ -623,7 +666,7 @@ def simulate_integrated(
         psi = psi_from_flux(flux, n, X)
         entropy = normalized_entropy(power)
         chi = chi_edge_periodic(n)
-        raw_theta = phase_program(step, n, damaged)
+        raw_theta = phase_program(step, n, damaged, dt=dt, drive_scale=drive_scale)
         theta = unwrap_phase(raw_theta, theta_previous)
         if np.max(np.abs(theta)) > THETA_MAX:
             raise ValueError("drive phase left the declared positive-real sector")
@@ -643,16 +686,17 @@ def simulate_integrated(
             chi,
             entropy,
             dt,
+            parameters=p,
         )
         G_next, g_motion = enforce_complex_budget(
             raw_G,
             G,
             budget,
             floor,
-            DEFAULT_PARAMETERS["conductance_step_cap"],
+            p["conductance_step_cap"],
         )
         X_next, x_motion = adaptive_shape_step(
-            X, shape_stimulus(power, axes), dt
+            X, shape_stimulus(power, axes), dt, parameters=p
         )
         if memory is not None:
             surprise, next_phase = memory.preview(np.angle(G_next))
@@ -678,7 +722,7 @@ def simulate_integrated(
             not np.isfinite(G).all()
             or not np.isfinite(X).all()
             or np.any(G.real <= 0)
-            or np.linalg.norm(X) > DEFAULT_PARAMETERS["shape_bound"] + 1e-10
+            or np.linalg.norm(X) > p["shape_bound"] + 1e-10
         ):
             raise RuntimeError("nonfinite or out-of-bound adaptive state")
         traces.append(
@@ -707,6 +751,8 @@ def simulate_integrated(
         "memory_enabled": bool(memory_enabled),
         "steps": int(steps),
         "dt": float(dt),
+        "drive_scale": float(drive_scale),
+        "constitutive_parameters": p,
         "initial_health": health.tolist(),
         "clean": {
             "chern": clean["chern"],
@@ -751,12 +797,12 @@ def simulate_integrated(
             "capacity_floor": floor,
             "max_budget_error": max_budget_error,
             "max_conductance_transfer": max_g_motion,
-            "conductance_transfer_cap": DEFAULT_PARAMETERS["conductance_step_cap"],
+            "conductance_transfer_cap": p["conductance_step_cap"],
             "min_real_conductance": min_real,
             "max_shape_norm": float(max(t["shape_norm"] for t in traces)),
-            "shape_bound": DEFAULT_PARAMETERS["shape_bound"],
+            "shape_bound": p["shape_bound"],
             "max_shape_step": max_shape_motion,
-            "shape_step_cap": DEFAULT_PARAMETERS["shape_step_cap"],
+            "shape_step_cap": p["shape_step_cap"],
             "max_kirchhoff_residual": max_kcl,
             "max_power_balance_error": max_power_error,
             "max_hermiticity_residual": max_hermiticity,
@@ -771,9 +817,9 @@ def simulate_integrated(
             "stability_passed": bool(
                 max_budget_error < 1e-9
                 and max_g_motion
-                <= DEFAULT_PARAMETERS["conductance_step_cap"] + 1e-12
+                <= p["conductance_step_cap"] + 1e-12
                 and max_shape_motion
-                <= DEFAULT_PARAMETERS["shape_step_cap"] + 1e-12
+                <= p["shape_step_cap"] + 1e-12
                 and min_real > 0
                 and max_hermiticity == 0.0
                 and max_kcl < 1e-10

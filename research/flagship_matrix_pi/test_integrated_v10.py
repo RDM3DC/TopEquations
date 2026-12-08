@@ -19,6 +19,7 @@ from integrated_v10 import (
     hermiticity_residual,
     lattice_edges,
     normalized_entropy,
+    phase_program,
     plaquette_fluxes,
     project_floor_budget,
     psi_from_flux,
@@ -257,6 +258,59 @@ class IntegratedV10Tests(unittest.TestCase):
             n, -1.7, 3043, "directional", steps=2, orientation="y"
         )
         self.assertEqual(result["orientation"], "y")
+
+    def test_phase_program_tracks_physical_time_across_time_steps(self):
+        damaged = np.tile([True, False, True], 6)
+        baseline = phase_program(4, 3, damaged, dt=0.1)
+        half_step = phase_program(8, 3, damaged, dt=0.05)
+        double_step = phase_program(2, 3, damaged, dt=0.2)
+        np.testing.assert_array_equal(baseline, half_step)
+        np.testing.assert_array_equal(baseline, double_step)
+        np.testing.assert_allclose(
+            phase_program(4, 3, damaged, dt=0.1, drive_scale=0.5),
+            0.5 * baseline,
+            atol=1e-15,
+        )
+
+    def test_constitutive_sensitivity_overrides_are_bounded_and_deterministic(self):
+        kwargs = {
+            "n": 3,
+            "mass": -1.7,
+            "seed": 3051,
+            "pattern": "directional",
+            "steps": 4,
+            "dt": 0.2,
+            "parameters": {"alpha0": 2.0, "conductance_step_cap": 0.1},
+            "drive_scale": 1.2,
+        }
+        a = simulate_integrated(**kwargs)
+        b = simulate_integrated(**kwargs)
+        self.assertEqual(a["final"], b["final"])
+        self.assertEqual(a["constitutive_parameters"]["alpha0"], 2.0)
+        self.assertEqual(a["drive_scale"], 1.2)
+        self.assertTrue(a["invariants"]["stability_passed"])
+        self.assertLessEqual(a["invariants"]["max_conductance_transfer"], 0.1 + 1e-12)
+
+    def test_default_parameter_override_matches_implicit_defaults(self):
+        args = (3, -1.7, 3052, "directional")
+        implicit = simulate_integrated(*args, steps=4)
+        explicit = simulate_integrated(
+            *args, steps=4, parameters=dict(DEFAULT_PARAMETERS)
+        )
+        self.assertEqual(implicit["final"], explicit["final"])
+        self.assertEqual(implicit["invariants"], explicit["invariants"])
+
+    def test_invalid_constitutive_sensitivity_values_are_rejected(self):
+        with self.assertRaises(ValueError):
+            simulate_integrated(
+                3, -1.7, 3053, "directional", steps=1,
+                parameters={"kappa_psi": 1.1}
+            )
+        with self.assertRaises(ValueError):
+            simulate_integrated(
+                3, -1.7, 3053, "directional", steps=1,
+                parameters={"unknown_rate": 1.0}
+            )
 
     def test_integrated_memory_and_disabled_controls_preserve_invariants(self):
         on = simulate_integrated(3, -1.7, 2041, "directional", True, steps=16)
