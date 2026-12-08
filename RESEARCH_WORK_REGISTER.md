@@ -11,6 +11,8 @@ Updated 2026-12-08. This file is the persistent coordination entry point for the
 - Mac follow-up: PR #58 at efa85890b130f57a00faed85fb586282f2dfaf89 reports 145 focused tests passed, 32 robustness cases, 19 eligible and 2/19 integrated recoveries. All 64 integrated runs passed implemented numerical invariant gates. Memory on/off still identical classifications. Geometry-only and general capacity controls have different eligible sets; not a fully paired superiority test. See the updated Mac handoff and robustness results on its branch.
 - C02: [draft PR #60](https://github.com/RDM3DC/TopEquations/pull/60), branch research/c02-gauge-invariant-memory, head 1239511b178564e7b2db624a9c27c90074721449. 11/11 new local tests passed, 96 paired gauge/plain cases, maximum gauge discrepancy 7.24e-16. Wilson-loop residual rejects pure gauge changes and detects specified local and flat-holonomy kicks; cannot recover compact 2pi aliases. Read its README and protocol. No integrated dynamics or gold changes; full repository suite not rerun.
 
+- C03: [draft PR #61](https://github.com/RDM3DC/TopEquations/pull/61), branch research/c03-integrated-loop-memory, head c798c3a17b40159394cb76da79d9e0206863992d, stacked on C02 PR #60. Independent reduced Mac-law reimplementation, not a replay of PR #58; 8 new tests passed, 96 matched trajectories on 12 eligible lattices. All memory arms and off recover 3/12. Local/global Wilson memory state discrepancy under observation rephasing <=3.33e-16, edge memory .001761. Recovery superiority failed; retain diagnostic only. Source hashes verified. Full repository suite and actual Mac integration pending.
+
 ## Assigned work (Mac is proposed next owner; assignment is not proof of a running task)
 
 | Work ID | Owner | Scope | Status |
@@ -19,7 +21,8 @@ Updated 2026-12-08. This file is the persistent coordination entry point for the
 | M11 | Mac | Robustness and mechanism study of the integrated nonlinear law on fresh cases, in separate research files/branch | Proposed |
 | C01 | Cloud | Site publication regression contract and gold metadata protection | Draft PR #59; awaiting full test |
 | C02 | Cloud | Compact Wilson-loop phase surprise, local EMA and separate torus holonomies | Draft PR #60; local tests passed |
-| C03 | Cloud/Mac coordinate | Gauge-consistent integration and matched memory ablation, distinct from C02 diagnostic | Proposed; claim before implementing |
+| C03 | Cloud | Reduced four-policy loop-memory experiment under observation rephasing | Draft PR #61; 8 tests passed, recovery superiority failed |
+| C04 | Cloud/Mac coordinate | Separate slip-gate attenuation study and topology-aware control; coordinate with M11 | Proposed |
 | L01 | Laptop | Engineering work outside this repo, optional cross-platform replay only after branch assignment | Unassigned |
 
 ## Mac next assignment
