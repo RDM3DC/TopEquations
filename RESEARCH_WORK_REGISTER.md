@@ -13,6 +13,8 @@ Updated 2026-12-08. This file is the persistent coordination entry point for the
 
 - C03: [draft PR #61](https://github.com/RDM3DC/TopEquations/pull/61), branch research/c03-integrated-loop-memory, head c798c3a17b40159394cb76da79d9e0206863992d, stacked on C02 PR #60. Independent reduced Mac-law reimplementation, not a replay of PR #58; 8 new tests passed, 96 matched trajectories on 12 eligible lattices. All memory arms and off recover 3/12. Local/global Wilson memory state discrepancy under observation rephasing <=3.33e-16, edge memory .001761. Recovery superiority failed; retain diagnostic only. Source hashes verified. Full repository suite and actual Mac integration pending.
 
+- C04: [draft PR #62](https://github.com/RDM3DC/TopEquations/pull/62), branch research/c04-slip-sensitivity, head 242e8c6b62697c85e62944937a2ec4efb05af6d6, stacked on PR #61. 76 trajectories, 15/15 focused tests including 7 new. Unit-gate memory increases nominal peak signal ~232.5x but all six policies recover the same 3/12; both recovery hypotheses failed. Target-aware controller narrows trivial gaps without extra recoveries. Four observation-rephasing controls agree to 8.88e-16. No Mac source or gold changes. Full repository suite pending.
+
 ## Assigned work (Mac is proposed next owner; assignment is not proof of a running task)
 
 | Work ID | Owner | Scope | Status |
@@ -22,7 +24,8 @@ Updated 2026-12-08. This file is the persistent coordination entry point for the
 | C01 | Cloud | Site publication regression contract and gold metadata protection | Draft PR #59; awaiting full test |
 | C02 | Cloud | Compact Wilson-loop phase surprise, local EMA and separate torus holonomies | Draft PR #60; local tests passed |
 | C03 | Cloud | Reduced four-policy loop-memory experiment under observation rephasing | Draft PR #61; 8 tests passed, recovery superiority failed |
-| C04 | Cloud/Mac coordinate | Separate slip-gate attenuation study and topology-aware control; coordinate with M11 | Proposed |
+| C04 | Cloud | Slip-gate ablation and topology-aware shape search | Draft PR #62; 15 tests passed, both recovery criteria failed |
+| C05 | Cloud/Mac coordinate | Matched feasible endpoint reachability, phase margin and geometry-only control; claim before implementing | Proposed |
 | L01 | Laptop | Engineering work outside this repo, optional cross-platform replay only after branch assignment | Unassigned |
 
 ## Mac next assignment
