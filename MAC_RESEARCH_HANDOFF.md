@@ -78,7 +78,7 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q research/flagship_matrix_pi
 .venv/bin/ruff check research/flagship_matrix_pi/integrated_v10.py research/flagship_matrix_pi/benchmark_v10.py research/flagship_matrix_pi/test_integrated_v10.py
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q
 mkdir -p work
-/usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/benchmark_v10.py > work/flagship-v10-rerun.json 2> work/flagship-v10-time.txt
+OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/benchmark_v10.py > work/flagship-v10-rerun.json 2> work/flagship-v10-time.txt
 ```
 
 The last command uses fresh fixed seeds in `benchmark_v10.py`; it does not overwrite the committed `v10_results.json`. To reproduce the checked-in timing format, run with `OPENBLAS_NUM_THREADS=1` set before `/usr/bin/time`.
