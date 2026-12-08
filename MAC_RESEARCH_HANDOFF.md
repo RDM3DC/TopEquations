@@ -37,11 +37,11 @@ The model is a bounded synthetic finite-lattice computation. It does not establi
 
 ## Branch and publication state
 
-Local branch: `research/flagship-v10-mac`. Base: `origin/main` at `d966eb7665d25724a23e84b37805fd89a8284935`. At this handoff revision, local implementation and receipts are ready for commit and GitHub publication. `gh auth status` reports no CLI login; use the connected GitHub app if pushing through the CLI is unavailable. Update this section and the output copy after the draft PR is created.
+Local and remote branch: `research/flagship-v10-mac`. Base: `origin/main` at `d966eb7665d25724a23e84b37805fd89a8284935`. Draft PR #58 is open at https://github.com/RDM3DC/TopEquations/pull/58. The GitHub CLI push was unavailable because `gh auth status` reports no CLI login, so the connected GitHub app published the branch. Its tree is byte-identical to the local branch tree; the local commit ID and GitHub-created commit ID differ because the GitHub app created the remote commit. For a fresh checkout, resume from the remote branch shown in the exact commands below.
 
 ## Unfinished work
 
-1. Commit and publish this branch, then create a draft PR for review.
+1. Review draft PR #58 and continue the expanded robustness study; no merge or ranking change has been requested.
 2. Investigate the existing site publication equality failure in a separate, clearly scoped change if needed.
 3. Expand the benchmark to more independently chosen damage seeds/orientations, masses nearer and farther from transitions, and larger lattices within RAM limits. Predefine eligibility and retain every trial.
 4. Evaluate sensitivity to constitutive constants, phase drive, time step, projection frequency, and a justified non-periodic boundary model. The present bounded projections and drive are assumptions, not consequences of the registry equation.
