@@ -19,6 +19,7 @@ The dedicated local branch is `research/flagship-v10-mac`, based on `origin/main
 - Robustness output and resource receipts are in `research/flagship_matrix_pi/benchmarks/flagship_v10_mac/`; protocol and analysis are in `FLAGSHIP_V10_ROBUSTNESS_PROTOCOL.md` and `FLAGSHIP_V10_ROBUSTNESS_RESULTS.md`.
 - Added a fixed one-factor sensitivity protocol and runner. The 105-trajectory sweep replayed all five selected baselines exactly. At the tested endpoints, recovery remained 2/5 for `alpha0`, `mu0`, `kappa_psi`, `xi`, `tau_memory`, phase-drive scale, shape-step cap, and `dt`; `alpha_shape=0.4` and both tested conductance-transfer cap endpoints reduced recovery to 0/5. All variants passed configured stability gates. Protocol, results, raw traces and resource receipt are checked in; projection still runs each integration step.
 - Added a predeclared 3x3 interaction sweep of `alpha_shape` and conductance transfer cap on the same five cases. All 45 trajectories were eligible and stable. The combination `alpha_shape=0.4`, cap=0.10 S/step restored both prior n=4 recoveries although each setting alone had yielded 0/5; all 25 baseline/one-factor overlap checks matched exactly across clean, damaged and final Chern labels, fine-grid endpoint gap and capacity. Results remain limited to these selected cases.
+- Repeated that factor pattern on ten fresh deterministic seeds using a 2x2 grid. Eight of ten cases were eligible (two remained ineligible in every cell); all 40 trajectories passed stability gates. The four fresh eligible n=4 x-weak seeds recovered at baseline and joint settings, but neither single-factor setting recovered them. This meets the predeclared joint-vs-single replication criterion on new seeds. One eligible n=6 control recovered in all four cells; other eligible controls did not recover. The cohort and every trial are recorded.
 - Updated the research links in the root README; no score or gold ranking changes were made. Added dated notes at `submissions/2026-12-07.md` and `submissions/2026-12-08.md`.
 - The default-suite site JSON assertion failure is now being handled separately in draft PR #59; that change was not merged during this study.
 
@@ -34,14 +35,16 @@ The 105-trajectory constitutive sensitivity follow-up selected five prior eligib
 
 The paired 3x3 interaction sweep was then run on the same five cases. It found 2/5 recoveries at the low shape response and high transfer cap together, compared with 0/5 for either one-factor setting by itself. Both recovered cases are the prior n=4, m=-1.70 x-weak fixtures; the three control fixtures remained nonrecoveries. All 45 trajectories were eligible and passed the configured stability gates. The shared center and one-factor cells replayed exactly on all three Chern labels, fine-grid endpoint gap and capacity. The result does not establish generality beyond this fixed grid and fixture set. See `FLAGSHIP_V10_INTERACTION_RESULTS.md` and `benchmarks/flagship_v10_mac/v10_interaction_results.json`.
 
+A new-seed 2x2 follow-up then tested the same joint and single-factor cells on ten seeds not present in earlier v1.0 outputs. Eight cases were eligible and all were kept; all 40 trajectories were stable. Four eligible fresh n=4 x-weak cases recovered at baseline and the joint cell, but not at either one-factor cell, meeting the stated repeat criterion. A fresh n=6 eligible control recovered in all four settings. These data support a repeated fixture-level interaction pattern, not a general or physical recovery law. See `FLAGSHIP_V10_FRESH_INTERACTION_RESULTS.md` and `benchmarks/flagship_v10_mac/v10_fresh_interaction_results.json`.
+
 All 64 integrated trajectories passed the implemented invariants. Maximum conductance-budget residual was 2.85e-14 S; minimum real conductance was 0.79185 S against a 0.15 S floor; KCL residual was at most 2.83e-15 A; power residual at most 1.34e-15 W; Hamiltonian Hermiticity residual was zero. The 32-case run took 114.63 s and peaked at 489,570,304 bytes RSS. Full state and per-case timing data are in the benchmark JSON.
 
 Validation completed:
 
-- `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q research/flagship_matrix_pi research/test_matrix_pi_revalidation.py`: 153 passed in 8.91 s after the interaction runner and replay checks were added.
+- `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q research/flagship_matrix_pi research/test_matrix_pi_revalidation.py`: 156 passed in 9.54 s after the fresh-seed follow-up was added.
 - `.venv/bin/python -m unittest -v test_integrated_v10` from `research/flagship_matrix_pi`: 22 passed.
 - `.venv/bin/python -m unittest -v test_recovery` from `research/flagship_matrix_pi`: 11 passed.
-- `.venv/bin/ruff check research/flagship_matrix_pi/integrated_v10.py research/flagship_matrix_pi/sensitivity_v10.py research/flagship_matrix_pi/interaction_v10.py research/flagship_matrix_pi/test_interaction_v10.py research/flagship_matrix_pi/test_integrated_v10.py`: passed.
+- `.venv/bin/ruff check research/flagship_matrix_pi/integrated_v10.py research/flagship_matrix_pi/sensitivity_v10.py research/flagship_matrix_pi/interaction_v10.py research/flagship_matrix_pi/test_interaction_v10.py research/flagship_matrix_pi/interaction_v10_fresh.py research/flagship_matrix_pi/test_interaction_v10_fresh.py research/flagship_matrix_pi/test_integrated_v10.py`: passed.
 - `git diff --check`: passed.
 - Default root `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q` on the baseline revision: 3 passed, 1 failed at `tests/test_pipeline.py::test_site_build_smoke_and_leaderboard_consistency`, on exact published-vs-generated JSON equality. PR #59 is a separate draft test-contract fix; it was not part of this research branch and had not merged at this update.
 
@@ -55,7 +58,7 @@ Local and remote branch: `research/flagship-v10-mac`. Base: `origin/main` at `d9
 
 1. Review draft PR #58 when feedback arrives; do not merge or change rankings without the user's direction.
 2. Track PR #59 separately; avoid duplicating its site-test work.
-3. Recheck the observed shape/cap interaction on fresh seeds and additional eligible cases; define and validate a justified non-periodic boundary model. The present bounded projections and drive are assumptions, not consequences of the registry equation.
+3. Expand the fresh-seed interaction check to more damage patterns and mass parameters; define and validate a justified non-periodic boundary model. The present bounded projections and drive are assumptions, not consequences of the registry equation.
 4. Consider stronger independent gap/Chern certification and disclose any failures. Do not claim physical self-healing or novelty without sufficient evidence.
 
 ## Exact commands to resume
@@ -93,6 +96,7 @@ OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matri
 OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/benchmark_v10_robustness.py > work/v10-robustness-rerun.json 2> work/v10-robustness-time.txt
 OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/sensitivity_v10.py > work/v10-sensitivity-rerun.json 2> work/v10-sensitivity-time.txt
 OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/interaction_v10.py > work/v10-interaction-rerun.json 2> work/v10-interaction-time.txt
+OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/interaction_v10_fresh.py > work/v10-fresh-interaction-rerun.json 2> work/v10-fresh-interaction-time.txt
 ```
 
 The last command uses fresh fixed seeds in `benchmark_v10.py`; it does not overwrite the committed `v10_results.json`. To reproduce the checked-in timing format, run with `OPENBLAS_NUM_THREADS=1` set before `/usr/bin/time`.
