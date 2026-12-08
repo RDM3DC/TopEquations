@@ -238,6 +238,26 @@ class IntegratedV10Tests(unittest.TestCase):
         self.assertFalse(np.array_equal(a, c))
         self.assertGreater(float(a.min()), 0)
 
+    def test_damage_orientation_and_cluster_fixtures(self):
+        n = 4
+        edges, axes = lattice_edges(n)
+        weak_x = damaged_health(n, 3041, "directional", "x")
+        weak_y = damaged_health(n, 3041, "directional", "y")
+        self.assertEqual(int(np.sum((weak_x < 0.9) & (axes == 0))), n * n)
+        self.assertEqual(int(np.sum((weak_x < 0.9) & (axes == 1))), 0)
+        self.assertEqual(int(np.sum((weak_y < 0.9) & (axes == 1))), n * n)
+        self.assertEqual(int(np.sum((weak_y < 0.9) & (axes == 0))), 0)
+        clustered = damaged_health(n, 3042, "clustered")
+        clustered_again = damaged_health(n, 3042, "clustered")
+        scattered = damaged_health(n, 3042, "scattered")
+        np.testing.assert_array_equal(clustered, clustered_again)
+        self.assertEqual(int(np.sum(clustered < 0.9)), max(4, len(edges) // 5))
+        self.assertFalse(np.array_equal(clustered, scattered))
+        result = simulate_integrated(
+            n, -1.7, 3043, "directional", steps=2, orientation="y"
+        )
+        self.assertEqual(result["orientation"], "y")
+
     def test_integrated_memory_and_disabled_controls_preserve_invariants(self):
         on = simulate_integrated(3, -1.7, 2041, "directional", True, steps=16)
         off = simulate_integrated(3, -1.7, 2041, "directional", False, steps=16)

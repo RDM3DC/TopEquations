@@ -16,9 +16,9 @@ Equations are ranked on a composite registry scale backed by a dual-layer review
 
 ## Latest research — Matrix Adaptive π
 
-[Public research index](https://rdm3dc.github.io/TopEquations/matrix-pi-research.html) · [Full registry audit](research/matrix-pi-registry-audit-2026-12-06.md) · [Flagship v0.5](research/flagship_matrix_pi/MARGINAL_V05.md) · [Flagship v0.6](research/flagship_matrix_pi/GUARDED_V06.md) · [Flagship v0.7](research/flagship_matrix_pi/ANTICIPATORY_V07.md) · [Flagship v0.8](research/flagship_matrix_pi/TOPOLOGICAL_V08.md) · [Flagship v0.9](research/flagship_matrix_pi/RECOVERY_V09.md) · [Flagship v1.0 model](research/flagship_matrix_pi/FLAGSHIP_V10_MAC.md) · [Flagship v1.0 results](research/flagship_matrix_pi/FLAGSHIP_V10_MAC_RESULTS.md)
+[Public research index](https://rdm3dc.github.io/TopEquations/matrix-pi-research.html) · [Full registry audit](research/matrix-pi-registry-audit-2026-12-06.md) · [Flagship v0.5](research/flagship_matrix_pi/MARGINAL_V05.md) · [Flagship v0.6](research/flagship_matrix_pi/GUARDED_V06.md) · [Flagship v0.7](research/flagship_matrix_pi/ANTICIPATORY_V07.md) · [Flagship v0.8](research/flagship_matrix_pi/TOPOLOGICAL_V08.md) · [Flagship v0.9](research/flagship_matrix_pi/RECOVERY_V09.md) · [Flagship v1.0 model](research/flagship_matrix_pi/FLAGSHIP_V10_MAC.md) · [Flagship v1.0 results](research/flagship_matrix_pi/FLAGSHIP_V10_MAC_RESULTS.md) · [Flagship v1.0 robustness protocol](research/flagship_matrix_pi/FLAGSHIP_V10_ROBUSTNESS_PROTOCOL.md) · [Flagship v1.0 robustness results](research/flagship_matrix_pi/FLAGSHIP_V10_ROBUSTNESS_RESULTS.md)
 
-All five gold equations have reviewed companions; the 131-record registry audit and v0.1–v1.0 prototypes are available for reproduction. The focused research suite has 144 passing tests on this branch. These computational prototypes do not establish new physical laws or final promotion scores. Historical rankings and certificates are preserved.
+All five gold equations have reviewed companions; the 131-record registry audit and v0.1–v1.0 prototypes are available for reproduction. The focused research suite has 145 passing tests on this branch. These computational prototypes do not establish new physical laws or final promotion scores. Historical rankings and certificates are preserved.
 
 ## Live Site
 

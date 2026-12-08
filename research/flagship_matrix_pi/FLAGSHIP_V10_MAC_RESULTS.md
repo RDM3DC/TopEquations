@@ -89,6 +89,10 @@ builder, and source data involved are unchanged from main on this branch.
 This site-pipeline failure is retained here and is not counted as part of the
 focused research suite.
 
+On 2026-12-08, a separate draft [PR #59](https://github.com/RDM3DC/TopEquations/pull/59)
+was opened to revise the stale site-export equality test without changing the
+v1.0 model. It had not merged at the time of the robustness follow-up.
+
 ## Interpretation
 
 The bounded model couples circuit currents, complex conductance, the matrix

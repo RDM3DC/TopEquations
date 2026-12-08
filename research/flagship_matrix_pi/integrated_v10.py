@@ -522,24 +522,53 @@ def phase_program(step, n, damaged):
     return phase
 
 
-def damaged_health(n, seed, pattern):
-    """Fresh deterministic exogenous damage; all returned health values are positive."""
+def damaged_health(n, seed, pattern, orientation=None):
+    """Fresh deterministic damage with optional axis orientation.
+
+    Directional damage weakens every bond on one axis. Scattered and clustered
+    damage are spatially isotropic and ignore orientation.
+    """
     edges, axes = lattice_edges(n)
     rng = np.random.default_rng(seed)
     if pattern == "directional":
+        orientation = "x" if orientation is None else orientation
+        if orientation not in ("x", "y"):
+            raise ValueError("directional orientation must be x or y")
         h = np.ones(len(edges), dtype=float)
-        h[axes == 0] = rng.uniform(0.45, 0.60, int(np.sum(axes == 0)))
-        h[axes == 1] = rng.uniform(0.95, 1.00, int(np.sum(axes == 1)))
+        weak_axis = 0 if orientation == "x" else 1
+        h[axes == weak_axis] = rng.uniform(
+            0.45, 0.60, int(np.sum(axes == weak_axis))
+        )
+        h[axes != weak_axis] = rng.uniform(
+            0.95, 1.00, int(np.sum(axes != weak_axis))
+        )
     elif pattern == "scattered":
+        if orientation not in (None, "isotropic"):
+            raise ValueError("scattered damage is isotropic")
         h = np.ones(len(edges), dtype=float)
         damaged = rng.choice(len(edges), size=max(4, len(edges) // 5), replace=False)
         h[damaged] = rng.uniform(0.35, 0.62, len(damaged))
+    elif pattern == "clustered":
+        if orientation not in (None, "isotropic"):
+            raise ValueError("clustered damage is isotropic")
+        h = np.ones(len(edges), dtype=float)
+        center = rng.integers(0, n, size=2)
+        sources = np.asarray([edge[0] for edge in edges], dtype=int)
+        xy = np.column_stack((sources % n, sources // n))
+        distance = np.abs(xy - center)
+        distance = np.minimum(distance, n - distance).sum(axis=1)
+        tie_break = rng.uniform(0.0, 0.01, len(edges))
+        count = max(4, len(edges) // 5)
+        damaged = np.argsort(distance + tie_break, kind="stable")[:count]
+        h[damaged] = rng.uniform(0.35, 0.62, len(damaged))
     else:
-        raise ValueError("pattern must be directional or scattered")
+        raise ValueError("pattern must be directional, scattered, or clustered")
     return h
 
 
-def simulate_integrated(n, mass, seed, pattern, memory_enabled=True, steps=24, dt=0.1):
+def simulate_integrated(
+    n, mass, seed, pattern, memory_enabled=True, steps=24, dt=0.1, orientation=None
+):
     """Run bounded ARP + adaptive ruler dynamics; Chern is a diagnostic, not a drive."""
     if (
         not np.isfinite([mass, dt]).all()
@@ -551,7 +580,11 @@ def simulate_integrated(n, mass, seed, pattern, memory_enabled=True, steps=24, d
         raise ValueError("negative QWZ mass and positive finite integration settings required")
     edges, axes = lattice_edges(n)
     E = len(edges)
-    health = damaged_health(n, seed, pattern)
+    health = damaged_health(n, seed, pattern, orientation)
+    if pattern == "directional":
+        orientation = "x" if orientation is None else orientation
+    else:
+        orientation = "isotropic"
     damaged = health < 0.9
     G = np.full(E, G0 + 0j, dtype=complex)
     X = np.zeros((2, 2), dtype=float)
@@ -670,6 +703,7 @@ def simulate_integrated(n, mass, seed, pattern, memory_enabled=True, steps=24, d
         "mass": float(mass),
         "seed": int(seed),
         "pattern": pattern,
+        "orientation": orientation,
         "memory_enabled": bool(memory_enabled),
         "steps": int(steps),
         "dt": float(dt),

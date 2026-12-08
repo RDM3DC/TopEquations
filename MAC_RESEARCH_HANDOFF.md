@@ -1,6 +1,6 @@
 # Mac Research Handoff — Adaptive Mathematics Flagship v1.0
 
-Updated: 2026-12-07 (America/Los_Angeles)
+Updated: 2026-12-08 (America/Los_Angeles)
 
 ## Project context restored
 
@@ -15,37 +15,42 @@ The dedicated local branch is `research/flagship-v10-mac`, based on `origin/main
 - Reproduced v0.9 from unchanged main sources. The focused suite passed 123/123; the v0.9 unittest module passed 11/11. The historical target-Chern joint and ordinary-metric joint arms each recovered 12/12; static, gap-only and capacity-only arms recovered 0/12. Raw output and a post-run certificate are in `research/flagship_matrix_pi/benchmarks/flagship_v10_mac/`.
 - Added `research/flagship_matrix_pi/integrated_v10.py`, `test_integrated_v10.py`, and `benchmark_v10.py`. The unchanged registered complex-conductance ODE and surprise-memory companion are quoted in `FLAGSHIP_V10_MAC.md`; all new mappings and constraints are declared there. Conductance is `Re(Gtilde)`, hopping magnitude uses that real part and the ruler length, hopping phase is `arg(Gtilde)`, and the externally driven `theta_R` remains distinct. The QWZ Hamiltonian builds reverse bonds as adjoints. Circuit current uses grounded KCL. Capacity, shape movement, phase-drive and memory bounds are explicit.
 - Added a deterministic comparison with static damage, geometry-only and conventional tensor geometry, general capacity-only, integrated dynamics, and integrated dynamics with memory disabled. All cases, including ineligible cases, are retained in `v10_results.json`.
-- Updated the research links in the root README; no score or gold ranking changes were made. Added the dated note at `submissions/2026-12-07.md`.
+- Added y-weak and clustered fixtures plus a predeclared 32-case robustness study spanning `n=3..7` and masses `-1.90..-1.10`. It retains all cases, including 10 scattered/clustered cases and 3 mass-edge cases that were ineligible for recovery.
+- Robustness output and resource receipts are in `research/flagship_matrix_pi/benchmarks/flagship_v10_mac/`; protocol and analysis are in `FLAGSHIP_V10_ROBUSTNESS_PROTOCOL.md` and `FLAGSHIP_V10_ROBUSTNESS_RESULTS.md`.
+- Updated the research links in the root README; no score or gold ranking changes were made. Added dated notes at `submissions/2026-12-07.md` and `submissions/2026-12-08.md`.
+- The default-suite site JSON assertion failure is now being handled separately in draft PR #59; that change was not merged during this study.
 
 ## Results and checks
 
-The v0.9 reproduction and v1.0 results, including limitations, appear in `research/flagship_matrix_pi/FLAGSHIP_V10_MAC_RESULTS.md`.
+The v0.9 reproduction and original ten-case v1.0 results, including limitations, appear in `research/flagship_matrix_pi/FLAGSHIP_V10_MAC_RESULTS.md`.
 
 Fresh v1.0 protocol: ten deterministic cases on 3x3, 4x4 and 5x5 lattices, masses -1.70 and -1.50, directional and scattered damage, with 9x9/15x15 twist classifications. Five cases were recovery-eligible. The integrated law recovered 2/5; geometry-only recovered 4/4 of its eligible n=3/n=4 controls; general capacity-only recovered 2/4; static recovered 0/5. Matrix-ruler and conventional tensor geometry agreed. Memory on/off had identical classifications and no measurable gap benefit. The prior v0.9 12/12 result is a separate historical fixture, not a paired comparison.
 
-All 20 integrated runs passed the implemented numerical stability/invariant gates. Maximum conductance budget residual was 1.42e-14 S; minimum real conductance was 0.824 S against a 0.15 S floor; KCL residual was at most 7.92e-16 A; power residual at most 4.45e-16 W; Hamiltonian Hermiticity residual was zero. The v1.0 run took 13.21 s and peaked at 210,010,112 bytes RSS. Full state and per-case timing data are in the benchmark JSON.
+The 32-case follow-up had 19 eligible cases. Integrated dynamics recovered 2/19, both x-weak n=4, m=-1.70 cases. It recovered none at n=3,5,6,7, none of the eligible y-weak cases, and none at m=-1.90. Scattered and clustered damage retained C=-1 in all ten fixtures, so they were ineligible. The geometry-only and conventional tensor target-Chern controls recovered 4/4 of their eligible n=3/n=4 cases; general capacity-only recovered 2/4. The two geometry forms matched exactly. Memory on/off had identical Chern classifications and no measurable gap benefit.
+
+All 64 integrated trajectories passed the implemented invariants. Maximum conductance-budget residual was 2.85e-14 S; minimum real conductance was 0.79185 S against a 0.15 S floor; KCL residual was at most 2.83e-15 A; power residual at most 1.34e-15 W; Hamiltonian Hermiticity residual was zero. The 32-case run took 114.63 s and peaked at 489,570,304 bytes RSS. Full state and per-case timing data are in the benchmark JSON.
 
 Validation completed:
 
-- `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q research/flagship_matrix_pi research/test_matrix_pi_revalidation.py`: 144 passed.
+- `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q research/flagship_matrix_pi research/test_matrix_pi_revalidation.py`: 145 passed in 9.66 s.
+- `.venv/bin/python -m unittest -v test_integrated_v10` from `research/flagship_matrix_pi`: 22 passed.
 - `.venv/bin/python -m unittest -v test_recovery` from `research/flagship_matrix_pi`: 11 passed.
 - `.venv/bin/ruff check research/flagship_matrix_pi/integrated_v10.py research/flagship_matrix_pi/benchmark_v10.py research/flagship_matrix_pi/test_integrated_v10.py`: passed.
 - `git diff --check`: passed.
-- Default root `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q`: 3 passed, 1 failed at `tests/test_pipeline.py::test_site_build_smoke_and_leaderboard_consistency`, on exact published-vs-generated JSON equality. The failing test and site/leaderboard builder files are unchanged from main. Preserve this as a repository pipeline issue; it is not counted as a research test pass.
+- Default root `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q` on the baseline revision: 3 passed, 1 failed at `tests/test_pipeline.py::test_site_build_smoke_and_leaderboard_consistency`, on exact published-vs-generated JSON equality. PR #59 is a separate draft test-contract fix; it was not part of this research branch and had not merged at this update.
 
 The model is a bounded synthetic finite-lattice computation. It does not establish mathematical novelty, continuum gap certification, real-material transport, physical self-healing, or a measurable benefit from phase memory. Periodic boundaries set the registered edge term to zero, so nonzero physical boundary behavior is untested. Do not promote rankings or gold labels from these results.
 
 ## Branch and publication state
 
-Local and remote branch: `research/flagship-v10-mac`. Base: `origin/main` at `d966eb7665d25724a23e84b37805fd89a8284935`. Draft PR #58 is open at https://github.com/RDM3DC/TopEquations/pull/58. The GitHub CLI push was unavailable because `gh auth status` reports no CLI login, so the connected GitHub app published the branch. Its tree is byte-identical to the local branch tree; the local commit ID and GitHub-created commit ID differ because the GitHub app created the remote commit. For a fresh checkout, resume from the remote branch shown in the exact commands below.
+Local and remote branch: `research/flagship-v10-mac`. Base: `origin/main` at `d966eb7665d25724a23e84b37805fd89a8284935`. Draft PR #58 is open at https://github.com/RDM3DC/TopEquations/pull/58; it had no review comments or threads when checked on 2026-12-08. PR #59 is an independent draft for the site-export test failure. The GitHub CLI push was unavailable because `gh auth status` reports no CLI login, so the connected GitHub app published branch updates. The latest remote and local trees match; commit IDs differ because the GitHub app created the remote commit. For a fresh checkout, resume from the remote branch shown in the exact commands below.
 
 ## Unfinished work
 
-1. Review draft PR #58 and continue the expanded robustness study; no merge or ranking change has been requested.
-2. Investigate the existing site publication equality failure in a separate, clearly scoped change if needed.
-3. Expand the benchmark to more independently chosen damage seeds/orientations, masses nearer and farther from transitions, and larger lattices within RAM limits. Predefine eligibility and retain every trial.
-4. Evaluate sensitivity to constitutive constants, phase drive, time step, projection frequency, and a justified non-periodic boundary model. The present bounded projections and drive are assumptions, not consequences of the registry equation.
-5. Consider stronger independent gap/Chern certification and disclose any failures. Do not claim physical self-healing or novelty without sufficient evidence.
+1. Review draft PR #58 when feedback arrives; do not merge or change rankings without the user's direction.
+2. Track PR #59 separately; avoid duplicating its site-test work.
+3. Evaluate sensitivity to constitutive constants, phase drive, time step and projection frequency, then define a justified non-periodic boundary model. The present bounded projections and drive are assumptions, not consequences of the registry equation.
+4. Consider stronger independent gap/Chern certification and disclose any failures. Do not claim physical self-healing or novelty without sufficient evidence.
 
 ## Exact commands to resume
 
@@ -79,6 +84,7 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q research/flagship_matrix_pi
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q
 mkdir -p work
 OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/benchmark_v10.py > work/flagship-v10-rerun.json 2> work/flagship-v10-time.txt
+OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/benchmark_v10_robustness.py > work/v10-robustness-rerun.json 2> work/v10-robustness-time.txt
 ```
 
 The last command uses fresh fixed seeds in `benchmark_v10.py`; it does not overwrite the committed `v10_results.json`. To reproduce the checked-in timing format, run with `OPENBLAS_NUM_THREADS=1` set before `/usr/bin/time`.
