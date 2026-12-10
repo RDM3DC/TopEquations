@@ -192,7 +192,25 @@ def test_site_build_smoke_and_leaderboard_consistency(tmp_path: Path) -> None:
     index_html = (docs / "index.html").read_text(encoding="utf-8")
     leaderboard_html = (docs / "leaderboard.html").read_text(encoding="utf-8")
 
-    assert published_equations == equations
+    # The public export intentionally enriches source records with explicit
+    # highlight metadata. Preserve exact equality for every original field.
+    expected_equations = {
+        **equations,
+        "entries": [
+            dict(entry, highlightTier="", isGold=False)
+            for entry in equations["entries"]
+        ],
+    }
+    assert published_equations == expected_equations
+    published_submissions = json.loads((docs / "data" / "submissions.json").read_text(encoding="utf-8"))
+    assert published_submissions == {
+        **submissions,
+        "entries": [
+            dict(submissions["entries"][0], highlightTier="", isGold=False, linkedEquationId="eq-high"),
+        ],
+    }
+    assert published_leaderboard["entries"] == expected_equations["entries"][:2]
+    assert (docs / "data" / "registry.json").read_bytes() == (docs / "data" / "leaderboard.json").read_bytes()
     assert [entry["id"] for entry in published_leaderboard["entries"]] == ["eq-high", "eq-threshold"]
     assert leaderboard_html.count("<section class='card'") == 2
     assert "Machine-Readable Access" in leaderboard_html
@@ -203,3 +221,41 @@ def test_site_build_smoke_and_leaderboard_consistency(tmp_path: Path) -> None:
     assert "Rising Equation" not in leaderboard_html
     assert "Machine-Readable Exports" in index_html
     assert "./data/equations.json" in index_html
+
+def test_public_exports_preserve_highlight_and_linkage(tmp_path: Path) -> None:
+    equations = {"schemaVersion": 1, "entries": [
+        {"id": "gold", "tags": {"highlight": "gold"}},
+        {"id": "override", "display": {"highlight": "silver"}, "tags": {"highlight": "gold"}},
+        {"id": "nested", "tags": {"highlight": {"tier": " GOLD "}}},
+        {"id": "plain"},
+    ]}
+    submissions = {"entries": [
+        {"submissionId": "linked", "review": {"equationId": "gold"}},
+        {"submissionId": "override-link", "review": {"equationId": "override"}, "tags": {"highlight": "gold"}},
+        {"submissionId": "unlinked", "tags": {"highlight": "gold"}},
+        {"submissionId": "missing-parent", "review": {"equationId": "missing"}},
+    ]}
+    docs = tmp_path / "docs"
+    eq_path = tmp_path / "data" / "equations.json"
+    sub_path = tmp_path / "data" / "submissions.json"
+    _write_json(eq_path, equations)
+    _write_json(sub_path, submissions)
+    before = (eq_path.read_bytes(), sub_path.read_bytes())
+
+    build_site.publish_machine_readable_data(tmp_path, docs)
+    published_eq = json.loads((docs / "data" / "equations.json").read_text(encoding="utf-8"))
+    published_sub = json.loads((docs / "data" / "submissions.json").read_text(encoding="utf-8"))
+
+    assert published_eq == {"schemaVersion": 1, "entries": [
+        dict(equations["entries"][0], highlightTier="gold", isGold=True),
+        dict(equations["entries"][1], highlightTier="silver", isGold=False),
+        dict(equations["entries"][2], highlightTier="gold", isGold=True),
+        dict(equations["entries"][3], highlightTier="", isGold=False),
+    ]}
+    assert published_sub == {"entries": [
+        dict(submissions["entries"][0], highlightTier="gold", isGold=True, linkedEquationId="gold"),
+        dict(submissions["entries"][1], highlightTier="silver", isGold=False, linkedEquationId="override"),
+        dict(submissions["entries"][2], highlightTier="gold", isGold=True),
+        dict(submissions["entries"][3], highlightTier="", isGold=False, linkedEquationId="missing"),
+    ]}
+    assert (eq_path.read_bytes(), sub_path.read_bytes()) == before
