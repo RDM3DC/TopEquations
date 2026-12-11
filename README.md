@@ -20,6 +20,10 @@ Equations are ranked on a composite registry scale backed by a dual-layer review
 
 All five gold equations have reviewed companions; the 131-record registry audit and v0.1–v0.9 prototypes are available for reproduction. The 123 focused local tests do not establish new physical laws or final promotion scores. Historical rankings and certificates are preserved.
 
+### Adaptive Memory Geometry research extension
+
+[Qualified AMG notation and evidence handoff](research/amg-symbol-extension-2026-12-11.md). Research-only, includes the AMG05 restricted success and AMG06 negative generalization benchmark. Registry scores and certificates are unchanged.
+
 ## Live Site
 
 **[rdm3dc.github.io/TopEquations](https://rdm3dc.github.io/TopEquations/)**
