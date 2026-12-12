@@ -1,0 +1,27 @@
+{
+  "seed": 20261212,
+  "geometry_cases": 1000,
+  "matrix_cases": 1000,
+  "absolute_tolerance": 1e-10,
+  "errors": {
+    "position_seam": 1.2878587085651816e-14,
+    "normal_flip": 1.2212453270876722e-15,
+    "shape_seam": 8.881784197001252e-16,
+    "gaussian_seam": 8.881784197001252e-16,
+    "mean_flip": 3.885780586188048e-16,
+    "core_gaussian": 1.3877787807814457e-16,
+    "core_normal_curvature": 2.220446049250313e-16,
+    "core_radius": 5.329070518200751e-15,
+    "one_loop_holonomy": 9.845105269948171e-17,
+    "two_loop_holonomy": 0.0,
+    "matrix_equivariance": 3.197442310920451e-14,
+    "matrix_two_loop": 0.0,
+    "rollback": 8.81239525796218e-15,
+    "composition": 4.440892098500626e-16,
+    "trace_det_invariance": 8.526512829121202e-14,
+    "flat_control_holonomy": 9.845105269948171e-17
+  },
+  "passed": 16,
+  "checks": 16,
+  "novelty_gate": "FAIL: flat Mobius control has identical orientation holonomy; tensor transport and rollback are conventional."
+}
