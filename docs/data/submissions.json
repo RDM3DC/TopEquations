@@ -4160,7 +4160,7 @@
       "submissionId": "sub-2026-12-15-external-extended-riemann",
       "submittedAt": "2026-12-15",
       "submitter": "RDM3DC (external reference intake)",
-      "status": "ready",
+      "status": "promoted",
       "name": "Extended Riemann Hypothesis",
       "equationLatex": "\\zeta_K(s)=0,\\quad 0<\\Re s<1\\implies\\Re s=\\tfrac12",
       "description": "Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.",
@@ -4208,10 +4208,11 @@
           "validation": 19,
           "artifactCompleteness": 4
         },
-        "novelty": 30
+        "novelty": 30,
+        "equationId": "eq-extended-riemann-hypothesis"
       },
       "externalReviewRequired": true,
-      "linkedEquationId": ""
+      "linkedEquationId": "eq-extended-riemann-hypothesis"
     },
     {
       "submissionId": "sub-2026-12-15-external-schanuel",
