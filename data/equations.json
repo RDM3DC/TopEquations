@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-04-18",
+  "lastUpdated": "2026-12-15",
   "entries": [
     {
       "id": "eq-surprise-weighted-frustration-healed-bz-conductance-law",
@@ -4753,6 +4753,76 @@
         "novelty": {
           "score": 27,
           "date": "2026-04-18"
+        }
+      }
+    },
+    {
+      "id": "eq-extended-riemann-hypothesis",
+      "name": "Extended Riemann Hypothesis",
+      "firstSeen": "2026-12-15",
+      "date": "2026-12-15",
+      "source": "Bernhard Riemann (classical hypothesis); extended number-field formulation; OpenAI December 2026 proof claim",
+      "submitter": "RDM3DC (external reference intake)",
+      "repoUrl": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+      "score": 91,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 19,
+        "artifactCompleteness": 4
+      },
+      "units": "TBD",
+      "theory": "FORMALLY-VERIFIED-REPORTED",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Extended Riemann hypothesis for Dedekind zeta functions. Independent formal verification reported by MIT and Waterloo; broader mathematical review pending. Not an original TopEquations result.",
+      "assumptions": [
+        "K a number field; zeros in open critical strip."
+      ],
+      "equationLatex": "\\zeta_K(s)=0,\\quad 0<\\Re s<1\\implies\\Re s=\\tfrac12",
+      "evidence": [
+        "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+        "https://github.com/openai/math/blob/main/CONTENTS.md",
+        "https://github.com/openai/math/blob/main/lean/docs/384.md",
+        "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean (inspected blob 0b5f25aea7dcdb6d6c84d5cec89698d67df3bf2e)",
+        "https://klein.mit.edu/~drew/erh/",
+        "https://math.uwaterloo.ca/~mrubinst/openai_erh/"
+      ],
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-12-15"
+        },
+        "manualReview": {
+          "date": "2026-12-15",
+          "method": "manual-category-review",
+          "note": "Subjective manual category assessment; 91/100. Novelty refers to claimed proof contribution, not historical conjecture. Independent formal verification reported, broader review pending.",
+          "reviewer": "ChatGPT",
+          "significanceScore": 100,
+          "proofStatus": "independently-verified",
+          "verificationReceipts": [
+            "https://klein.mit.edu/~drew/erh/",
+            "https://math.uwaterloo.ca/~mrubinst/openai_erh/"
+          ],
+          "limitations": [
+            "Independent formal verification reports reviewed, not locally reproduced. MIT pins openai/math 0a7d702ba75d, Lean 4.34.1, Mathlib d13f23b7.",
+            "Formal challenge statements inspected previously; full manuscript and every proof dependency not independently read by TopEquations. Peer review and Clay recognition not established."
+          ],
+          "score": 91,
+          "manual_score": 91,
+          "scores": {
+            "tractability": 18,
+            "plausibility": 20,
+            "validation": 19,
+            "artifactCompleteness": 4
+          },
+          "novelty": 30
         }
       }
     }
