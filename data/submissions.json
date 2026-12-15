@@ -3945,7 +3945,9 @@
       ],
       "evidence": [
         "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
-        "https://github.com/openai/math/blob/main/CONTENTS.md"
+        "https://github.com/openai/math/blob/main/CONTENTS.md",
+        "https://github.com/openai/math/blob/main/lean/docs/384.md",
+        "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean (inspected blob 0b5f25aea7dcdb6d6c84d5cec89698d67df3bf2e)"
       ],
       "animation": {
         "status": "planned",
@@ -3959,8 +3961,18 @@
       "review": {
         "date": "2026-12-15",
         "method": "manual-source-screening",
-        "note": "Unscored pending full proof and assumption audit. Do not promote automatically."
-      }
+        "note": "Statement audit only; no proof validity conclusion.",
+        "reviewer": "ChatGPT",
+        "significanceScore": 100,
+        "proofStatus": "audit-incomplete",
+        "verificationReceipts": [],
+        "limitations": [
+          "Comparator inspected; theorem statement uses Mathlib RiemannHypothesis and analytic continuation predicate for Dedekind zeta.",
+          "Comparator contains sorry placeholders; completed proof and transitive axiom audit not inspected or executed.",
+          "Independent verification not reproduced; no official score or promotion."
+        ]
+      },
+      "externalReviewRequired": true
     },
     {
       "submissionId": "sub-2026-12-15-external-schanuel",
