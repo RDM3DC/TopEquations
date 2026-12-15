@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-15",
   "entries": [
     {
       "submissionId": "sub-2026-02-24-mesh-synced-certificate-consistency",
@@ -3927,6 +3927,171 @@
         "novelty": 19,
         "method": "manual-transcription-of-heuristic-v2",
         "note": "Manual rubric reproduction; original Python scorer, LLM, solver and promotion not run. Structural novelty points do not establish mathematical originality."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-15-external-extended-riemann",
+      "submittedAt": "2026-12-15",
+      "submitter": "RDM3DC (external reference intake)",
+      "status": "needs-review",
+      "name": "Extended Riemann Hypothesis",
+      "equationLatex": "\\zeta_K(s)=0,\\quad 0<\\Re s<1\\implies\\Re s=\\tfrac12",
+      "description": "Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.",
+      "source": "OpenAI math — external proof claim; original conjecture attribution retained in title",
+      "units": "TBD",
+      "theory": "TBD",
+      "assumptions": [
+        "K a number field; zeros in open critical strip."
+      ],
+      "evidence": [
+        "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+        "https://github.com/openai/math/blob/main/CONTENTS.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-15",
+        "method": "manual-source-screening",
+        "note": "Unscored pending full proof and assumption audit. Do not promote automatically."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-15-external-schanuel",
+      "submittedAt": "2026-12-15",
+      "submitter": "RDM3DC (external reference intake)",
+      "status": "needs-review",
+      "name": "Schanuel's Conjecture",
+      "equationLatex": "\\operatorname{trdeg}_{\\mathbb Q}\\mathbb Q(z_1,\\ldots,z_n,e^{z_1},\\ldots,e^{z_n})\\ge n",
+      "description": "Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.",
+      "source": "OpenAI math — external proof claim; original conjecture attribution retained in title",
+      "units": "TBD",
+      "theory": "TBD",
+      "assumptions": [
+        "Complex z_i rationally linearly independent."
+      ],
+      "evidence": [
+        "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "https://github.com/openai/math/blob/main/CONTENTS.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-15",
+        "method": "manual-source-screening",
+        "note": "Unscored pending full proof and assumption audit. Do not promote automatically."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-15-external-beal",
+      "submittedAt": "2026-12-15",
+      "submitter": "RDM3DC (external reference intake)",
+      "status": "needs-review",
+      "name": "Beal's Conjecture",
+      "equationLatex": "A^x+B^y=C^z\\implies\\gcd(A,B,C)>1",
+      "description": "Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.",
+      "source": "OpenAI math — external proof claim; original conjecture attribution retained in title",
+      "units": "TBD",
+      "theory": "TBD",
+      "assumptions": [
+        "Positive integer bases; integer exponents at least three."
+      ],
+      "evidence": [
+        "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+        "https://github.com/openai/math/blob/main/CONTENTS.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-15",
+        "method": "manual-source-screening",
+        "note": "Unscored pending full proof and assumption audit. Do not promote automatically."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-15-external-abc",
+      "submittedAt": "2026-12-15",
+      "submitter": "RDM3DC (external reference intake)",
+      "status": "needs-review",
+      "name": "ABC Conjecture",
+      "equationLatex": "c\\le C_\\epsilon\\operatorname{rad}(abc)^{1+\\epsilon}",
+      "description": "Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.",
+      "source": "OpenAI math — external proof claim; original conjecture attribution retained in title",
+      "units": "TBD",
+      "theory": "TBD",
+      "assumptions": [
+        "For every epsilon>0 a constant exists for coprime positive integers a+b=c."
+      ],
+      "evidence": [
+        "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "https://github.com/openai/math/blob/main/CONTENTS.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-15",
+        "method": "manual-source-screening",
+        "note": "Unscored pending full proof and assumption audit. Do not promote automatically."
+      }
+    },
+    {
+      "submissionId": "sub-2026-12-15-external-e-pi",
+      "submittedAt": "2026-12-15",
+      "submitter": "RDM3DC (external reference intake)",
+      "status": "needs-review",
+      "name": "Algebraic Independence of e and Pi",
+      "equationLatex": "P(e,\\pi)\\ne0",
+      "description": "Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.",
+      "source": "OpenAI math — external proof claim; original conjecture attribution retained in title",
+      "units": "TBD",
+      "theory": "TBD",
+      "assumptions": [
+        "Every nonzero polynomial P in Q[X,Y]; claimed consequence of Schanuel."
+      ],
+      "evidence": [
+        "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "https://github.com/openai/math/blob/main/CONTENTS.md"
+      ],
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "duplicateWarnings": [],
+      "review": {
+        "date": "2026-12-15",
+        "method": "manual-source-screening",
+        "note": "Unscored pending full proof and assumption audit. Do not promote automatically."
       }
     }
   ]
