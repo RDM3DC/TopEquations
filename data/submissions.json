@@ -3933,7 +3933,7 @@
       "submissionId": "sub-2026-12-15-external-extended-riemann",
       "submittedAt": "2026-12-15",
       "submitter": "RDM3DC (external reference intake)",
-      "status": "needs-review",
+      "status": "ready",
       "name": "Extended Riemann Hypothesis",
       "equationLatex": "\\zeta_K(s)=0,\\quad 0<\\Re s<1\\implies\\Re s=\\tfrac12",
       "description": "Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.",
@@ -3960,8 +3960,8 @@
       "duplicateWarnings": [],
       "review": {
         "date": "2026-12-15",
-        "method": "manual-source-screening",
-        "note": "MIT and Waterloo report successful compilation, axiom audit, comparator and independent kernel checks. Formal verification status applies to stated Lean theorems only. Official rubric score pending.",
+        "method": "manual-category-review",
+        "note": "Subjective manual category assessment; 91/100. Novelty refers to claimed proof contribution, not historical conjecture. Independent formal verification reported, broader review pending.",
         "reviewer": "ChatGPT",
         "significanceScore": 100,
         "proofStatus": "independently-verified",
@@ -3972,7 +3972,16 @@
         "limitations": [
           "Independent formal verification reports reviewed, not locally reproduced. MIT pins openai/math 0a7d702ba75d, Lean 4.34.1, Mathlib d13f23b7.",
           "Formal challenge statements inspected previously; full manuscript and every proof dependency not independently read by TopEquations. Peer review and Clay recognition not established."
-        ]
+        ],
+        "score": 91,
+        "manual_score": 91,
+        "scores": {
+          "tractability": 18,
+          "plausibility": 20,
+          "validation": 19,
+          "artifactCompleteness": 4
+        },
+        "novelty": 30
       },
       "externalReviewRequired": true
     },
