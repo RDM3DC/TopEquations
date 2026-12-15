@@ -4002,7 +4002,9 @@
       ],
       "evidence": [
         "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
-        "https://github.com/openai/math/blob/main/CONTENTS.md"
+        "https://github.com/openai/math/blob/main/CONTENTS.md",
+        "https://github.com/openai/math/blob/main/lean/docs/382.md",
+        "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Schanuel.lean"
       ],
       "animation": {
         "status": "planned",
@@ -4016,8 +4018,17 @@
       "review": {
         "date": "2026-12-15",
         "method": "manual-source-screening",
-        "note": "Unscored pending full proof and assumption audit. Do not promote automatically."
-      }
+        "note": "Statement audit only; no official score or promotion.",
+        "reviewer": "ChatGPT",
+        "significanceScore": 99,
+        "proofStatus": "audit-incomplete",
+        "verificationReceipts": [],
+        "limitations": [
+          "Comparator matches the classical complex conjecture, but contains sorry as a challenge placeholder. Completed proof and independent axiom audit not inspected.",
+          "Formalization scope excludes general tensor bounds and several other manuscript claims."
+        ]
+      },
+      "externalReviewRequired": true
     },
     {
       "submissionId": "sub-2026-12-15-external-beal",
