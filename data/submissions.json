@@ -3961,15 +3961,17 @@
       "review": {
         "date": "2026-12-15",
         "method": "manual-source-screening",
-        "note": "Statement audit only; no proof validity conclusion.",
+        "note": "MIT and Waterloo report successful compilation, axiom audit, comparator and independent kernel checks. Formal verification status applies to stated Lean theorems only. Official rubric score pending.",
         "reviewer": "ChatGPT",
         "significanceScore": 100,
-        "proofStatus": "audit-incomplete",
-        "verificationReceipts": [],
+        "proofStatus": "independently-verified",
+        "verificationReceipts": [
+          "https://klein.mit.edu/~drew/erh/",
+          "https://math.uwaterloo.ca/~mrubinst/openai_erh/"
+        ],
         "limitations": [
-          "Comparator inspected; theorem statement uses Mathlib RiemannHypothesis and analytic continuation predicate for Dedekind zeta.",
-          "Comparator contains sorry placeholders; completed proof and transitive axiom audit not inspected or executed.",
-          "Independent verification not reproduced; no official score or promotion."
+          "Independent formal verification reports reviewed, not locally reproduced. MIT pins openai/math 0a7d702ba75d, Lean 4.34.1, Mathlib d13f23b7.",
+          "Formal challenge statements inspected previously; full manuscript and every proof dependency not independently read by TopEquations. Peer review and Clay recognition not established."
         ]
       },
       "externalReviewRequired": true
