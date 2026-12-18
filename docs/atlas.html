@@ -13,20 +13,31 @@ button,select{cursor:pointer}button:hover,button[aria-pressed=true]{border-color
 section button{width:100%;display:flex;align-items:center;gap:12px;margin-bottom:6px;text-align:left}
 b{margin-left:auto;color:#7ce3ca}i{color:#a1b5cd;font-style:normal;font-size:.85em}
 nav{margin:24px 0}article button{margin:3px;text-align:left}h2{line-height:1.2}summary{cursor:pointer}details{margin:24px 0}
+
+section{position:relative;max-height:70vh;overflow:auto;padding-right:5px}
+article{padding:18px;overflow-wrap:anywhere}
+.map{text-align:center;margin:18px 0}
+.branch{display:flex;flex-direction:column;position:relative;margin-left:12px}
+.branch button{position:relative;margin:4px 0 4px 18px;text-align:left}
+.branch button:before{content:"";position:absolute;right:100%;width:20px;top:50%;border-top:1px solid #7ce3ca}
+.branch:before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid #7ce3ca}
+.hub{background:#7ce3ca;color:#101925;padding:10px;border-radius:8px;font-weight:bold}
+.map small{display:block;margin:7px 0}
+@media(max-width:760px){section{max-height:34vh}article{flex-basis:100%}nav{gap:7px}}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
-<small>01 / Calculus · pilot collection</small>
-<p>Which ideas support the most results here? Select an entry to trace a proof route or explore where a symbol appears.</p>
+<small>100 objects · 7 collections</small>
+<p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
 <nav>
-<select aria-label="Collection" id="kind"><option>Theorem</option><option>Symbol</option><option>Operator</option><option>All</option></select>
-<select aria-label="Measure" id="metric"><option>Downstream results</option><option>Direct uses</option></select>
+<select aria-label="Collection" id="kind"><option>Theorem</option><option>Symbol</option><option>Operator</option><option>Invariant</option><option>Symmetry</option><option>Geometry</option><option>Structure</option><option>All</option></select>
+<select aria-label="Measure" id="metric"><option>Downstream theorems</option><option>Direct uses</option><option>All reachable objects</option></select>
 <input id="query" aria-label="Search collection" placeholder="Search this board">
 </nav>
-<main><section id="board"></section><article id="panel" aria-live="polite"></article></main>
+<main><section id="board"></section><article id="panel" aria-live="polite" tabindex="-1"></article></main>
 <details open><summary>How to read the rankings</summary>
-<p>Direct uses count distinct entries that cite an object here. Downstream results count distinct theorems reachable through one or more links. Ties share rank. Search preserves rank. A symbol records notation, an operator records use, and a theorem records one selected proof route. These counts depend on coverage and proof choices. They measure neither necessity nor universal importance.</p>
-<p>Standard textbook results with abbreviated proof notes. No machine proof verification. The equation registry has its own scoring system.</p></details>
+<p>Direct uses count distinct entries that cite an object here. Downstream theorems count distinct theorems reachable through one or more links. All reachable objects includes every category, counting each object once. Ties share rank. Search preserves rank. Links include notation, definitions, constructions and selected proof steps. These counts depend on coverage and proof choices. They measure neither necessity nor universal importance.</p>
+<p>Curated notes and background links. Some entries serve as endpoints, so a zero can reflect gaps in coverage. No machine proof verification. The equation registry has its own scoring system.</p></details>
 <script>
 // Name, category, direct inputs, proof or notation note, reference article.
 const rows = [
@@ -44,16 +55,104 @@ const rows = [
 ['Fundamental theorem I','Theorem',['Definite integral','Derivative'],'For continuous f, the difference quotient of the integral from a to x is a local average tending to f(x) at interior points.','Fundamental_theorem_of_calculus'],
 ['Fundamental theorem II','Theorem',['Fundamental theorem I','Zero derivative implies constancy'],'For continuous f on [a,b] and a continuous antiderivative F differentiable inside, subtract the accumulation function from F. The difference is constant inside and extends by continuity, giving ∫ₐᵇ f = F(b) − F(a).','Fundamental_theorem_of_calculus'],
 ['Product rule','Theorem',['Derivative'],'Split the difference quotient of a product of differentiable functions to get (fg)′ = f′g + fg′.','Product_rule'],
-['Integration by parts','Theorem',['Product rule','Fundamental theorem II'],'Integrate (fg)′ on [a,b] for continuously differentiable f and g, then rearrange to obtain ∫ fg′ = [fg]ₐᵇ − ∫ f′g.','Integration_by_parts']
+['Integration by parts','Theorem',['Product rule','Fundamental theorem II'],'Integrate (fg)′ on [a,b] for continuously differentiable f and g, then rearrange to obtain ∫ fg′ = [fg]ₐᵇ − ∫ f′g.','Integration_by_parts'],
+["∇", "Symbol", [], "Nabla marks spatial differentiation.", "Del"],
+["∂", "Symbol", [], "Partial differentiation varies one coordinate at a time.", "Partial_derivative"],
+["⟨·,·⟩", "Symbol", [], "Paired brackets denote an inner product here.", "Inner_product_space"],
+["⊗", "Symbol", [], "Tensor product notation.", "Tensor_product"],
+["∈", "Symbol", [], "Membership in a set.", "Element_(mathematics)"],
+["∘", "Symbol", [], "Function composition applies the right map first.", "Function_composition"],
+["∀", "Symbol", [], "Universal quantification over a specified domain.", "Universal_quantification"],
+["∃", "Symbol", [], "Existence of at least one witness.", "Existential_quantification"],
+["Set", "Structure", ["∈"], "A collection specified by membership.", "Set_(mathematics)"],
+["Function", "Structure", ["Set", "∀", "∃"], "Every input in the domain has exactly one output in the codomain.", "Function_(mathematics)"],
+["Composition", "Structure", ["Function", "∘"], "Chain maps with compatible domains and ranges.", "Function_composition"],
+["Bijection", "Structure", ["Function"], "Each output has exactly one preimage.", "Bijection"],
+["Group", "Structure", ["Set"], "An associative operation with identity and inverses.", "Group_(mathematics)"],
+["Field", "Structure", ["Group"], "Addition and nonzero multiplication form abelian groups linked by distributivity.", "Field_(mathematics)"],
+["Vector space", "Structure", ["Field", "Group"], "An additive abelian group with compatible scalar multiplication over a field.", "Vector_space"],
+["Linear map", "Structure", ["Vector space", "Function"], "Preserves linear combinations over the same field.", "Linear_map"],
+["Basis", "Structure", ["Vector space"], "A linearly independent spanning family.", "Basis_(linear_algebra)"],
+["Matrix", "Structure", ["Basis", "Linear map"], "In finite dimensions, columns give images of basis vectors in target coordinates.", "Matrix_(mathematics)"],
+["Transpose", "Operator", ["Matrix"], "Exchange rows and columns.", "Transpose"],
+["Determinant", "Operator", ["Matrix"], "Alternating multilinear function of square matrix columns normalized at the identity.", "Determinant"],
+["Trace", "Operator", ["Matrix"], "Sum the diagonal entries of a square matrix.", "Trace_(linear_algebra)"],
+["Inner product", "Structure", ["Vector space", "⟨·,·⟩"], "Here a positive definite symmetric bilinear form over the reals.", "Inner_product_space"],
+["Norm", "Operator", ["Inner product"], "Take the square root of the inner product of a vector with itself for the induced norm.", "Norm_(mathematics)"],
+["Cauchy–Schwarz inequality", "Theorem", ["Norm"], "Expand the nonnegative squared norm of x − ty and minimize over real t for nonzero y. This bounds the absolute inner product by the product of norms.", "Cauchy–Schwarz_inequality"],
+["Triangle inequality", "Theorem", ["Cauchy–Schwarz inequality"], "Expand the squared norm of a sum and bound the cross term to obtain ‖x+y‖ ≤ ‖x‖ + ‖y‖.", "Triangle_inequality"],
+["Metric space", "Structure", ["Set"], "A distance is symmetric, nonnegative, zero exactly on equal points and satisfies the triangle inequality.", "Metric_space"],
+["Euclidean space", "Structure", ["Metric space", "Triangle inequality"], "Use the norm of the difference in real coordinate space as distance.", "Euclidean_space"],
+["Tensor product", "Structure", ["Vector space", "⊗"], "The vector space representing bilinear maps by linear maps out of it.", "Tensor_product"],
+["Dimension", "Invariant", ["Basis"], "Every basis of a given finite dimensional vector space has the same size.", "Dimension_(vector_space)"],
+["Rank", "Invariant", ["Dimension", "Linear map"], "Dimension of the image, independent of basis.", "Rank_(linear_algebra)"],
+["Nullity", "Invariant", ["Dimension", "Linear map"], "Dimension of the kernel, independent of basis.", "Kernel_(linear_algebra)"],
+["Rank–nullity theorem", "Theorem", ["Rank", "Nullity"], "Extend a kernel basis to a basis of the finite dimensional domain. Images of added vectors form an image basis, so rank plus nullity equals domain dimension.", "Rank–nullity_theorem"],
+["Characteristic polynomial", "Invariant", ["Determinant"], "For square A, det(tI − A) is unchanged by similarity.", "Characteristic_polynomial"],
+["Spectrum", "Invariant", ["Characteristic polynomial"], "For a complex square matrix the set of roots gives its eigenvalues, unchanged by similarity.", "Spectrum_of_a_matrix"],
+["Permutation", "Symmetry", ["Bijection"], "A bijection from a set to itself.", "Permutation"],
+["Symmetric group", "Structure", ["Permutation", "Composition", "Group"], "All permutations of a set under composition.", "Symmetric_group"],
+["Group action", "Structure", ["Group", "Function"], "Group elements act on a set with identity acting trivially and multiplication respecting composition.", "Group_action"],
+["Orbit size", "Invariant", ["Group action"], "Points related by the action have the same orbit and hence equal orbit size.", "Orbit_(group_theory)"],
+["Orbit–stabilizer theorem", "Theorem", ["Orbit size"], "For a finite group the elements sending a point to a fixed orbit point form a coset of its stabilizer. Orbit size times stabilizer size equals group order.", "Group_action"],
+["Isometry", "Symmetry", ["Metric space", "Bijection"], "Here a bijective self-map preserving all distances.", "Isometry"],
+["Translation", "Symmetry", ["Isometry", "Euclidean space"], "Adding a fixed vector cancels in each difference.", "Translation_(geometry)"],
+["Orthogonal transformation", "Symmetry", ["Inner product", "Linear map", "Isometry"], "A Euclidean linear self-map preserving inner products preserves distances.", "Orthogonal_transformation"],
+["Rotation", "Symmetry", ["Orthogonal transformation", "Determinant"], "Here a planar orthogonal transformation of determinant +1 about the origin.", "Rotation_(mathematics)"],
+["Reflection", "Symmetry", ["Orthogonal transformation"], "Negate the normal component across a linear hyperplane and keep tangent components.", "Reflection_(mathematics)"],
+["Central inversion", "Symmetry", ["Orthogonal transformation"], "Negating every coordinate preserves inner products.", "Point_reflection"],
+["Distance", "Invariant", ["Isometry"], "The distance of a pair is unchanged under simultaneous isometry.", "Distance"],
+["Angle", "Invariant", ["Orthogonal transformation", "Cauchy–Schwarz inequality"], "For nonzero vectors the normalized inner product lies in [−1,1] and is preserved, so its arccosine is unchanged.", "Angle"],
+["Orthogonal group", "Structure", ["Orthogonal transformation", "Group", "Transpose"], "Real square matrices with QᵀQ = I form a group under multiplication.", "Orthogonal_group"],
+["Special orthogonal group", "Structure", ["Orthogonal group", "Determinant"], "Restrict orthogonal matrices to determinant +1.", "Orthogonal_group"],
+["Trace under similarity", "Invariant", ["Trace"], "Cyclic interchange of two square factors in the trace gives tr(P⁻¹AP) = tr(A) for invertible P.", "Trace_(linear_algebra)"],
+["Pythagorean theorem", "Theorem", ["Angle", "Norm"], "For perpendicular legs the inner product term vanishes in the squared norm of their difference.", "Pythagorean_theorem"],
+["Line", "Geometry", ["Euclidean space"], "Translate the span of one nonzero direction.", "Line_(geometry)"],
+["Plane", "Geometry", ["Euclidean space"], "Translate the span of two independent directions.", "Plane_(geometry)"],
+["Circle", "Geometry", ["Plane", "Distance"], "Points at a fixed positive distance from a center in a plane.", "Circle"],
+["Sphere", "Geometry", ["Euclidean space", "Distance"], "Points at a fixed positive distance from a center in three dimensions.", "Sphere"],
+["Triangle", "Geometry", ["Plane", "Line"], "Join three noncollinear points by straight segments.", "Triangle"],
+["Right triangle", "Geometry", ["Triangle", "Angle"], "One interior angle is a right angle.", "Right_triangle"],
+["Circle equation", "Theorem", ["Circle", "Pythagorean theorem"], "Use perpendicular coordinates about the center to obtain x² + y² = r², also valid on either axis.", "Circle"],
+["Disk", "Geometry", ["Circle"], "The closed planar region bounded by a circle.", "Disk_(mathematics)"],
+["Cylinder", "Geometry", ["Circle", "Translation"], "Translate a circle along a perpendicular axis to sweep a circular cylinder surface.", "Cylinder"],
+["Torus", "Geometry", ["Circle", "Rotation"], "Rotate a circle about a disjoint coplanar axis using planar rotations in planes perpendicular to the axis.", "Torus"],
+["Polygon", "Geometry", ["Plane", "Line"], "A simple closed chain of straight segments in the plane.", "Polygon"],
+["Regular polygon", "Geometry", ["Polygon", "Rotation"], "Join successive points of an orbit under rotation by 2π/n about a different point for integer n ≥ 3.", "Regular_polygon"],
+["Dihedral symmetry", "Symmetry", ["Regular polygon", "Reflection", "Rotation"], "Rotations and reflections preserving a regular n-gon give 2n symmetries.", "Dihedral_group"],
+["Square", "Geometry", ["Regular polygon"], "The regular polygon with four sides.", "Square"],
+["Cube", "Geometry", ["Square", "Translation"], "Translate a filled square perpendicular to its plane through one side length.", "Cube"],
+["Euler characteristic", "Invariant", ["Polygon"], "For a finite polygonal surface decomposition, vertices minus edges plus faces is independent of subdivision.", "Euler_characteristic"],
+["Euler polyhedron formula", "Theorem", ["Euler characteristic", "Sphere"], "The boundary of a convex three-dimensional polyhedron projects radially onto a sphere from an interior point. Its Euler characteristic is 2.", "Euler_characteristic"],
+["Partial derivative", "Operator", ["Derivative", "∂"], "Differentiate in one coordinate with the others fixed.", "Partial_derivative"],
+["Gradient", "Operator", ["Partial derivative", "∇", "Euclidean space"], "Collect first partials of a scalar field in Cartesian coordinates.", "Gradient"],
+["Divergence", "Operator", ["Partial derivative", "∇"], "Sum matching component derivatives of a Cartesian vector field.", "Divergence"],
+["Curl", "Operator", ["Partial derivative", "∇"], "In oriented Cartesian three-space take the cyclic differences of cross partials of vector components.", "Curl_(mathematics)"],
+["Laplacian", "Operator", ["Divergence", "Gradient"], "Take the divergence of a scalar field’s gradient.", "Laplace_operator"],
+["Jacobian", "Operator", ["Matrix", "Partial derivative"], "Arrange first partials by output row and input column.", "Jacobian_matrix_and_determinant"],
+["Hessian", "Operator", ["Jacobian", "Gradient"], "Take the Jacobian of the gradient.", "Hessian_matrix"],
+["Chain rule", "Theorem", ["Composition", "Derivative"], "For differentiable real functions the derivative of f composed with g is f′(g(x))g′(x), by composing first-order expansions.", "Chain_rule"],
+["Substitution rule", "Theorem", ["Chain rule", "Fundamental theorem II"], "For continuous integrand and continuously differentiable substitution, differentiate a composed antiderivative and evaluate at endpoints.", "Integration_by_substitution"],
+["Mixed partial equality", "Theorem", ["Partial derivative"], "For a twice continuously differentiable scalar function, taking a rectangular difference quotient in either order yields equal mixed partials.", "Symmetry_of_second_derivatives"],
+["Curl of a gradient", "Theorem", ["Mixed partial equality", "Curl", "Gradient"], "In three dimensions each component cancels for a twice continuously differentiable scalar field.", "Vector_calculus_identities"],
+["Divergence of a curl", "Theorem", ["Mixed partial equality", "Divergence", "Curl"], "For a twice continuously differentiable three-dimensional vector field the six terms cancel in pairs.", "Vector_calculus_identities"],
+["Laplacian trace identity", "Theorem", ["Hessian", "Trace", "Laplacian"], "For a twice continuously differentiable function in Cartesian coordinates the Hessian diagonal sums to the Laplacian.", "Hessian_matrix"],
+["Parametric curve", "Geometry", ["Function", "Euclidean space"], "Map an interval continuously into Euclidean space.", "Parametric_equation"],
+["Arc length", "Operator", ["Parametric curve", "Norm", "Definite integral", "Derivative"], "For a continuously differentiable curve integrate the norm of its velocity over the parameter interval.", "Arc_length"],
+["Curve length", "Invariant", ["Arc length", "Substitution rule"], "A smooth increasing change of parameter with positive derivative preserves length by substitution.", "Arc_length"],
+["Speed under rotation", "Invariant", ["Rotation", "Derivative", "Norm"], "A fixed rotation commutes with differentiating a planar curve and preserves its velocity norm.", "Speed"]
 ]
 const [kind,metric,query,board,panel]=['kind','metric','query','board','panel'].map(id=>document.getElementById(id))
 const users=name=>rows.filter(r=>r[2].includes(name))
-function reach(name,seen=new Set()){
+function walk(name,seen=new Set()){
   for(const [next] of users(name)) if(!seen.has(next)){
     seen.add(next)
-    reach(next,seen)
+    walk(next,seen)
   }
-  return [...seen].filter(n=>rows.find(r=>r[0]===n)[1]==='Theorem')
+  return [...seen]
+}
+function reach(name){
+  return walk(name).filter(n=>rows.find(r=>r[0]===n)[1]==='Theorem')
 }
 function add(parent,tag,label){
   const el=document.createElement(tag)
@@ -65,17 +164,17 @@ function render(selected){
   board.replaceChildren()
   panel.replaceChildren()
   const ranked=rows.filter(r=>kind.value==='All'||kind.value===r[1])
-    .map(([name])=>[name,metric.selectedIndex?users(name).length:reach(name).length])
+    .map(([name])=>[name,[reach,users,walk][metric.selectedIndex](name).length])
     .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'))
   for(const [name,score] of ranked){
     if(!name.toLowerCase().includes(query.value.trim().toLowerCase()))continue
-    selected??=name
+    if(selected==null)selected=name
     const btn=add(board,'button','')
     add(btn,'i','#'+(1+ranked.findIndex(r=>r[1]===score)))
     add(btn,'span',name)
     add(btn,'b',score)
     btn.setAttribute('aria-pressed',name===selected)
-    btn.onclick=()=>{render(name);panel.scrollIntoView({block:'nearest'})}
+    btn.onclick=()=>{render(name);panel.scrollIntoView({block:'start'})}
   }
   if(!selected){add(panel,'p','No matches. Try All or clear your search.');return}
   const [name,type,inputs,note,ref]=rows.find(r=>r[0]===selected)
@@ -83,16 +182,37 @@ function render(selected){
   add(panel,'h2',name)
   add(panel,'p',note)
   add(panel,'a','Background ↗').href='https://en.wikipedia.org/wiki/'+ref
-  for(const [title,list] of [['Uses',inputs],['Used by',users(name).map(r=>r[0])],['All downstream results',reach(name)]]){
-    if(!list.length)continue
-    add(panel,'h3',title)
-    for(const target of list)add(panel,'button',target).onclick=()=>{
+  const map=add(panel,'div','')
+  map.className='map'
+  function link(parent,target){
+    add(parent,'button',target).onclick=()=>{
       kind.value=rows.find(r=>r[0]===target)[1]
       query.value=''
       render(target)
       panel.scrollIntoView({block:'start'})
     }
   }
+  function branch(label,targets){
+    if(!targets.length)return
+    if(label==='Uses')add(map,'small','Inputs · '+targets.length)
+    else add(map,'small','↓ Used by · '+targets.length)
+    const group=add(map,'div','')
+    group.className='branch'
+    for(const target of targets)link(group,target)
+    if(label==='Uses')add(map,'small','↓ Used in')
+  }
+  branch('Uses',inputs)
+  add(map,'div',name).className='hub'
+  branch('Outputs',users(name).map(r=>r[0]))
+  const all=walk(name)
+  if(all.length){
+    const box=add(panel,'details','')
+    add(box,'summary','Explore all '+all.length+' reachable objects')
+    for(const target of all.sort())link(box,target)
+  }
+  const active=board.querySelector('[aria-pressed=true]')
+  if(active)board.scrollTop=active.offsetTop-board.firstElementChild.offsetTop
+
 }
 for(const control of [kind,metric,query])control.oninput=()=>render()
 render()
