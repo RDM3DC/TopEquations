@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Atlas · TopEquations</title>
+<style>
+*{box-sizing:border-box}body{background:#101925;color:#edf5fa;font:16px/1.5 system-ui;margin:5vh auto;padding:0 5%;max-width:1150px}
+a,small{color:#7ce3ca}small{letter-spacing:.12em;text-transform:uppercase}h1{font:normal 3.4rem Georgia;margin:.5em 0 0}
+p{color:#bacade;max-width:75ch}main,nav{display:flex;gap:15px;flex-wrap:wrap}section,article{flex:1 1 320px;min-width:0}
+article{background:#1b293b;border-radius:14px;padding:24px;align-self:flex-start}
+button,select,input{background:#172437;color:inherit;font:inherit;border:1px solid #39506a;border-radius:8px;padding:10px;max-width:100%}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#7ce3ca;background:#1c403f}
+section button{width:100%;display:flex;align-items:center;gap:12px;margin-bottom:6px;text-align:left}
+b{margin-left:auto;color:#7ce3ca}i{color:#a1b5cd;font-style:normal;font-size:.85em}
+nav{margin:24px 0}article button{margin:3px;text-align:left}h2{line-height:1.2}summary{cursor:pointer}details{margin:24px 0}
+</style>
+<a href="./index.html">← TopEquations</a>
+<h1>Math Atlas</h1>
+<small>01 / Calculus · pilot collection</small>
+<p>Which ideas support the most results here? Select an entry to trace a proof route or explore where a symbol appears.</p>
+<nav>
+<select aria-label="Collection" id="kind"><option>Theorem</option><option>Symbol</option><option>Operator</option><option>All</option></select>
+<select aria-label="Measure" id="metric"><option>Downstream results</option><option>Direct uses</option></select>
+<input id="query" aria-label="Search collection" placeholder="Search this board">
+</nav>
+<main><section id="board"></section><article id="panel" aria-live="polite"></article></main>
+<details open><summary>How to read the rankings</summary>
+<p>Direct uses count distinct entries that cite an object here. Downstream results count distinct theorems reachable through one or more links. Ties share rank. Search preserves rank. A symbol records notation, an operator records use, and a theorem records one selected proof route. These counts depend on coverage and proof choices. They measure neither necessity nor universal importance.</p>
+<p>Standard textbook results with abbreviated proof notes. No machine proof verification. The equation registry has its own scoring system.</p></details>
+<script>
+// Name, category, direct inputs, proof or notation note, reference article.
+const rows = [
+['′','Symbol',[],'Prime denotes the derivative of a function.','Prime_(symbol)'],
+['∫','Symbol',[],'Integral sign, used here for definite integrals.','Integral_symbol'],
+['lim','Symbol',[],'Limit notation, used here in the difference quotient.','Limit_of_a_function'],
+['Σ','Symbol',[],'Finite summation, used here for Riemann sums.','Summation'],
+['Derivative','Operator',['′','lim'],'Write f′(x) as the limit of the difference quotient.','Derivative'],
+['Definite integral','Operator',['∫','Σ','lim'],'For continuous functions use the limit of Riemann sums as mesh tends to zero.','Riemann_integral'],
+['Extreme value theorem','Theorem',[],'A continuous real function on a closed bounded interval attains its maximum and minimum.','Extreme_value_theorem'],
+['Fermat’s theorem','Theorem',['Derivative'],'At a differentiable interior extremum the two one-sided difference quotients force the derivative to vanish.','Fermat%27s_theorem_(stationary_points)'],
+['Rolle’s theorem','Theorem',['Extreme value theorem','Fermat’s theorem'],'For continuous f on [a,b], differentiable inside, with equal endpoint values and a < b, a nonconstant f has an interior extremum. A constant f has zero derivative throughout the interior.','Rolle%27s_theorem'],
+['Mean value theorem','Theorem',['Rolle’s theorem'],'Subtract the secant line from a continuous function on [a,b] differentiable inside. For a < b some interior derivative equals the secant slope.','Mean_value_theorem'],
+['Zero derivative implies constancy','Theorem',['Mean value theorem'],'Apply the mean value theorem between any two points of an open interval where f′ vanishes. Every secant slope is zero.','Mean_value_theorem'],
+['Fundamental theorem I','Theorem',['Definite integral','Derivative'],'For continuous f, the difference quotient of the integral from a to x is a local average tending to f(x) at interior points.','Fundamental_theorem_of_calculus'],
+['Fundamental theorem II','Theorem',['Fundamental theorem I','Zero derivative implies constancy'],'For continuous f on [a,b] and a continuous antiderivative F differentiable inside, subtract the accumulation function from F. The difference is constant inside and extends by continuity, giving ∫ₐᵇ f = F(b) − F(a).','Fundamental_theorem_of_calculus'],
+['Product rule','Theorem',['Derivative'],'Split the difference quotient of a product of differentiable functions to get (fg)′ = f′g + fg′.','Product_rule'],
+['Integration by parts','Theorem',['Product rule','Fundamental theorem II'],'Integrate (fg)′ on [a,b] for continuously differentiable f and g, then rearrange to obtain ∫ fg′ = [fg]ₐᵇ − ∫ f′g.','Integration_by_parts']
+]
+const [kind,metric,query,board,panel]=['kind','metric','query','board','panel'].map(id=>document.getElementById(id))
+const users=name=>rows.filter(r=>r[2].includes(name))
+function reach(name,seen=new Set()){
+  for(const [next] of users(name)) if(!seen.has(next)){
+    seen.add(next)
+    reach(next,seen)
+  }
+  return [...seen].filter(n=>rows.find(r=>r[0]===n)[1]==='Theorem')
+}
+function add(parent,tag,label){
+  const el=document.createElement(tag)
+  el.textContent=label
+  parent.append(el)
+  return el
+}
+function render(selected){
+  board.replaceChildren()
+  panel.replaceChildren()
+  const ranked=rows.filter(r=>kind.value==='All'||kind.value===r[1])
+    .map(([name])=>[name,metric.selectedIndex?users(name).length:reach(name).length])
+    .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'))
+  for(const [name,score] of ranked){
+    if(!name.toLowerCase().includes(query.value.trim().toLowerCase()))continue
+    selected??=name
+    const btn=add(board,'button','')
+    add(btn,'i','#'+(1+ranked.findIndex(r=>r[1]===score)))
+    add(btn,'span',name)
+    add(btn,'b',score)
+    btn.setAttribute('aria-pressed',name===selected)
+    btn.onclick=()=>{render(name);panel.scrollIntoView({block:'nearest'})}
+  }
+  if(!selected){add(panel,'p','No matches. Try All or clear your search.');return}
+  const [name,type,inputs,note,ref]=rows.find(r=>r[0]===selected)
+  add(panel,'small',type+' · '+reach(name).length+' downstream')
+  add(panel,'h2',name)
+  add(panel,'p',note)
+  add(panel,'a','Background ↗').href='https://en.wikipedia.org/wiki/'+ref
+  for(const [title,list] of [['Uses',inputs],['Used by',users(name).map(r=>r[0])],['All downstream results',reach(name)]]){
+    if(!list.length)continue
+    add(panel,'h3',title)
+    for(const target of list)add(panel,'button',target).onclick=()=>{
+      kind.value=rows.find(r=>r[0]===target)[1]
+      query.value=''
+      render(target)
+      panel.scrollIntoView({block:'start'})
+    }
+  }
+}
+for(const control of [kind,metric,query])control.oninput=()=>render()
+render()
+</script>
+</html>
