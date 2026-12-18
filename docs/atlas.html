@@ -24,19 +24,29 @@ article{padding:18px;overflow-wrap:anywhere}
 .hub{background:#7ce3ca;color:#101925;padding:10px;border-radius:8px;font-weight:bold}
 .map small{display:block;margin:7px 0}
 @media(max-width:760px){section{max-height:34vh}article{flex-basis:100%}nav{gap:7px}}
+button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:center;justify-content:space-between;max-width:330px}.lesson{border-left:3px solid #7ce3ca;padding-left:16px}summary{color:#7ce3ca}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>100 objects · 7 collections</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details class="lesson"><summary>Field lesson · From a surveyed hillside to a gradient</summary>
+<p>Imagine a planar hillside. From one stake, you measure the elevation change over 100 horizontal feet east and 100 horizontal feet north on separate runs. Adjust each rise in feet, then turn the survey line clockwise from north.</p>
+<label>East rise <input id="east" type="range" min="-10" max="10" value="3"></label>
+<label>North rise <input id="north" type="range" min="-10" max="10" value="4"></label>
+<label>Azimuth <input id="bearing" type="range" min="0" max="360" value="90"></label>
+<p id="result" aria-live="polite"></p>
+<p>The two partial derivatives form the gradient. Its length gives the steepest grade. Project it onto your line to get the signed grade along that line. Try 37° with the original rises, then turn 90° to run nearly along a contour.</p>
+<button id="follow">Explore the gradient</button>
+</details>
 <nav>
 <select aria-label="Collection" id="kind"><option>Theorem</option><option>Symbol</option><option>Operator</option><option>Invariant</option><option>Symmetry</option><option>Geometry</option><option>Structure</option><option>All</option></select>
-<select aria-label="Measure" id="metric"><option>Downstream theorems</option><option>Direct uses</option><option>All reachable objects</option></select>
+<select aria-label="Measure" id="metric"><option>Downstream theorems</option><option>Direct uses</option><option>All reachable objects</option><option>Lost pairs on removal</option></select>
 <input id="query" aria-label="Search collection" placeholder="Search this board">
 </nav>
 <main><section id="board"></section><article id="panel" aria-live="polite" tabindex="-1"></article></main>
 <details open><summary>How to read the rankings</summary>
-<p>Direct uses count distinct entries that cite an object here. Downstream theorems count distinct theorems reachable through one or more links. All reachable objects includes every category, counting each object once. Ties share rank. Search preserves rank. Links include notation, definitions, constructions and selected proof steps. These counts depend on coverage and proof choices. They measure neither necessity nor universal importance.</p>
+<p>Direct uses count distinct entries that cite an object here. Downstream theorems count distinct theorems reachable through one or more links. All reachable objects includes every category, counting each object once. Lost pairs counts ordered pairs of other objects that lose all directed paths when the selected object is removed. Ties share rank. Search preserves rank. Links include notation, definitions, constructions and selected proof steps. These counts depend on coverage and proof choices. They measure neither necessity nor universal importance.</p>
 <p>Curated notes and background links. Some entries serve as endpoints, so a zero can reflect gaps in coverage. No machine proof verification. The equation registry has its own scoring system.</p></details>
 <script>
 // Name, category, direct inputs, proof or notation note, reference article.
@@ -160,11 +170,101 @@ function add(parent,tag,label){
   parent.append(el)
   return el
 }
+// Breadth-first search stores one shortest directed path per destination.
+const edges=new Map(rows.map(([n])=>[n,users(n).map(r=>r[0])]))
+function paths(start,skip,graph=edges){
+  const found=new Map([[start,[start]]])
+  for(const [node,path] of found){
+    for(const next of graph.get(node)){
+      if(next!==skip&&!found.has(next))found.set(next,[...path,next])
+    }
+  }
+  found.delete(start)
+  return found
+}
+const routes=new Map([...edges.keys()].map(n=>[n,paths(n)]))
+function lostPairs(node,baseline=routes,graph=edges){
+  const lost=[]
+  for(const [start,targets] of baseline){
+    if(!targets.has(node))continue
+    const remaining=paths(start,node,graph)
+    for(const [end,path] of targets){
+      if(end!==node&&!remaining.has(end))lost.push(path)
+    }
+  }
+  return lost
+}
+const impact=new Map([...edges.keys()].map(n=>[n,lostPairs(n)]))
+
+function study(parent,path){
+  parent.replaceChildren()
+  let i=0
+  const position=add(parent,'small','')
+  const title=add(parent,'h3','')
+  const description=add(parent,'p','')
+  const back=add(parent,'button','← Back')
+  const next=add(parent,'button','Next →')
+  function show(){
+    position.textContent='Step '+(i+1)+' of '+path.length
+    title.textContent=path[i]
+    description.textContent=rows.find(r=>r[0]===path[i])[3]
+    back.disabled=i===0
+    next.disabled=i===path.length-1
+  }
+  back.onclick=()=>{if(i>0)i--;show()}
+  next.onclick=()=>{if(i<path.length-1)i++;show()}
+  show()
+}
+function explorer(name){
+  const lost=impact.get(name)
+  const section=add(panel,'details','')
+  section.open=metric.selectedIndex===3
+  add(section,'summary','Removal test · '+lost.length+' lost pairs')
+  add(section,'p','Removing '+name+' breaks every recorded route between these pairs of other objects. Alternate routes count even if they use more steps. This tests graph connectivity only.')
+  if(lost.length){
+    const choices=add(section,'select','')
+    choices.setAttribute('aria-label','Disconnected pair')
+    for(const path of lost)add(choices,'option',path[0]+' → '+path[path.length-1])
+    const preview=add(section,'div','')
+    choices.onchange=()=>study(preview,lost[choices.selectedIndex])
+    choices.onchange()
+  }
+  const options=[...routes.get(name).values()]
+  if(!options.length)return
+  const lesson=add(panel,'details','')
+  add(lesson,'summary','Learn a route from '+name)
+  add(lesson,'p','Choose a destination to walk through one shortest route. Other prerequisites may also apply.')
+  const picker=add(lesson,'select','')
+  picker.setAttribute('aria-label','Learning destination')
+  options.sort((a,b)=>b.length-a.length)
+  for(const path of options)add(picker,'option',path[path.length-1]+' · '+path.length+' steps')
+  const preview=add(lesson,'div','')
+  picker.onchange=()=>study(preview,options[picker.selectedIndex])
+  picker.onchange()
+}
+function grades(e,n,az){
+  const a=az*Math.PI/180
+  return [Math.hypot(e,n),e*Math.sin(a)+n*Math.cos(a)]
+}
+const [east,north,bearing,result,follow]=['east','north','bearing','result','follow'].map(id=>document.getElementById(id))
+function updateGrade(){
+  const [e,n,az]=[east,north,bearing].map(el=>Number(el.value))
+  const [max,line]=grades(e,n,az)
+  result.textContent='East '+e+' ft · North '+n+' ft · '+az+'° — Line grade '+Number(line.toFixed(2))+'% · Steepest grade '+max.toFixed(2)+'%'
+}
+for(const el of [east,north,bearing])el.oninput=updateGrade
+updateGrade()
+follow.onclick=()=>{
+  kind.value='Operator'
+  query.value=''
+  render('Gradient')
+  panel.scrollIntoView({block:'start'})
+}
 function render(selected){
   board.replaceChildren()
   panel.replaceChildren()
   const ranked=rows.filter(r=>kind.value==='All'||kind.value===r[1])
-    .map(([name])=>[name,[reach,users,walk][metric.selectedIndex](name).length])
+    .map(([name])=>[name,[reach,users,walk,n=>impact.get(n)][metric.selectedIndex](name).length])
     .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'))
   for(const [name,score] of ranked){
     if(!name.toLowerCase().includes(query.value.trim().toLowerCase()))continue
@@ -178,10 +278,11 @@ function render(selected){
   }
   if(!selected){add(panel,'p','No matches. Try All or clear your search.');return}
   const [name,type,inputs,note,ref]=rows.find(r=>r[0]===selected)
-  add(panel,'small',type+' · '+reach(name).length+' downstream')
+  add(panel,'small',type+' · '+reach(name).length+' downstream theorems')
   add(panel,'h2',name)
   add(panel,'p',note)
   add(panel,'a','Background ↗').href='https://en.wikipedia.org/wiki/'+ref
+  explorer(name)
   const map=add(panel,'div','')
   map.className='map'
   function link(parent,target){
