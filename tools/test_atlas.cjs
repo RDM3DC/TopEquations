@@ -18,7 +18,7 @@ assert(reach('Derivative').includes('Laplacian trace identity'))
 assert.equal(users('Circle').length,4)
 for(const [name,type] of rows){
   kind.value=type
-  for(const m of [0,1,2]){
+  for(const m of [0,1,2,3]){
     metric.selectedIndex=m
     render(name)
     assert.equal(board.children.length,rows.filter(r=>r[1]===type).length)
@@ -31,11 +31,35 @@ kind.value='Geometry'
 query.value='circle'
 render()
 assert.equal(board.children.length,1)
-panel.children[4].children[1].children[0].onclick()
+panel.children.find(c=>c.className==="map").children[1].children[0].onclick()
 assert.equal(panel.children[1].textContent,'Plane')
 query.value='no match'
 render()
 assert.equal(board.children.length,0)
+const diamond=new Map([['a',['b','c']],['b',['d']],['c',['e']],['e',['d']],['d',['f']],['f',[]]])
+const baseline=new Map([...diamond.keys()].map(n=>[n,paths(n,null,diamond)]))
+assert.deepEqual(lostPairs('b',baseline,diamond),[])
+assert.equal(lostPairs('d',baseline,diamond).length,4)
+for(const [start,targets] of routes){
+  assert.equal(targets.size,walk(start).length)
+  for(const [end,path] of targets){
+    assert.equal(path[0],start)
+    assert.equal(path.at(-1),end)
+    path.slice(1).forEach((n,i)=>assert(edges.get(path[i]).includes(n)))
+  }
+}
+const demo=element()
+study(demo,['Derivative','Partial derivative','Gradient'])
+demo.children[4].onclick()
+assert.equal(demo.children[1].textContent,'Partial derivative')
+demo.children[3].onclick()
+assert.equal(demo.children[1].textContent,'Derivative')
+assert.deepEqual(grades(3,4,0),[5,4])
+assert(Math.abs(grades(3,4,90)[1]-3)<1e-10)
+assert(Math.abs(grades(3,4,Math.atan2(3,4)*180/Math.PI)[1]-5)<1e-10)
+follow.onclick()
+assert.equal(panel.children[1].textContent,'Gradient')
+console.log([...impact].map(([n,a])=>[n,a.length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)
