@@ -16,6 +16,7 @@ nav{margin:24px 0}article button{margin:3px;text-align:left}h2{line-height:1.2}s
 
 section{position:relative;max-height:70vh;overflow:auto;padding-right:5px}
 article{padding:18px;overflow-wrap:anywhere}
+#panel:focus-visible{outline:3px solid #7ce3ca;outline-offset:3px}
 .map{text-align:center;margin:18px 0}
 .branch{display:flex;flex-direction:column;position:relative;margin-left:12px}
 .branch button{position:relative;margin:4px 0 4px 18px;text-align:left}
@@ -605,14 +606,18 @@ function updateGrade(){
 }
 for(const el of [east,north,bearing])el.oninput=updateGrade
 updateGrade()
+function showAtlasSelection(name){
+  render(name)
+  panel.scrollIntoView({block:'start'})
+  panel.focus({preventScroll:true})
+}
 follow.onclick=()=>{
   field.value=''
   kind.value='Operator'
   query.value=''
-  render('Gradient')
-  panel.scrollIntoView({block:'start'})
+  showAtlasSelection('Gradient')
 }
-function render(selected,focusSelected=false){
+function render(selected){
   board.replaceChildren()
   panel.replaceChildren()
   const ranked=rows.filter(r=>(kind.value==='All'||kind.value===r[1])&&(!field.value||field.value===r[5]))
@@ -626,7 +631,7 @@ function render(selected,focusSelected=false){
     add(btn,'span',name)
     add(btn,'b',score)
     btn.setAttribute('aria-pressed',name===selected)
-    btn.onclick=()=>{render(name,true);panel.scrollIntoView({block:'start'})}
+    btn.onclick=()=>showAtlasSelection(name)
   }
   if(!selected){add(panel,'p','No matches. Try All or clear your search.');return}
   const [name,type,inputs,note,ref]=rows.find(r=>r[0]===selected)
@@ -643,8 +648,7 @@ function render(selected,focusSelected=false){
       field.value=''
       kind.value=rows.find(r=>r[0]===target)[1]
       query.value=''
-      render(target,true)
-      panel.scrollIntoView({block:'start'})
+      showAtlasSelection(target)
     }
   }
   function branch(label,targets){
@@ -666,10 +670,7 @@ function render(selected,focusSelected=false){
     for(const target of all.sort())link(box,target)
   }
   const active=board.querySelector('[aria-pressed=true]')
-  if(active){
-    board.scrollTop=active.offsetTop-board.firstElementChild.offsetTop
-    if(focusSelected)active.focus({preventScroll:true})
-  }
+  if(active)board.scrollTop=active.offsetTop-board.firstElementChild.offsetTop
 
 }
 for(const control of [kind,metric,query,field])control.oninput=()=>render()
@@ -773,8 +774,7 @@ function launchLab(){
     add(caption,'button','Open '+n+' in Atlas').onclick=()=>{
       field.value=query.value=''
       kind.value='All'
-      render(n)
-      panel.scrollIntoView({block:'start'})
+      showAtlasSelection(n)
     }
     draw()
     findings()
@@ -1016,8 +1016,7 @@ function launchBounds(){
     for(const i of [c.a,c.b])add(report,'button','Explore '+traits[i]).onclick=()=>{
       field.value=query.value=''
       kind.value='Invariant'
-      render(traits[i])
-      panel.scrollIntoView({block:'start'})
+      showAtlasSelection(traits[i])
     }
   }
   function refresh(){
@@ -1889,8 +1888,7 @@ function launchGoals15(){
     for(const topic of topics)add(detail,'button','Math · '+topic).onclick=()=>{
       field.value=query.value=''
       kind.value='All'
-      render(topic)
-      panel.scrollIntoView({block:'start'})
+      showAtlasSelection(topic)
     }
     const adjacent=neighbors15(selected,type.selectedIndex)
     add(detail,'h3','Connections · '+adjacent.length)

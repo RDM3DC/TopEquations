@@ -2,13 +2,7 @@
 const assert = require('node:assert/strict')
 const html = require('node:fs').readFileSync('docs/atlas.html','utf8')
 function element(){
- return {
-  selectedIndex:0,value:'',children:[],attributes:{},offsetTop:0,
-  get firstElementChild(){return this.children[0]},
-  querySelector(selector){return selector==='[aria-pressed=true]'?this.children.find(e=>e.attributes['aria-pressed']==='true'):undefined},
-  append(e){this.children.push(e)},replaceChildren(){this.children=[]},
-  setAttribute(name,value){this.attributes[name]=String(value)},focus(){document.activeElement=this},scrollIntoView(){}
- }
+ return {selectedIndex:0,querySelector(){},value:'',children:[],append(e){this.children.push(e)},replaceChildren(){this.children=[]},setAttribute(){},focus(){document.activeElement=this},scrollIntoView(){}}
 }
 const document={createElement:element,getElementById:element}
 Function('assert','document','element',require('node:fs').readFileSync('docs/atlas-data.js','utf8')+'\n'+html.split('<script>')[1].split('</script>')[0]+ `
@@ -35,11 +29,11 @@ render('Circle')
 const rankingButton=board.children.find(btn=>btn.children[1].textContent==='Circle')
 rankingButton.focus()
 rankingButton.onclick()
-assert.equal(document.activeElement,board.querySelector('[aria-pressed=true]'))
+assert.equal(document.activeElement,panel)
 const relationshipButton=panel.children.find(c=>c.className==='map').children[1].children[0]
 relationshipButton.focus()
 relationshipButton.onclick()
-assert.equal(document.activeElement,board.querySelector('[aria-pressed=true]'))
+assert.equal(document.activeElement,panel)
 query.focus()
 query.value='circle'
 query.oninput()
@@ -96,6 +90,7 @@ assert(Math.abs(grades(3,4,90)[1]-3)<1e-10)
 assert(Math.abs(grades(3,4,Math.atan2(3,4)*180/Math.PI)[1]-5)<1e-10)
 follow.onclick()
 assert.equal(panel.children[1].textContent,'Gradient')
+assert.equal(document.activeElement,panel)
 console.log([...impact].map(([n,a])=>[n,a.length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 assert.equal(stars.length,500)
 assert.equal(new Set(stars.map(s=>s.name)).size,500)
