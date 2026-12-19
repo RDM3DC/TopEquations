@@ -1,0 +1,78 @@
+{
+  "schema": "RDM3DC.flagship-v0.9.reproduction.mac.v1",
+  "date_local": "2026-12-07",
+  "base_commit": "d966eb7665d25724a23e84b37805fd89a8284935",
+  "source_blob_ids": {
+    "research/flagship_matrix_pi/recovery.py": "59d8bb8ecc48753f9b0e0b100912f48be2c625f5",
+    "research/flagship_matrix_pi/recovery_certificate.py": "d77b256c5692bdca5608c432e0de9fb8317dd5c2",
+    "research/flagship_matrix_pi/test_recovery.py": "15524945adcb67dfddbdaf72b962885cb3ecfdc1"
+  },
+  "commands": [
+    "cd research/flagship_matrix_pi && OPENBLAS_NUM_THREADS=1 python recovery.py > v09_results.json",
+    "cd research/flagship_matrix_pi && python recovery_certificate.py > v09_certificate.json",
+    "cd research/flagship_matrix_pi && python -m unittest -v test_recovery",
+    "OPENBLAS_NUM_THREADS=1 python -m pytest -q research/flagship_matrix_pi research/test_matrix_pi_revalidation.py"
+  ],
+  "results": {
+    "focused_regression": {
+      "passed": 123,
+      "failed": 0,
+      "elapsed_seconds": 13.48,
+      "max_rss_bytes": 431783936
+    },
+    "dedicated_unittest": {
+      "passed": 11,
+      "failed": 0,
+      "elapsed_seconds": 2.884
+    },
+    "v09_benchmark": {
+      "elapsed_seconds": 24.26,
+      "max_rss_bytes": 199753728
+    },
+    "policies": {
+      "static": {
+        "recovered": 0,
+        "eligible": 12,
+        "mean_fine_gap": 0.41259,
+        "minimum_fine_gap": 0.341907
+      },
+      "gap_only_joint": {
+        "recovered": 0,
+        "eligible": 12,
+        "mean_fine_gap": 0.583526,
+        "minimum_fine_gap": 0.458525
+      },
+      "target_chern_capacity_only": {
+        "recovered": 0,
+        "eligible": 12,
+        "mean_fine_gap": 0.209426,
+        "minimum_fine_gap": 0.155768
+      },
+      "target_chern_joint": {
+        "recovered": 12,
+        "eligible": 12,
+        "mean_fine_gap": 0.564,
+        "minimum_fine_gap": 0.544002
+      },
+      "ordinary_metric_target_chern_joint": {
+        "recovered": 12,
+        "eligible": 12,
+        "mean_fine_gap": 0.564,
+        "minimum_fine_gap": 0.544002
+      }
+    },
+    "sufficient_endpoint_gap_margin_positive": {
+      "static": "12/12",
+      "gap_only_joint": "12/12",
+      "target_chern_capacity_only": "1/12",
+      "target_chern_joint": "12/12",
+      "ordinary_metric_target_chern_joint": "12/12"
+    },
+    "certificate_arithmetic": "floating-point numerical evaluation; not interval-certified"
+  },
+  "raw_receipts": [
+    "v09_reproduction_results.json",
+    "v09_reproduction_certificate.json"
+  ],
+  "machine_receipt": "environment_receipt.json"
+}

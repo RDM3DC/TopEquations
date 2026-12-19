@@ -1,0 +1,91 @@
+{
+  "schema": "RDM3DC.flagship-v1.0.robustness.mac-receipt.v1",
+  "date_local": "2026-12-08",
+  "machine_receipt": "environment_receipt.json",
+  "benchmark_script": "research/flagship_matrix_pi/benchmark_v10_robustness.py",
+  "protocol": "research/flagship_matrix_pi/FLAGSHIP_V10_ROBUSTNESS_PROTOCOL.md",
+  "command": "OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/benchmark_v10_robustness.py > work/v10_robustness_results.json 2> work/v10_robustness_time.txt",
+  "process_exit_code": 0,
+  "runtime_seconds": 114.63,
+  "max_rss_bytes": 489570304,
+  "swap_count": 0,
+  "python": "CPython 3.12.16 arm64",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "blas_threads": 1,
+  "measurement_note": "The completed run was parsed and saved using the benchmark script current compact, key-sorted JSON serialization; values and cases were unchanged.",
+  "validation": {
+    "focused_research_tests": {
+      "passed": 145,
+      "failed": 0,
+      "elapsed_seconds": 9.66
+    },
+    "integrated_v10_unit_tests": {
+      "passed": 22,
+      "failed": 0,
+      "elapsed_seconds": 0.933
+    },
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "coverage": {
+    "cases": 32,
+    "integrated_memory_enabled": 32,
+    "integrated_memory_disabled": 32,
+    "static": 32,
+    "optimizer_control_cases": 8,
+    "optimizer_policy_runs": 24,
+    "all_cases_retained": true
+  },
+  "summary": {
+    "static": {
+      "trials": 32,
+      "eligible": 19,
+      "recovered": 0
+    },
+    "geometry_only": {
+      "trials": 8,
+      "eligible": 4,
+      "recovered": 4
+    },
+    "geometry_tensor": {
+      "trials": 8,
+      "eligible": 4,
+      "recovered": 4,
+      "exactly_matches_geometry_only": true
+    },
+    "capacity_general": {
+      "trials": 8,
+      "eligible": 4,
+      "recovered": 2
+    },
+    "integrated": {
+      "trials": 32,
+      "eligible": 19,
+      "recovered": 2,
+      "stability_passed": 32
+    },
+    "integrated_memory_disabled": {
+      "trials": 32,
+      "eligible": 19,
+      "recovered": 2,
+      "stability_passed": 32
+    },
+    "memory_pair_classification_mismatches": 0,
+    "memory_on_minus_off_mean_fine_gap": -2.587939050731347e-08,
+    "memory_on_minus_off_min_fine_gap": -1.9068042711456457e-07,
+    "memory_on_minus_off_max_fine_gap": 9.843882642357471e-08,
+    "minimum_real_conductance_siemens": 0.7918536810520961,
+    "maximum_conductance_budget_error_siemens": 2.842170943040401e-14,
+    "maximum_kcl_residual_ampere": 2.824129818890242e-15,
+    "maximum_power_balance_error_watt": 1.3322676295501878e-15,
+    "maximum_hermiticity_residual": 0.0,
+    "maximum_memory_state": 2.059542711657449e-06
+  },
+  "sha256": {
+    "results_json": "2f9d39ebe6a9b65baa640f94d81ea1b2b985eac51df3e4ce62b57a263fb5b045",
+    "timing_text": "24d48382d78c07e0f4f7ed47dbcefd6107c0a97a84fc6935995e14d21dcd0a71"
+  }
+}

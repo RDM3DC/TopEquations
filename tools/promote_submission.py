@@ -140,6 +140,11 @@ def main() -> None:
     if str(entry.get("status", "")).lower() == "promoted":
         raise SystemExit(f"submission already promoted: {args.submission_id}")
 
+    prior_review = entry.get("review", {}) or {}
+    external = entry.get("externalReviewRequired") is True or str(entry.get("submissionId", "")).startswith("sub-2026-12-15-external-")
+    if external and (entry.get("status") != "ready" or prior_review.get("proofStatus") != "independently-verified" or not prior_review.get("verificationReceipts")):
+        raise SystemExit("external claim requires ready status and independent verification receipts")
+
     entry["equationLatex"] = _normalize_texish_text(str(entry.get("equationLatex", "")))
     entry["description"] = _normalize_texish_text(str(entry.get("description", "")))
     entry["assumptions"] = _normalize_texish_list(entry.get("assumptions", []))
@@ -182,6 +187,7 @@ def main() -> None:
 
         entry["status"] = "duplicate"
         entry["review"] = {
+            **prior_review,
             "date": _today(),
             "equationId": canonical_id,
             "score": total,
@@ -259,6 +265,7 @@ def main() -> None:
 
     entry["status"] = "promoted"
     entry["review"] = {
+            **prior_review,
         "date": _today(),
         "equationId": eid,
         "score": total,
