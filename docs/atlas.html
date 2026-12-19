@@ -47,11 +47,43 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 #exampleGraph{width:min(100%,290px);height:auto;margin:auto;background:#0c1522;border-radius:12px}
 #claimReport{flex:1 1 300px;min-width:0;overflow-wrap:anywhere}
 #claimReport button{margin:3px}
+
+.research8{padding:16px;border:1px solid #39506a;border-radius:16px;background:#111e2d}
+.productView{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+#productGraph{width:min(100%,300px);height:auto;margin:auto}
+#productNote{flex:1 1 280px;min-width:0;overflow-wrap:anywhere}
+#trace8{display:block;width:min(100%,740px);background:#091622;border-radius:10px}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details open class="research8">
+<summary>Product inequalities · 1,008 hypotheses</summary>
+<p>For distinct graph properties, fit A × B ≤ C + k or A × B ≤ C × D + k. Choose the smallest integer k that works on one to four vertices. Of the 1,008 claims, 911 first fail at five vertices, 57 at six and four at seven.</p>
+<div class="hypControls">
+<select id="productStatus" aria-label="Product outcome"><option value="Larger counterexample">6 larger counterexamples</option><option value="General proof">30 general proofs</option><option value="Finite counterexample">972 failures through seven</option></select>
+<select id="productChoice" aria-label="Product inequality"></select>
+</div>
+<div class="productView"><canvas id="productGraph" width="420" height="380" aria-label="Witness graph. Its edge list follows."></canvas><div id="productNote" aria-live="polite"></div></div>
+<p>Domain · Nonempty finite simple undirected graphs. The search groups identical property vectors, retaining counts and one representative. Seven-vertex groups come from an offline exhaustive run. Proofs combine supplied arguments and automated substitutions. Larger constructions disprove six claims. No formal verification or priority claim.</p>
+</details>
+<details class="research8" open>
+<summary>Adaptive Pi and ARP · Does the order of two loops matter?</summary>
+<p>Walk a unit square A and a unit rhombus B, then swap their order. Each loop closes at the starting point with the same heading. Both walks have length 8 and total turning 720°. Each unit step ends with a left turn.</p>
+<label>Turn in B <input id="turn8" type="range" min="15" max="165" step="5" value="60"></label>
+<label>Relaxation <input id="mu8" type="range" min="0" max="0.95" step="0.05" value="0.25"></label>
+<label>Event gain <input id="gain8" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+<p id="params8"></p>
+<canvas id="trace8" width="740" height="260" aria-label="Adaptive Pi excess over baseline versus turn number"></canvas>
+<p><b>AB · solid teal</b> &nbsp; <span style="color:#ffb168">BA · dashed orange</span> &nbsp; Vertical axis · πₐ − π</p>
+<p id="gap8" aria-live="polite"></p><p id="compare8"></p>
+<p>Try a 90° turn or zero relaxation. The difference disappears. Equal length and equal total turning do not generally imply equal final memory.</p>
+<details><summary>Why ordinary relaxation matches exactly</summary>
+<p>Use the registry AHC update with baseline π and x = πₐ − π. Our experimental event S is the absolute turn in radians divided by π. Then x′ = (1 − μ)x + αS. The ARP control relaxes toward zero over one unit of time and receives the same pulse afterward. Its decay rate λ = −log(1 − μ) gives exp(−λ) = 1 − μ. Both start at zero and therefore agree after every step.</p>
+<p>Let a and b be single-loop excesses from rest and r = 1 − μ. Each loop maps x to r⁴x plus its own excess. Thus AB minus BA equals (1 − r⁴)(b − a). This tests memory of planar turning. It supplies no evidence for a distinct geometric or gravitational effect.</p>
+<a href="https://github.com/RDM3DC/TopEquations/blob/main/data/equations.json">Registry equations</a> · eq-ahc-pi-a-update and the relaxation assumption of eq-arp-redshift
+</details></details>
 <details id="hypotheses" open>
 <summary>Hypothesis Lab · Find a counterexample</summary>
 <p>Compare nine graph properties. For each ordered pair A and B, the generator finds the smallest integer k for which A ≤ B + k holds on all 75 labeled simple graphs with one to four vertices. It freezes k before testing larger graphs.</p>
@@ -638,7 +670,7 @@ function drawWitness(canvas,graph){
   ctx.textBaseline='middle'
   points.forEach(([x,y],i)=>{
     ctx.beginPath()
-    ctx.arc(x,y,23,0,2*Math.PI)
+    ctx.arc(x,y,n>10?17:23,0,2*Math.PI)
     ctx.fillStyle='#7ce3ca'
     ctx.fill()
     ctx.fillStyle='#101925'
@@ -746,5 +778,186 @@ function launchBounds(){
   run()
 }
 if(typeof window!=='undefined')launchBounds()
+// Group equal input tuples, retaining multiplicities and first witnesses.
+function profiles(limit,accept){
+  const groups=new Map()
+  for(let n=1;n<=limit;n++)for(let mask=0;mask<2**(n*(n-1)/2);mask++){
+    const {values}=graphStats(n,mask)
+    if(accept&&!accept(values))continue
+    const key=n+':'+values.join(',')
+    if(!groups.has(key))groups.set(key,{values,n,mask,count:0})
+    groups.get(key).count++
+  }
+  return [...groups.values()]
+}
+function productSearch(groups){
+  const claims=[]
+  for(let a=0;a<9;a++)for(let b=a+1;b<9;b++)for(let c=0;c<9;c++){
+    if(c===a||c===b)continue
+    for(let d=-1;d<9;d++){
+      if(d!==-1&&(d<=c||d===a||d===b))continue
+      claims.push({a,b,c,d,k:-Infinity,failures:0,first:null})
+    }
+  }
+  const training=groups.filter(g=>g.n<=4),tests=groups.filter(g=>g.n>4)
+  if(!training.length||!tests.length)throw Error('Empty split')
+  for(const q of claims){
+    const gap=v=>v[q.a]*v[q.b]-v[q.c]*(q.d<0?1:v[q.d])
+    for(const g of training){
+      const value=gap(g.values)
+      if(value>q.k){q.k=value;q.tight=g}
+    }
+    for(const g of tests)if(gap(g.values)>q.k){
+      q.failures+=g.count
+      if(!q.first)q.first=g
+    }
+  }
+  return claims
+}
+// End product engine
+const seven=[[0,1],[1,21],[3,105],[7,140],[15,105],[31,42],[63,7],[67,35],[68,105],[69,525],[71,630],[76,630],[77,2730],[79,2100],[92,420],[93,3045],[95,2625],[124,105],[125,1260],[127,1155],[202,1260],[203,1260],[216,630],[217,4410],[219,3780],[248,420],[249,2940],[251,2520],[498,630],[499,630],[2046,21],[2047,21],[2247,35],[2248,210],[2249,4410],[2255,1260],[2264,420],[2265,1260],[2267,1260],[2271,420],[2296,140],[2297,420],[2299,420],[2303,140],[2319,1890],[2320,105],[2321,1575],[2323,2520],[2326,1890],[2327,61110],[2335,13020],[2352,315],[2353,2730],[2355,3780],[2358,2100],[2359,93660],[2367,11130],[2380,252],[2387,840],[2388,2940],[2389,8260],[2390,25200],[2396,3780],[2416,2835],[2417,21000],[2419,17640],[2420,15120],[2421,12390],[2422,118860],[2428,3780],[2519,3780],[2527,8330],[2544,1890],[2546,17640],[2551,17640],[2559,8610],[2857,1260],[2924,5040],[3902,30030],[3903,8400],[3964,1050],[4095,5040],[6821,2520],[6824,2520],[6825,2520],[6887,840],[7740,630],[7864,2100],[7865,11340],[7868,4830],[15863,840],[32700,35],[32701,105],[32703,105],[32767,35],[39375,21],[39376,105],[39377,8400],[39391,1155],[39408,105],[39409,27510],[39415,94080],[39423,2625],[39441,70],[39443,3570],[39447,15540],[39455,11130],[39456,105],[39457,420],[39458,4410],[39459,10080],[39463,26460],[39470,1260],[39473,420],[39475,170100],[39479,57960],[39487,13020],[39532,34020],[39655,1260],[39919,2520],[40496,105],[40497,210],[40498,24150],[40499,246960],[40503,193410],[40510,139020],[40511,64260],[40959,5880],[41952,1890],[42047,13020],[42096,252],[42100,5040],[42232,4410],[43807,504],[43839,504],[44025,2520],[44336,360],[44340,3780],[44348,3780],[44863,2520],[48624,11340],[48890,5040],[59326,46410],[59327,33600],[61244,23520],[61247,1260],[61373,23450],[65535,1890],[114159,630],[120383,2310],[122616,840],[122617,2520],[259903,70],[259964,105],[259965,525],[259967,630],[262143,35],[375775,7],[375776,21],[375777,1260],[375807,42],[375841,35],[375843,6510],[375855,19950],[375871,3045],[375934,3045],[376831,105],[377983,14560],[378106,8190],[378107,46410],[378879,7560],[380275,2100],[380406,5040],[384957,1050],[393215,140],[425917,5670],[425919,4515],[425983,3045],[452606,252],[452607,252],[454524,360],[524287,105],[1015743,105],[1015807,105],[1048575,21],[2097151,1]]
+function buildExamples(){
+  function create(n,condition,reason){
+    const links=[]
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(condition(i,j))links.push([i,j])
+    return {n,links,reason}
+  }
+  const edges=create(8,(i,j)=>i%2===0&&j===i+1,
+    'Four disjoint edges have minimum degree 1 and four components. Both coloring and clique numbers are 2. The bound would require 4 ≤ 3.')
+  const joined=create(15,(i,j)=>Math.floor(i/5)!==Math.floor(j/5)||[1,4].includes(j-i),
+    'Join three pentagons by including every edge between different pentagons. Each vertex has 12 neighbors. A clique takes at most two vertices per pentagon and can attain six. An independent set stays within one pentagon and has size at most two. The bound would require 12 ≤ 11.')
+  const cyclic=create(14,(i,j)=>i<7&&j>=7&&![0,1,3].includes((j-i)%7),
+    'Use two copies of integers modulo 7. Join left i to right j unless j−i is 0, 1 or 3 modulo 7. Every degree is 4. A fixed shift of 2 gives a perfect matching, and one side covers all edges. Thus matching and cover numbers are both 7. Coloring and clique numbers are both 2. Any three selected vertices include at most one on one side. That side can reach at most four of the opposite seven, leaving at least three to be selected there if one was used, or all seven if none was used. Thus domination needs at least four. The left product is at least 16 and the right product is 14.')
+  return {edges,joined,cyclic}
+}
+const examples=buildExamples()
+function certify(q){
+  if(q.first)return {status:'Finite counterexample'}
+  const key=[q.a,q.b,q.c,q.d,q.k].join(',')
+  const reject=graph=>({status:'Larger counterexample',graph,note:graph.reason})
+  const prove=note=>({status:'General proof',note})
+  if(key==='6,8,0,1,-1')return reject(examples.edges)
+  if(key==='6,8,1,2,-1')return reject(examples.joined)
+  if(['5,6,0,3,0','5,6,0,4,0','5,6,1,3,0','5,6,1,4,0'].includes(key))return reject(examples.cyclic)
+  if(key==='6,8,0,2,-1')return prove('Each component has at least minimum degree plus one vertices. The total vertex count is at most the chromatic number times the independence number, by counting color classes. There is at least one component. Subtract one to obtain the claim.')
+  if(q.k!==0)return {status:'Unresolved'}
+  if(q.a===6&&q.b===8){
+    const base='Every component needs at least the graph minimum degree in cover vertices. A minimum cover in that component leaves some vertex outside and must include all its neighbors. Sum over components. '
+    if(q.c===3&&q.d<0)return prove(base)
+    if(q.c===3||q.d===3)return prove(base+'If the minimum degree is zero the claim is immediate. Otherwise the other factor on the right is at least one.')
+    if(q.c<=1&&q.d===4)return prove(base+'The endpoints of a maximum matching cover every edge, so the cover number is at most twice the matching number. With an edge both clique and coloring numbers are at least two. With no edges the left side vanishes.')
+  }
+  if(q.a===2&&q.b===6&&q.d===7&&[3,4].includes(q.c)){
+    const base='Take the bipartite subgraph of edges between a largest independent set I and its complement. It has at least |I| times the minimum degree edges. '
+    if(q.c===3)return prove(base+'The complement is a minimum vertex cover, since complements exchange covers and independent sets. Count edges at this cover, at most the maximum degree per vertex.')
+    return prove(base+'Start at unmatched vertices in I for a maximum bipartite matching. Follow unmatched edges outward and matched edges back. No unmatched right vertex is reached, or the matching could grow by flipping a path. Unreached left and reached right vertices cover all crossing edges, with exactly one endpoint per matched edge and no unmatched vertices. Count at most the maximum degree edges per cover vertex. This matching is also a matching in the original graph.')
+  }
+  if(q.d>=0){
+    const lemma={a:5,b:4,offset:0,note:'When minimum degree is positive, a maximum matching yields a dominating set of its size. Unmatched vertices are independent. For each matched edge choose one endpoint covering all unmatched neighbors of its two ends. Such a choice exists because distinct unmatched neighbors at opposite ends would give a longer matching. Each unchosen matched endpoint is adjacent to its chosen mate.'}
+    const rules=q.b===6||q.a===6?[...axioms,lemma]:axioms
+    for(const [x,y] of [[q.c,q.d],[q.d,q.c]]){
+      const left=derive({a:q.a,b:x,offset:0},rules),right=derive({a:q.b,b:y,offset:0},rules)
+      if(left&&right){
+        const steps=[...left,...right]
+        return prove((steps.includes(lemma)?'If minimum degree is zero the left product is zero. Otherwise proceed as follows. ':'')+steps.map(r=>boundText(r)+'. '+r.note).join(' ')+' Multiply the resulting nonnegative bounds.')
+      }
+    }
+  }
+  return {status:'Unresolved'}
+}
+// Two closed unit-side loops, both returning to the same pose.
+function loopTrial(angle,mu,gain){
+  const A=[90,90,90,90],B=[angle,180-angle,angle,180-angle]
+  const r=1-mu,lambda=-Math.log1p(-mu)
+  function history(turns){
+    let p=Math.PI,g=0,x=0,y=0,heading=0
+    const trace=[0]
+    for(const degrees of turns){
+      x+=Math.cos(heading)
+      y+=Math.sin(heading)
+      heading+=degrees*Math.PI/180
+      const input=Math.abs(degrees)/180
+      p=p+gain*input-mu*(p-Math.PI)
+      g=g*Math.exp(-lambda)+gain*input
+      trace.push(p-Math.PI)
+    }
+    return {p,g,trace,x,y,heading}
+  }
+  const ab=history([...A,...B]),ba=history([...B,...A])
+  const predicted=(1-r**4)*(history(B).g-history(A).g)
+  return {ab,ba,predicted,gap:ab.p-ba.p,residual:Math.max(...[ab,ba].map(h=>Math.abs(h.p-Math.PI-h.g)))}
+}
+function launchResearch(){
+  const get=id=>document.getElementById(id)
+  const groups=profiles(6).concat(seven.map(([mask,count])=>({n:7,mask,count,values:graphStats(7,mask).values})))
+  const results=productSearch(groups).map(q=>({...q,...certify(q)}))
+  const menu=get('productChoice'),status=get('productStatus'),out=get('productNote')
+  let list=[]
+  function formula(q){
+    return traits[q.a]+' × '+traits[q.b]+' ≤ '+traits[q.c]+(q.d<0?'':' × '+traits[q.d])+(q.k?' '+(q.k>0?'+':'−')+' '+Math.abs(q.k):'')
+  }
+  function show(){
+    out.replaceChildren()
+    const q=list[menu.selectedIndex]
+    if(!q)return
+    const row=q.first||q.tight
+    const g=q.graph||graphStats(row.n,row.mask)
+    drawWitness(get('productGraph'),g)
+    add(out,'small',q.status+' · '+g.n+' vertices')
+    add(out,'h3',formula(q))
+    if(q.note)add(out,'p',q.note)
+    if(!q.graph){
+      const v=g.values
+      const lhs=v[q.a]*v[q.b],rhs=v[q.c]*(q.d<0?1:v[q.d])+q.k
+      add(out,'p',q.first?'First failure. '+lhs+' > '+rhs+'. Failures through seven vertices · '+q.failures.toLocaleString('en-US'):'Equality example · '+lhs+' = '+rhs+'.')
+    }
+    const box=add(out,'details','')
+    add(box,'summary','Inspect edges')
+    add(box,'p',g.links.map(([a,b])=>(a+1)+'–'+(b+1)).join(', ')||'No edges')
+  }
+  function populate(){
+    list=results.filter(q=>q.status===status.value)
+    menu.replaceChildren()
+    for(const q of list)add(menu,'option',formula(q))
+    menu.selectedIndex=0
+    show()
+  }
+  status.onchange=populate
+  menu.onchange=show
+  populate()
+  const sliders=['turn8','mu8','gain8'].map(get)
+  function update(){
+    const [angle,mu,gain]=sliders.map(el=>Number(el.value))
+    const t=loopTrial(angle,mu,gain)
+    get('params8').textContent='First rhombus turn '+angle+'° · μ = '+mu+' · α = '+gain
+    get('gap8').textContent='Final πₐ for AB '+t.ab.p.toFixed(6)+' · BA '+t.ba.p.toFixed(6)+' · difference '+t.gap.toFixed(6)
+    get('compare8').textContent='Predicted difference '+t.predicted.toFixed(6)+' · largest final discrepancy from matched relaxation '+t.residual.toExponential(2)
+    const ctx=get('trace8').getContext('2d')
+    if(!ctx)return
+    ctx.clearRect(0,0,740,260)
+    const peak=Math.max(.01,...t.ab.trace,...t.ba.trace)
+    ctx.font='18px system-ui'
+    ctx.fillStyle='#c3d5ec'
+    ctx.fillText(peak.toFixed(2),4,22)
+    ctx.fillText('0',10,224)
+    for(let i=0;i<=8;i++){
+      ctx.fillText(String(i),58+i*82,250)
+      ctx.strokeStyle=i===4?'#a3b3ce':'#324058'
+      ctx.beginPath();ctx.moveTo(62+i*82,20);ctx.lineTo(62+i*82,220);ctx.stroke()
+    }
+    for(const [series,color,dash] of [[t.ab.trace,'#7ce3ca',[]],[t.ba.trace,'#ffb168',[9,6]]]){
+      ctx.strokeStyle=color
+      ctx.lineWidth=4
+      ctx.setLineDash(dash)
+      ctx.beginPath()
+      series.forEach((v,i)=>ctx.lineTo(62+i*82,220-200*v/peak))
+      ctx.stroke()
+    }
+    ctx.setLineDash([])
+  }
+  sliders.forEach(el=>el.oninput=update)
+  update()
+}
+if(typeof window!=='undefined')launchResearch()
 </script>
 </html>
