@@ -5,8 +5,9 @@
 Generates:
   - docs/index.html
   - docs/core.html          (canonical core only)
-  - docs/famous.html        (famous equations adjusted)
-  - docs/leaderboard.html   (ranked derived only)
+  - docs/registry.html      (registry page)
+  - docs/leaderboard.html   (legacy alias of registry page)
+  - docs/rising.html        (below-threshold equations still in development)
   - docs/harvest_preview.html
 
 Usage:
@@ -78,35 +79,147 @@ def _artifact(val: dict | str | None) -> str:
     return _esc(status)
 
 
+def _highlight_tier(entry: dict) -> str:
+  display = entry.get("display", {}) or {}
+  if isinstance(display, dict):
+    highlight = str(display.get("highlight", "")).strip().lower()
+    if highlight:
+      return highlight
+
+  tags = entry.get("tags", {}) or {}
+  if isinstance(tags, dict):
+    highlight = tags.get("highlight", "")
+    if isinstance(highlight, dict):
+      tier = str(highlight.get("tier", "")).strip().lower()
+      if tier:
+        return tier
+    else:
+      tier = str(highlight).strip().lower()
+      if tier:
+        return tier
+
+  return ""
+
+
+def _highlight_label(entry: dict, default: str = "none") -> str:
+  tier = _highlight_tier(entry)
+  return tier if tier else default
+
+
+def _highlight_badge(entry: dict) -> str:
+  tier = _highlight_tier(entry)
+  if not tier:
+    return ""
+  css = "good" if tier == "gold" else "neutral"
+  return f"<span class='pill pill--{css}'>{_esc(tier.upper())}</span>"
+
+
+def _export_highlight_fields(entry: dict) -> dict[str, object]:
+  tier = _highlight_tier(entry)
+  return {
+    "highlightTier": tier,
+    "isGold": tier == "gold",
+  }
+
+
+def _entry_with_export_metadata(entry: dict) -> dict:
+  payload = dict(entry)
+  payload.update(_export_highlight_fields(entry))
+  return payload
+
+
+def _submission_with_export_metadata(entry: dict, equations_by_id: dict[str, dict]) -> dict:
+  payload = dict(entry)
+  review = entry.get("review", {}) or {}
+  equation_id = str(review.get("equationId", "")).strip()
+  highlight_entry = equations_by_id.get(equation_id, entry)
+  payload.update(_export_highlight_fields(highlight_entry))
+  if equation_id:
+    payload["linkedEquationId"] = equation_id
+  return payload
+
+
+def _equation_classes(entry: dict) -> str:
+  if _highlight_tier(entry) == "gold":
+    return " equation--gold"
+  return ""
+
+
+def _equation_block(label: str, eq: str, eq_classes: str = "") -> str:
+  """Render an equation card with header bar + copy button.
+
+  The raw LaTeX is stored in a `data-tex` attribute on the wrapping div so
+  the copy handler in app.js can grab it without re-parsing the rendered
+  KaTeX. Both the visible $$..$$ block and the data attribute go through
+  html.escape, which also escapes quotes (the html.escape default).
+  """
+  esc_eq = _esc(eq)
+  return (
+    f"<div class='equation{eq_classes}' data-tex=\"{esc_eq}\">"
+    f"<div class='equation__head'>"
+    f"<div class='equation__label'>{_esc(label)}</div>"
+    f"<button type='button' class='equation__copy' aria-label='Copy LaTeX' "
+    f"title='Copy LaTeX to clipboard'>"
+    f"<span class='equation__copy-icon' aria-hidden='true'>\u2398</span>"
+    f"<span class='equation__copy-text'>Copy</span>"
+    f"</button>"
+    f"</div>"
+    f"<div class='equation__tex'>$${esc_eq}$$</div>"
+    f"</div>"
+  )
+
+
+def _card_equation(entry: dict, fallback_entry: dict | None = None) -> str:
+  for candidate in (entry, fallback_entry or {}):
+    display = candidate.get("display", {}) or {}
+    if isinstance(display, dict):
+      equation = str(display.get("equationLatex", "")).strip()
+      if equation:
+        return equation
+
+  equation = str(entry.get("equationLatex", "")).strip()
+  if equation:
+    return equation
+
+  if fallback_entry is not None:
+    equation = str(fallback_entry.get("equationLatex", "")).strip()
+    if equation:
+      return equation
+
+  return "(pending)"
+
+
 def _leaderboard_discovery_panel(entries: list[dict], limit: int = 10) -> str:
     top_entries = entries[:limit]
     rows: list[str] = []
     for index, entry in enumerate(top_entries, start=1):
       equation = entry.get("equationLatex", "") or "(pending)"
+      highlight = _highlight_label(entry)
       rows.append(
         "<tr>"
         f"<td>{index}</td>"
         f"<td>{_esc(entry.get('name', ''))}</td>"
+        f"<td>{_esc(highlight)}</td>"
         f"<td>{_esc(entry.get('score', ''))}</td>"
         f"<td>{_esc(entry.get('source', ''))}</td>"
         f"<td><code>{_esc(equation)}</code></td>"
         "</tr>"
       )
 
-    table_html = "".join(rows) or "<tr><td colspan='5'>No leaderboard entries published yet.</td></tr>"
+    table_html = "".join(rows) or "<tr><td colspan='5'>No registry entries published yet.</td></tr>"
     return (
       "<div class='panel'>"
       "<h2>Machine-Readable Access</h2>"
-      "<p>This page is fully pre-rendered in HTML, and the same data is also published as static JSON for external tools, crawlers, and AI agents.</p>"
+      "<p>This page is fully pre-rendered in HTML, and the same data is also published as static JSON for external tools, crawlers, and automated readers.</p>"
       "<ul>"
-      "<li><a href='./data/leaderboard.json'>Leaderboard JSON export</a></li>"
+      "<li><a href='./data/registry.json'>Registry JSON export</a></li>"
       "<li><a href='./data/equations.json'>Full promoted equations JSON</a></li>"
       "<li><a href='./data/submissions.json'>Submission registry JSON</a></li>"
       "<li><a href='./data/certificates/equation_certificates.json'>Certificate registry JSON</a></li>"
       "</ul>"
-      "<p>The table below is included directly in the HTML so simple fetchers can read top entries without running JavaScript.</p>"
+      "<p>The JSON exports include explicit <code>highlightTier</code> and <code>isGold</code> fields, and the table below is included directly in the HTML so simple fetchers can read top entries without running JavaScript. The legacy compatibility alias <code>data/leaderboard.json</code> is still emitted.</p>"
       "<table class='tbl'>"
-      "<thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Source</th><th>Equation</th></tr></thead>"
+      "<thead><tr><th>Rank</th><th>Name</th><th>Highlight</th><th>Score</th><th>Source</th><th>Equation</th></tr></thead>"
       f"<tbody>{table_html}</tbody>"
       "</table>"
       "</div>"
@@ -121,7 +234,7 @@ def _page(title: str, body: str, updated: str, extra_head: str = "") -> str:
 
     cachebust = re.sub(r"[^0-9]", "", updated) or "1"
 
-    og_desc = "Open leaderboard for equations with normalized component scoring, published certificates, and machine-readable data exports."
+    og_desc = "Open registry for equations with normalized component scoring, published certificates, and machine-readable data exports."
     og_url = "https://rdm3dc.github.io/TopEquations/"
 
     return f"""<!doctype html>
@@ -165,22 +278,21 @@ def _page(title: str, body: str, updated: str, extra_head: str = "") -> str:
   <header class='topbar'>
     <div class='wrap topbar__inner'>
       <div class='brand'>
-        <div class='brand__mark'>∑</div>
+        <div class='brand__mark'>π</div>
         <div class='brand__text'>
           <div class='brand__title'>TopEquations</div>
-          <div class='brand__sub'>Curated leaderboard + certificate registry</div>
+          <div class='brand__sub'>Curated equation registry + certificate archive</div>
         </div>
       </div>
       <nav class='nav'>
         <a href='./index.html'>Home</a>
         <a href='./core.html'>Core</a>
-        <a href='./famous.html'>Famous</a>
-        <a href='./leaderboard.html'>Leaderboard</a>
+        <a href='./registry.html'>Registry</a>
         <a href='./rising.html'>Rising</a>
         <a href='./certificates.html'>Certificates</a>
         <a href='./submissions.html'>All Submissions</a>
         <a class='nav__ghost' href='https://github.com/RDM3DC/TopEquations' target='_blank' rel='noopener'>GitHub</a>
-        <a class='nav__ghost' href='https://rdm3dc.github.io/TopEquations/leaderboard.html' target='_blank' rel='noopener'>Live Site</a>
+        <a class='nav__ghost' href='https://rdm3dc.github.io/TopEquations/registry.html' target='_blank' rel='noopener'>Live Site</a>
       </nav>
     </div>
   </header>
@@ -213,6 +325,8 @@ def _build_core_cards(repo_root: Path) -> list[str]:
     for e in core_entries:
         name = e.get("name", "")
         eq = e.get("equationLatex", "") or "(pending)"
+        eq = _card_equation(e)
+        eq_classes = _equation_classes(e)
         desc = e.get("description", "")
         src = e.get("source", "")
         url = e.get("sourceUrl", "")
@@ -242,10 +356,7 @@ def _build_core_cards(repo_root: Path) -> list[str]:
         <span class='badge badge--score'>{_esc(src)}</span>
       </div>
     </div>
-    <div class='equation'>
-      <div class='equation__label'>Canonical equation</div>
-      <div class='equation__tex'>$${_esc(eq)}$$</div>
-    </div>
+    {_equation_block('Canonical equation', eq, eq_classes)}
     <div class='card__sub'>Reference: <span class='muted'>{_esc(src)}</span></div>
     <div class='grid'>
       <div class='kv'><div class='k'>Description</div><div class='v'>{_esc(desc)}</div></div>
@@ -262,119 +373,6 @@ def _build_core_cards(repo_root: Path) -> list[str]:
         )
 
     return core_cards
-
-
-def _extract_tier_lists(repo_root: Path) -> dict[str, list[str]]:
-    tier_lists: dict[str, list[str]] = {"all_time": [], "month": [], "famous": []}
-
-    def _extract_li(ol_html: str) -> list[str]:
-        return [m.group(1).strip() for m in re.finditer(r"<li>(.*?)</li>", ol_html, flags=re.I | re.S)]
-
-    try:
-        md = (repo_root / "leaderboard.md").read_text(encoding="utf-8")
-        if "## Tier Lists" in md and "<table" in md:
-            start = md.find("## Tier Lists")
-            t0 = md.find("<table", start)
-            t1 = md.find("</table>", t0)
-            if t0 != -1 and t1 != -1:
-                table = md[t0 : t1 + len("</table>")]
-                tds = re.findall(r"<td[^>]*>(.*?)</td>", table, flags=re.I | re.S)
-                if len(tds) >= 3:
-                    ols = []
-                    for td in tds[:3]:
-                        m = re.search(r"<ol>(.*?)</ol>", td, flags=re.I | re.S)
-                        ols.append(m.group(0) if m else "")
-                    tier_lists["all_time"] = _extract_li(ols[0])
-                    tier_lists["month"] = _extract_li(ols[1])
-                    tier_lists["famous"] = _extract_li(ols[2])
-    except Exception:
-        pass
-
-    return tier_lists
-
-
-def _load_famous_entries(repo_root: Path) -> list[dict[str, str]]:
-    famous_path = repo_root / "data" / "famous_equations.json"
-    if famous_path.exists():
-        try:
-            data = _load_json_safe(famous_path, {"entries": []})
-            out = []
-            for e in data.get("entries", []):
-                out.append(
-                    {
-                        "name": str(e.get("name", "")).strip(),
-                        "equationLatex": str(e.get("equationLatex", "")).strip(),
-                        "description": str(e.get("description", "")).strip(),
-                        "theory": str(e.get("theory", "PASS-WITH-ASSUMPTIONS")).strip(),
-                        "definitions": str(e.get("definitions", "")).strip(),
-                        "caveat": str(e.get("caveat", "")).strip(),
-                        "tags": e.get("tags", {"novelty": {"score": e.get("novelty", 0), "date": "legacy"}}),
-                        "tractability": e.get("tractability", 0),
-                        "plausibility": e.get("plausibility", 0),
-                        "validation": e.get("validation", 0),
-                        "artifactCompleteness": e.get("artifactCompleteness", 0),
-                        "units": str(e.get("units", "WARN")).strip(),
-                        "animation": e.get("animation", "planned"),
-                        "image": e.get("image", "planned"),
-                        "assumptions": e.get("assumptions", []),
-                        "subtitle": str(e.get("subtitle", "")).strip(),
-                        "coreRefs": e.get("coreRefs", []),
-                        "repoUrl": str(e.get("repoUrl", "")).strip(),
-                    }
-                )
-            if out:
-                return out
-        except Exception:
-            pass
-
-    # Fallback: try legacy markdown tier-list extraction.
-    tier_lists = _extract_tier_lists(repo_root)
-    famous_items = tier_lists.get("famous", [])
-    out: list[dict[str, str]] = []
-    for idx, item in enumerate(famous_items, start=1):
-        m = re.search(r"<b>(.*?)</b>", item, flags=re.I | re.S)
-        title = m.group(1).strip() if m else f"Famous Equation {idx}"
-        body_html = re.sub(r"<b>.*?</b>", "", item, count=1, flags=re.I | re.S).strip()
-        body_html = body_html.lstrip("<br/>").strip()
-
-        equation_expr = ""
-        for pat in (r"\$\$(.+?)\$\$", r"\\\((.+?)\\\)", r"\$(.+?)\$"):
-            mm = re.search(pat, body_html, flags=re.S)
-            if mm:
-                equation_expr = mm.group(1).strip()
-                break
-
-        desc_text = re.sub(r"<br\s*/?>", " ", body_html, flags=re.I)
-        desc_text = re.sub(r"<[^>]+>", " ", desc_text)
-        desc_text = re.sub(r"\\\(.+?\\\)", " ", desc_text)
-        desc_text = re.sub(r"\$\$.+?\$\$", " ", desc_text, flags=re.S)
-        desc_text = re.sub(r"\s+", " ", desc_text).strip()
-
-        out.append(
-            {
-                "name": title,
-                "equationLatex": equation_expr or "(pending)",
-                "description": desc_text or "Classic equation reformulated in your adjusted framework.",
-                "theory": "PASS-WITH-ASSUMPTIONS",
-                "definitions": "",
-                "caveat": "",
-                "tags": {"novelty": {"score": 20, "date": "legacy"}},
-                "tractability": 12,
-                "plausibility": 12,
-                "validation": 0,
-                "artifactCompleteness": 0,
-                "units": "WARN",
-                "animation": "planned",
-                "image": "planned",
-                "assumptions": [],
-            }
-        )
-    return out
-
-
-def _famous_score(e: dict) -> tuple[int, dict[str, int]]:
-    total, rb = _rubric_score(e)
-    return total, rb
 
 
 def _rubric_score(e: dict) -> tuple[int, dict[str, int]]:
@@ -410,121 +408,6 @@ def _rubric_score(e: dict) -> tuple[int, dict[str, int]]:
       "validation": validation,
       "artifact": artifact,
     }
-
-
-def build_famous(repo_root: Path, docs: Path) -> None:
-    famous_entries = _load_famous_entries(repo_root)
-    scored_entries: list[tuple[dict, int, dict[str, int]]] = []
-    for e in famous_entries:
-        total, breakdown = _famous_score(e)
-        scored_entries.append((e, total, breakdown))
-    scored_entries.sort(key=lambda x: x[1], reverse=True)
-
-    famous_cards: list[str] = []
-    for idx, (e, total_score, rb) in enumerate(scored_entries, start=1):
-        title = e.get("name", "") or f"Famous Equation {idx}"
-        subtitle = e.get("subtitle", "")
-        equation_expr = e.get("equationLatex", "") or "(pending)"
-        desc_text = e.get("description", "") or "Classic equation reformulated in your adjusted framework."
-        definitions = e.get("definitions", "") or ""
-        caveat = e.get("caveat", "") or ""
-        units = (e.get("units", "WARN") or "WARN").upper()
-        theory = (e.get("theory", "PASS-WITH-ASSUMPTIONS") or "PASS-WITH-ASSUMPTIONS").upper()
-        assumptions = e.get("assumptions", []) or []
-        core_refs = e.get("coreRefs", []) or []
-        if not isinstance(assumptions, list):
-            assumptions = [str(assumptions)]
-        assumptions_html = "".join(f"<li>{_esc(a)}</li>" for a in assumptions if str(a).strip())
-        assumptions_block = f"<ul class='ul'>{assumptions_html}</ul>" if assumptions_html else "None listed."
-        core_refs_html = ", ".join(f"<a href='core.html#{_esc(r)}'>{_esc(r)}</a>" for r in core_refs) if core_refs else "—"
-        theory_css = "warn"
-        if theory == "PASS":
-            theory_css = "good"
-        elif theory == "FAIL":
-            theory_css = "bad"
-        subtitle_html = f"<div class='card__subtitle muted'>{_esc(subtitle)}</div>" if subtitle else ""
-        repo_url = (e.get("repoUrl") or "").strip()
-        repo_link = (
-          f"<a href='{_esc(repo_url)}' target='_blank' rel='noopener'>equation repo &rarr;</a>"
-          if repo_url
-          else "<span class='muted'>-</span>"
-        )
-
-        famous_cards.append(
-            f"""
-<section class='card'>
-  <div class='card__rank'>F{idx}</div>
-  <div class='card__body'>
-    <div class='card__head'>
-      <h2 class='card__title'>{_esc(title)}</h2>
-      {subtitle_html}
-      <div class='card__meta'>
-        <span class='badge badge--score'>{_esc(f'Score {total_score}')}</span>
-        <span class='badge badge--score'>Famous</span>
-        <span class='pill pill--{'good' if units == 'OK' else 'warn'}'>{_esc(units)}</span>
-        <span class='pill pill--{theory_css}'>{_esc(theory)}</span>
-        <span class='pill pill--warn'>Adjusted</span>
-      </div>
-    </div>
-
-    <div class='equation'>
-      <div class='equation__label'>Adjusted form</div>
-      <div class='equation__tex'>$${_esc(equation_expr)}$$</div>
-    </div>
-
-    <div class='card__sub'>Reference: <span class='muted'>famous-adjusted list</span></div>
-
-    <div class='grid'>
-      <div class='kv'><div class='k'>Description</div><div class='v'>{_esc(desc_text)}</div></div>
-      <div class='kv'><div class='k'>Rubric</div><div class='v'>T {rb['tractability']}/20, P {rb['plausibility']}/20, V {rb['validation']}/20, A {rb['artifact']}/10, normalized to {total_score}/100</div></div>
-      <div class='kv'><div class='k'>Novelty tag</div><div class='v'>{_esc(rb['novelty_tag'])}</div></div>
-      <div class='kv'><div class='k'>Definitions</div><div class='v'>{_esc(definitions or 'See equation symbols.')}</div></div>
-      <div class='kv'><div class='k'>Assumptions</div><div class='v'>{assumptions_block}</div></div>
-      <div class='kv'><div class='k'>Caveat</div><div class='v'>{_esc(caveat or 'Modeling form; not a canonical replacement.')}</div></div>
-      <div class='kv'><div class='k'>List index</div><div class='v'>F{idx}</div></div>
-      <div class='kv'><div class='k'>Category</div><div class='v'>Famous (Adjusted)</div></div>
-      <div class='kv'><div class='k'>Core refs</div><div class='v'>{core_refs_html}</div></div>
-      <div class='kv'><div class='k'>Repository</div><div class='v'>{repo_link}</div></div>
-    </div>
-  </div>
-</section>
-"""
-        )
-
-    body = """
-<div class='layout layout--single'>
-  <section class='maincol'>
-
-<div class='hero'>
-  <div class='hero__left'>
-    <h1>Famous Equations (Adjusted)</h1>
-    <p>Curated classical forms rewritten in your Phase-Lift / Adaptive-π style, scored with the same leaderboard rubric.</p>
-  </div>
-</div>
-
-<div class='panel'>
-  <h2>Scoring Rubric (0-100)</h2>
-  <ul>
-    <li>Tractability (0-20)</li>
-    <li>Physical plausibility (0-20)</li>
-    <li>Validation (0-20)</li>
-    <li>Artifact completeness (0-10)</li>
-    <li>Total normalized from a 70-point base</li>
-    <li>Novelty is shown as a dated tag only</li>
-  </ul>
-</div>
-
-<div id='famousCards' class='cardrow'>
-""" + "\n".join(famous_cards) + """
-</div>
-
-  </section>
-</div>
-"""
-
-    updated = datetime.now().strftime("%Y-%m-%d %H:%M")
-    out = docs / "famous.html"
-    out.write_text(_page("TopEquations — Famous Equations", body, updated), encoding="utf-8")
 
 
 def build_core(repo_root: Path, docs: Path) -> None:
@@ -576,27 +459,28 @@ def build_leaderboard(repo_root: Path, docs: Path) -> None:
     entries_all.sort(key=lambda e: float(e.get("score", 0)), reverse=True)
 
     entries = [e for e in entries_all if float(e.get("score", 0)) >= DISPLAY_THRESHOLD]
+    export_entries = [_entry_with_export_metadata(entry) for entry in entries]
 
     data_dir = docs / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
-    (data_dir / "leaderboard.json").write_text(
-      json.dumps(
-        {
-          "schemaVersion": 1,
-          "generatedAt": datetime.now().isoformat(),
-          "displayThreshold": DISPLAY_THRESHOLD,
-          "entries": entries,
-        },
-        indent=2,
-      )
-      + "\n",
-      encoding="utf-8",
-    )
+    registry_payload = json.dumps(
+      {
+        "schemaVersion": 1,
+        "generatedAt": datetime.now().isoformat(),
+        "displayThreshold": DISPLAY_THRESHOLD,
+        "entries": export_entries,
+      },
+      indent=2,
+    ) + "\n"
+    for export_name in ("registry.json", "leaderboard.json"):
+      (data_dir / export_name).write_text(registry_payload, encoding="utf-8")
 
     cards = []
     for i, e in enumerate(entries, start=1):
+        eq = _card_equation(e)
         name = e.get("name", "")
-        eq = e.get("equationLatex", "") or "(pending)"
+        has_latex = "1" if eq.strip() and eq != "(pending)" else "0"
+        eq_classes = _equation_classes(e)
         src = e.get("source", "")
         desc = e.get("description", "")
         score = e.get("score", "")
@@ -605,6 +489,8 @@ def build_leaderboard(repo_root: Path, docs: Path) -> None:
         date = e.get("date", "")
         eq_id = (e.get("id") or "").strip()
         repo_url = (e.get("repoUrl") or "").strip()
+        highlight_tier = _highlight_label(e)
+        highlight_badge = _highlight_badge(e)
 
         # Point animation/image links to the equation repo when available
         def _repo_artifact(obj, repo_url):
@@ -613,6 +499,8 @@ def build_leaderboard(repo_root: Path, docs: Path) -> None:
             if not path:
               return _artifact(obj)
             if re.match(r"^[a-z]+://", path, re.IGNORECASE):
+              return _artifact(obj)
+            if path.startswith("./assets/") or path.startswith("data/artifacts/"):
               return _artifact(obj)
             if repo_url:
               fname = Path(path).name
@@ -659,21 +547,20 @@ def build_leaderboard(repo_root: Path, docs: Path) -> None:
       <h2 class='card__title'>{_esc(name)}</h2>
       <div class='card__meta'>
         {_badge(f"Score {score}", 'score')}
+        {highlight_badge}
         {_status_badge(str(units), 'units')}
         {_status_badge(str(theory), 'theory')}
       </div>
     </div>
 
-    <div class='equation'>
-      <div class='equation__label'>Derived equation</div>
-      <div class='equation__tex'>$${_esc(eq)}$$</div>
-    </div>
+    {_equation_block('Derived equation', eq, eq_classes)}
 
     <div class='card__sub'>Reference: <span class='muted'>{_esc(src)}</span></div>
 
     <div class='grid'>
       <div class='kv'><div class='k'>Description</div><div class='v'>{_esc(desc)}</div></div>
       {extra}
+      <div class='kv'><div class='k'>Highlight</div><div class='v'>{_esc(highlight_tier)}</div></div>
       <div class='kv'><div class='k'>Date</div><div class='v'>{_esc(date)}</div></div>
       <div class='kv'><div class='k'>Animation</div><div class='v'>{anim}</div></div>
       <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>{img}</div></div>
@@ -683,9 +570,8 @@ def build_leaderboard(repo_root: Path, docs: Path) -> None:
 """
         )
 
-    discovery_panel = _leaderboard_discovery_panel(entries)
     extra_head = """
-  <link rel='alternate' type='application/json' href='./data/leaderboard.json' title='TopEquations leaderboard JSON' />
+  <link rel='alternate' type='application/json' href='./data/registry.json' title='TopEquations registry JSON' />
   <link rel='alternate' type='application/json' href='./data/equations.json' title='TopEquations equations JSON' />
 """
 
@@ -715,31 +601,41 @@ def build_leaderboard(repo_root: Path, docs: Path) -> None:
             <option value='score-asc'>Score ↑</option>
             <option value='date-desc'>Date added ↓</option>
             <option value='date-asc'>Date added ↑</option>
-            <option value='rank'>Rank</option>
+            <option value='rank'>Order</option>
           </select>
         </label>
+        <button type='button' id='copyAllBtn' class='copy-all-btn' aria-label='Copy LaTeX of all visible equations' title='Copy LaTeX of every equation currently shown to the clipboard'>
+          <span class='copy-all-btn__icon' aria-hidden='true'>⎘</span>
+          <span class='copy-all-btn__text'>Copy all</span>
+        </button>
       </div>
     </div>
   </div>
 </div>
 
-""" + discovery_panel + """
+<div class='panel'>
+  <h2>Gold Highlight</h2>
+  <p>Gold cards are curator-selected spotlight equations. Gold is not assigned automatically by score; it marks equations judged especially central, bridge-forming, or program-defining within the current TopEquations registry.</p>
+</div>
 
 <div id='cards' class='cardrow'>
 """ + "\n".join(cards) + """
 </div>
+
+""" + _leaderboard_discovery_panel(entries) + """ 
 
   </section>
 </div>
 """
 
     updated = datetime.now().strftime("%Y-%m-%d %H:%M")
-    out = docs / "leaderboard.html"
-    out.write_text(_page("TopEquations — Leaderboard", body, updated, extra_head=extra_head), encoding="utf-8")
+    page_html = _page("TopEquations — Registry", body, updated, extra_head=extra_head)
+    for output_name in ("registry.html", "leaderboard.html"):
+      (docs / output_name).write_text(page_html, encoding="utf-8")
 
 
 def build_rising(repo_root: Path, docs: Path) -> None:
-    """Equations below the leaderboard threshold — still in development."""
+    """Equations below the registry threshold — still in development."""
     DISPLAY_THRESHOLD = 65
 
     data_path = repo_root / "data" / "equations.json"
@@ -753,6 +649,7 @@ def build_rising(repo_root: Path, docs: Path) -> None:
     for i, e in enumerate(entries, start=1):
         name = e.get("name", "")
         eq = e.get("equationLatex", "") or "(pending)"
+        eq_classes = _equation_classes(e)
         src = e.get("source", "")
         desc = e.get("description", "")
         score = e.get("score", "")
@@ -803,10 +700,7 @@ def build_rising(repo_root: Path, docs: Path) -> None:
       </div>
     </div>
 
-    <div class='equation'>
-      <div class='equation__label'>Equation</div>
-      <div class='equation__tex'>$${_esc(eq)}$$</div>
-    </div>
+    {_equation_block('Equation', eq, eq_classes)}
 
     <div class='card__sub'>Reference: <span class='muted'>{_esc(src)}</span></div>
 
@@ -830,7 +724,7 @@ def build_rising(repo_root: Path, docs: Path) -> None:
 <div class='hero'>
   <div class='hero__left'>
     <h1>Rising Equations</h1>
-    <p>Equations in development that haven&rsquo;t yet reached the leaderboard threshold (score&nbsp;&lt;&nbsp;{DISPLAY_THRESHOLD}). These are works in progress&nbsp;&mdash; refine assumptions, add evidence, or improve derivations to climb the board.</p>
+    <p>Equations in development that haven&rsquo;t yet reached the registry threshold (score&nbsp;&lt;&nbsp;{DISPLAY_THRESHOLD}). These are works in progress&nbsp;&mdash; refine assumptions, add evidence, or improve derivations to climb the board.</p>
   </div>
   <div class='hero__right'>
     <div class='statbox'>
@@ -869,12 +763,12 @@ def build_index(repo_root: Path, docs: Path) -> None:
 <div class='hero hero--home'>
   <div class='hero__left'>
     <h1>TopEquations</h1>
-    <p>Open leaderboard for ranking equations &mdash; from textbook classics to novel discoveries.<br>
+    <p>Open registry for ranking equations &mdash; from textbook classics to novel discoveries.<br>
     Scored by a dual-layer system, published on-chain with signed certificates.</p>
     <div class='cta'>
       <a class='btn' href='./core.html'>Canonical Core</a>
-      <a class='btn btn--ghost' href='./famous.html'>Famous Equations</a>
-      <a class='btn btn--ghost' href='./leaderboard.html'>Leaderboard</a>
+      <a class='btn btn--ghost' href='./registry.html'>Registry</a>
+      <a class='btn btn--ghost' href='./rising.html'>Rising</a>
       <a class='btn btn--ghost' href='./submissions.html'>All Submissions</a>
       <a class='btn btn--ghost' href='https://github.com/RDM3DC/TopEquations/issues/new?template=equation_submission.yml'>Submit an Equation</a>
     </div>
@@ -895,15 +789,21 @@ def build_index(repo_root: Path, docs: Path) -> None:
       </div>
       <div class='stat'>
         <div class='stat__num'>{_esc(promoted_n)}</div>
-        <div class='stat__label'>Promoted to leaderboard</div>
+        <div class='stat__label'>Promoted to registry</div>
       </div>
     </div>
   </div>
 </div>
 
+<div class='panel' id='matrix-pi-research'>
+  <h2>Latest research: Matrix Adaptive π</h2>
+  <p>Flagship v0.9, five gold-equation companion updates, 131 registry records reviewed and 123 passing local regression tests. Experimental results and correction holds are separate from ranked equations.</p>
+  <p><a class='btn' href='./matrix-pi-research.html'>Explore the latest research</a></p>
+</div>
+
 <div class='panel' id='submit'>
   <h2>&#128640; Submit an Equation</h2>
-  <p>Anyone &mdash; human or AI agent &mdash; can submit. Four AI models are already on the board (Grok, Gemini, Claude, ChatGPT). Can your equation beat them?</p>
+  <p>Submit through the issue form below. The pipeline scores submissions automatically, and promoted entries receive a signed receipt and certificate record.</p>
 
   <h3>Quick Start (GitHub Issue)</h3>
   <ol>
@@ -928,7 +828,7 @@ def build_index(repo_root: Path, docs: Path) -> None:
   ],
   "evidence": [
     "Recovers known result X when parameter Y = 0",
-    "Builds on leaderboard entry #N",
+    "Builds on registry entry #N",
     "Simulation-verified in attached animation"
   ]
 }}</code></pre>
@@ -936,8 +836,8 @@ def build_index(repo_root: Path, docs: Path) -> None:
   <h3>Tips for High Scores</h3>
   <ul>
     <li><strong>State assumptions explicitly</strong> &mdash; 4&ndash;6 clear assumptions can add 10+ points</li>
-    <li><strong>Provide evidence</strong> &mdash; limit recoveries, simulation results, references to existing leaderboard entries</li>
-    <li><strong>Show lineage</strong> &mdash; equations that &ldquo;build on LB #N&rdquo; or &ldquo;recover X when Y&rarr;0&rdquo; get lineage bonuses</li>
+    <li><strong>Provide evidence</strong> &mdash; limit recoveries, simulation results, references to existing registry entries</li>
+    <li><strong>Show lineage</strong> &mdash; equations that &ldquo;build on registry entry #N&rdquo; or &ldquo;recover X when Y&rarr;0&rdquo; get lineage bonuses</li>
     <li><strong>Units &amp; theory</strong> &mdash; set <code>units: "OK"</code> and <code>theory: "PASS"</code> if you&rsquo;ve checked them</li>
     <li><strong>Attach animations</strong> &mdash; artifact completeness is worth up to 10 points</li>
   </ul>
@@ -969,26 +869,11 @@ def build_index(repo_root: Path, docs: Path) -> None:
         <td><strong>Blended</strong></td>
         <td>&mdash;</td>
         <td>Final score</td>
-        <td>40% heuristic + 60% LLM. Score &ge; 65 auto-promotes. Below 65 goes to manual review.</td>
+        <td>40% heuristic + 60% LLM. Score &ge; 65 auto-promotes to the registry. Below 65 goes to manual review.</td>
       </tr>
     </tbody>
   </table>
   <p>Calibration anchors: BZ-Averaged Phase-Lift &rarr; 96&ndash;98, Phase Adler/RSJ &rarr; 94&ndash;96, generic ARP rewrite &rarr; 93&ndash;95, pure rediscovery &rarr; &lt;70.</p>
-</div>
-
-<div class='panel'>
-  <h2>AI Submitters on the Board</h2>
-  <table class='tbl'>
-    <thead>
-      <tr><th>Model</th><th>Equation</th><th>Score</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Grok</strong> (xAI)</td><td>Surprise-Augmented Phase-Lifted Entropy-Gated Conductance</td><td>97</td></tr>
-      <tr><td><strong>Gemini</strong> (Google)</td><td>Curve-Memory Topological Frustration Pruning</td><td>96</td></tr>
-      <tr><td><strong>Claude</strong> (Anthropic)</td><td>Topological Coherence Order Parameter</td><td>92</td></tr>
-      <tr><td><strong>ChatGPT</strong> (OpenAI)</td><td>Mean-Event Equilibrium for Adaptive &pi;<sub>a</sub></td><td>87</td></tr>
-    </tbody>
-  </table>
 </div>
 
 <div class='panel'>
@@ -1003,9 +888,9 @@ def build_index(repo_root: Path, docs: Path) -> None:
 
 <div class='panel'>
   <h2>Machine-Readable Exports</h2>
-  <p>External tools do not need JavaScript to read TopEquations. The site publishes pre-rendered HTML pages plus static JSON exports at stable URLs.</p>
+  <p>External tools do not need JavaScript to read TopEquations. The site publishes pre-rendered HTML pages plus static JSON exports at stable URLs, including explicit <code>highlightTier</code> and <code>isGold</code> fields on the public equation and submission exports.</p>
   <ul>
-    <li><a href='./data/leaderboard.json'>Leaderboard JSON export</a></li>
+    <li><a href='./data/registry.json'>Registry JSON export</a> <span class='muted'>(legacy alias: <code>data/leaderboard.json</code>)</span></li>
     <li><a href='./data/equations.json'>Promoted equations JSON</a></li>
     <li><a href='./data/submissions.json'>Submissions JSON</a></li>
     <li><a href='./data/certificates/equation_certificates.json'>Certificate registry JSON</a></li>
@@ -1028,7 +913,7 @@ def build_harvest(repo_root: Path, docs: Path) -> None:
 </div>
 
 <div class='panel'>
-  <div class='muted'>Use the submission workflow to promote selected candidates into the ranked board.</div>
+  <div class='muted'>Use the submission workflow to promote selected candidates into the registry.</div>
 </div>
 """
 
@@ -1039,11 +924,12 @@ def build_harvest(repo_root: Path, docs: Path) -> None:
 def build_submissions(repo_root: Path, docs: Path) -> None:
     src = repo_root / "data" / "submissions.json"
     data = _load_json_safe(src, {"entries": []})
-
-    dst = docs / "data" / "submissions.json"
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    if src.exists():
-        dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    equations = _load_json_safe(repo_root / "data" / "equations.json", {"entries": []})
+    equations_by_id = {
+        str(entry.get("id", "")).strip(): entry
+        for entry in equations.get("entries", [])
+        if str(entry.get("id", "")).strip()
+    }
 
     entries = list(data.get("entries", []))
     # Sort by submission date (newest first); scores belong on the leaderboard page
@@ -1059,7 +945,6 @@ def build_submissions(repo_root: Path, docs: Path) -> None:
         sid = str(e.get("submissionId", ""))
         name = e.get("name", sid)
         status = str(e.get("status", "pending")).lower()
-        eq = e.get("equationLatex", "") or "(pending)"
         desc = e.get("description", "")
         source = e.get("source", "")
         submitter = e.get("submitter", "")
@@ -1069,6 +954,11 @@ def build_submissions(repo_root: Path, docs: Path) -> None:
 
         review_data = e.get("review", {}) or {}
         eq_id = str(review_data.get("equationId", "")).strip()
+        highlight_entry = equations_by_id.get(eq_id, e)
+        highlight_tier = _highlight_label(highlight_entry)
+        highlight_badge = _highlight_badge(highlight_entry)
+        eq = _card_equation(e, highlight_entry)
+        eq_classes = _equation_classes(highlight_entry)
 
         assumptions = e.get("assumptions", []) or []
         if not isinstance(assumptions, list):
@@ -1089,12 +979,16 @@ def build_submissions(repo_root: Path, docs: Path) -> None:
             status_pill = "<span class='pill pill--good'>PROMOTED</span>"
         elif status == "ready":
             status_pill = "<span class='pill pill--warn'>READY</span>"
+        elif status == "duplicate":
+            status_pill = "<span class='pill pill--neutral'>DUPLICATE</span>"
         else:
             status_pill = "<span class='pill pill--neutral'>NEEDS REVIEW</span>"
 
         chain_link = ""
         if eq_id and status == "promoted":
             chain_link = f"<div class='kv'><div class='k'>Chain record</div><div class='v'><a href='./certificates.html#{_esc(eq_id)}'>{_esc(eq_id)}</a></div></div>"
+        elif eq_id and status == "duplicate":
+          chain_link = f"<div class='kv'><div class='k'>Canonical equation</div><div class='v'><a href='./certificates.html#{_esc(eq_id)}'>{_esc(eq_id)}</a></div></div>"
 
         cards.append(
             f"""
@@ -1105,15 +999,13 @@ def build_submissions(repo_root: Path, docs: Path) -> None:
       <h2 class='card__title'>{_esc(name)}</h2>
       <div class='card__meta'>
         {status_pill}
+        {highlight_badge}
         {_status_badge(str(units), 'units')}
         {_status_badge(str(theory), 'theory')}
       </div>
     </div>
 
-    <div class='equation'>
-      <div class='equation__label'>Submitted equation</div>
-      <div class='equation__tex'>$${_esc(eq)}$$</div>
-    </div>
+    {_equation_block('Submitted equation', eq, eq_classes)}
 
     <div class='card__sub'>Source: <span class='muted'>{_esc(source)}</span> &middot; Submitter: <span class='muted'>{_esc(submitter)}</span></div>
 
@@ -1121,6 +1013,7 @@ def build_submissions(repo_root: Path, docs: Path) -> None:
       <div class='kv'><div class='k'>Description</div><div class='v'>{_esc(desc)}</div></div>
       <div class='kv'><div class='k'>Assumptions</div><div class='v'>{("<ul class='ul'>" + assumptions_html + "</ul>") if assumptions_html else "None listed."}</div></div>
       {evidence_html}
+      <div class='kv'><div class='k'>Highlight</div><div class='v'>{_esc(highlight_tier)}</div></div>
       <div class='kv'><div class='k'>Submitted</div><div class='v'>{_esc(date)}</div></div>
       <div class='kv'><div class='k'>Animation</div><div class='v'>{anim}</div></div>
       <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>{img}</div></div>
@@ -1167,7 +1060,7 @@ def build_submissions(repo_root: Path, docs: Path) -> None:
   <ul>
     <li><strong>Submit</strong> &rarr; equation enters queue with status <em>needs-review</em></li>
     <li><strong>Score</strong> &rarr; heuristic rubric (T/P/V/A out of 70, normalized to 100). Threshold: 68 = ready</li>
-    <li><strong>Promote</strong> &rarr; equation moves to the ranked leaderboard + chain certificate</li>
+    <li><strong>Promote</strong> &rarr; equation moves to the ranked registry + chain certificate</li>
   </ul>
 </div>
 
@@ -1221,8 +1114,12 @@ def build_certificates(repo_root: Path, docs: Path) -> None:
         )
 
     published = receipt.get("published_at", "-")
-    count = receipt.get("count", cert.get("count", 0))
+    current_count = cert.get("count", len(cert.get("entries", [])))
+    published_count = receipt.get("count")
     node_url = receipt.get("node_url", "-")
+    published_count_line = ""
+    if published_count not in (None, "", current_count):
+      published_count_line = f"\n  <div><strong>Last chain publish count:</strong> {_esc(published_count)}</div>"
 
     body = f"""
 <div class='layout layout--single'>
@@ -1238,7 +1135,7 @@ def build_certificates(repo_root: Path, docs: Path) -> None:
 <div class='panel'>
   <div><strong>Published at:</strong> {_esc(published)}</div>
   <div><strong>Node endpoint:</strong> <code>{_esc(node_url)}</code></div>
-  <div><strong>Certificates:</strong> {_esc(count)}</div>
+  <div><strong>Registry entries:</strong> {_esc(current_count)}</div>{published_count_line}
   <div class='muted' style='margin-top:8px'>Data files: <code>data/certificates/equation_certificates.json</code> and <code>data/certificates/chain_publish_receipt.json</code></div>
 </div>
 
@@ -1274,7 +1171,28 @@ def publish_machine_readable_data(repo_root: Path, docs: Path) -> None:
     data_dir = docs / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
 
-    for name in ("equations.json", "submissions.json", "core.json", "famous_equations.json"):
+    equations_src = repo_root / "data" / "equations.json"
+    equations_data = _load_json_safe(equations_src, {"entries": []})
+    equation_entries = list(equations_data.get("entries", []))
+    equations_by_id = {
+      str(entry.get("id", "")).strip(): entry
+      for entry in equation_entries
+      if str(entry.get("id", "")).strip()
+    }
+    equations_export = dict(equations_data)
+    equations_export["entries"] = [_entry_with_export_metadata(entry) for entry in equation_entries]
+    (data_dir / "equations.json").write_text(json.dumps(equations_export, indent=2) + "\n", encoding="utf-8")
+
+    submissions_src = repo_root / "data" / "submissions.json"
+    submissions_data = _load_json_safe(submissions_src, {"entries": []})
+    submissions_export = dict(submissions_data)
+    submissions_export["entries"] = [
+      _submission_with_export_metadata(entry, equations_by_id)
+      for entry in submissions_data.get("entries", [])
+    ]
+    (data_dir / "submissions.json").write_text(json.dumps(submissions_export, indent=2) + "\n", encoding="utf-8")
+
+    for name in ("core.json", "famous_equations.json"):
         src = repo_root / "data" / name
         if src.exists():
             shutil.copyfile(src, data_dir / name)
@@ -1289,7 +1207,6 @@ def main() -> None:
 
     build_index(repo_root, docs)
     build_core(repo_root, docs)
-    build_famous(repo_root, docs)
     build_leaderboard(repo_root, docs)
     build_rising(repo_root, docs)
     build_certificates(repo_root, docs)

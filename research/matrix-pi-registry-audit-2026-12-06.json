@@ -1,0 +1,1715 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pinned source registry and submission triage, not per-equation numerical or formal validation.",
+  "sourceCommit": "b335a3241f36d0ea3453a36039bdcdd4e5d2f410",
+  "sourceFiles": [
+    {
+      "path": "data/equations.json",
+      "sha": "470fa4914e472b3ceb7414008a4ca7d0ecbd2f11"
+    },
+    {
+      "path": "data/core.json",
+      "sha": "ea26ab4dc5f10a94b1601dba3f9cd2688fab26c4"
+    },
+    {
+      "path": "data/submissions.json",
+      "sha": "abb6a45037f16186d8934efeaae0c192e35e368e"
+    }
+  ],
+  "counts": {
+    "constitutive-model-review": 51,
+    "phase-or-topology-preserve": 39,
+    "metric-extension": 7,
+    "correction-or-evidence-hold": 14,
+    "baseline-preserve": 9,
+    "flat-branch-preserve": 11
+  },
+  "submissionCounts": {
+    "baseline-preserve": 5,
+    "constitutive-model-review": 31,
+    "phase-or-topology-preserve": 14,
+    "correction-or-evidence-hold": 8,
+    "flat-branch-preserve": 12,
+    "unlinked-review": 1,
+    "metric-extension": 1,
+    "new-matrix-pi-candidate": 6
+  },
+  "derived": [
+    {
+      "id": "eq-surprise-weighted-frustration-healed-bz-conductance-law",
+      "name": "Surprise-Weighted Frustration-Healed BZ Conductance Law",
+      "source_index": 1,
+      "classification": "constitutive-model-review",
+      "review": "Highest ranked: use area-aware Eq 106 diagnostic and directional metric current separately. Require bounded gate and positive-real conductance proof; bounded decay alone does not ensure passivity.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-redshift",
+      "name": "ARP Redshift Law (derived mapping)",
+      "source_index": 2,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-bz-phase-lifted-complex-conductance-entropy-gated",
+      "name": "BZ-Averaged Phase-Lifted Complex Conductance Update (Entropy-Gated)",
+      "source_index": 3,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-ahc-parity-flip-rate",
+      "name": "AHC Parity Flip-Rate (locking observable)",
+      "source_index": 4,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-qwz-bz-avg-ruler-mass",
+      "name": "BZ-Averaged Ruler Coupling for Single-Jump QWZ Transition",
+      "source_index": 5,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-ahc-step-limit",
+      "name": "AHC Adaptive Step-Limit Update (πₐ clip)",
+      "source_index": 6,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-qwz-pia-modulated-mass",
+      "name": "pi_a-Modulated QWZ Mass (momentum-dependent; re-entrant transitions)",
+      "source_index": 7,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-ahc-running-winding",
+      "name": "AHC Running Winding + Parity",
+      "source_index": 8,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-phase-critical-collapse",
+      "name": "Phase-Coupled Stability Threshold Law",
+      "source_index": 9,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-ahc-pi-a-update",
+      "name": "AHC Adaptive πₐ Update (discrete)",
+      "source_index": 10,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-redshift-bounded-oscillation",
+      "name": "ARP Redshift Law with Bounded Oscillatory Steering",
+      "source_index": 11,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-phase-lifted-complex-conductance",
+      "name": "Phase-Lifted Complex Conductance Update",
+      "source_index": 12,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-ahc-candidate-unwrap",
+      "name": "AHC Candidate Unwrap (standard 2π lift)",
+      "source_index": 13,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-ahc-residual",
+      "name": "AHC Residual",
+      "source_index": 14,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-temp-conductance",
+      "name": "Temperature-Dependent Conductance Law",
+      "source_index": 15,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-ahc-event-stimulus",
+      "name": "AHC Event Stimulus (phase-jump indicator)",
+      "source_index": 16,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-lyapunov-stability",
+      "name": "ARP Lyapunov Stability Form (template)",
+      "source_index": 17,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-gradient-flow-bridge",
+      "name": "ARP as Gradient Flow in Adaptive-π Geometry",
+      "source_index": 18,
+      "classification": "metric-extension",
+      "review": "Directional ratio sqrt(v^T B v / v^T v) recovers scalar Omega. Re-derive gradient under stated Kirchhoff boundary and budget conditions; no physical conductance identification.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-curve-memory-137",
+      "name": "Curve Memory Fine-Structure Emergence",
+      "source_index": 19,
+      "classification": "correction-or-evidence-hold",
+      "review": "Fine-structure constant claim requires independent derivation and physical evidence, not a fitted resonance.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-shield-mechanic-arp",
+      "name": "Shielding Mechanism Law (ARP)",
+      "source_index": 20,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-parity-pump",
+      "name": "Parity Pump (πₐ-gradient ℤ₂ flip mechanism)",
+      "source_index": 21,
+      "classification": "correction-or-evidence-hold",
+      "review": "For smooth globally defined positive pi_a on a closed loop, integral d(log pi_a)=0. A nontrivial connection or singularity would be a different model.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-dyn-constants-union",
+      "name": "Unified Dynamic Constants Law",
+      "source_index": 22,
+      "classification": "correction-or-evidence-hold",
+      "review": "Do not treat e, c, or other conventional constants as dynamically changing without defined units and physical evidence.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-pi-a-gauged-phase-lift",
+      "name": "πₐ-Gauged Phase-Lift (adaptive unwrap + invariants)",
+      "source_index": 23,
+      "classification": "correction-or-evidence-hold",
+      "review": "Sum of absolute sheet indices can depend on sampling; use net increments for ordinary lifted winding, with separate normalized phase for variable-period model.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-redshift-arp-superc",
+      "name": "Redshift-ARP Superconductivity Law",
+      "source_index": 24,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-phase-lift-unwrapping",
+      "name": "Adaptive Phase-Lift Unwrap Recurrence (pi_a-gauged)",
+      "source_index": 25,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-weighted-dirichlet-energy",
+      "name": "Weighted Dirichlet Energy (ARP learns Omega-geodesics)",
+      "source_index": 26,
+      "classification": "metric-extension",
+      "review": "Replace Omega_e by directional metric ratio as a lineage-compatible graph weighting; alternative physical C/L is a different constitutive law.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-un-det-phase",
+      "name": "U(N) Det-Phase on Lifted Branch",
+      "source_index": 27,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-connection-chern",
+      "name": "Adaptive Connection and Adaptive Chern Number (Theorem B candidate)",
+      "source_index": 28,
+      "classification": "correction-or-evidence-hold",
+      "review": "If rescaled A is a global smooth one-form on a closed torus, integral dA=0. Nonzero Chern class requires compatible bundle transition functions and normalized curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-parity-from-adaptive-chern",
+      "name": "Parity Pump Law from Adaptive Chern",
+      "source_index": 29,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-cm-integration-state",
+      "name": "Curve-Memory Integration State (unified closed loop)",
+      "source_index": 30,
+      "classification": "metric-extension",
+      "review": "Keep scalar phase and memory state; append B, scale, shape, orientation and parity as distinct variables. No matrix-valued phase wrap.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-un-wilson-holonomy",
+      "name": "U(N) Wilson / Holonomy",
+      "source_index": 31,
+      "classification": "baseline-preserve",
+      "review": "Retain reference identity, historical baseline, or conditional dimensional formula. Do not replace classical constants or assume optical data imply full spacetime curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-dimensionless-phase-flow",
+      "name": "Dimensionless Lifted Phase Flow (pi_a-driven pump term)",
+      "source_index": 32,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-monodromy-spectrum",
+      "name": "Adaptive Monodromy Spectrum (bifurcation framework)",
+      "source_index": 33,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-discriminant-set",
+      "name": "Adaptive Discriminant Set for Parity/Winding Stability",
+      "source_index": 34,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-qwz-engineered-single-jump",
+      "name": "Engineered Pinch-to-Transition Mass Drive (single-jump toy)",
+      "source_index": 35,
+      "classification": "baseline-preserve",
+      "review": "Retain reference identity, historical baseline, or conditional dimensional formula. Do not replace classical constants or assume optical data imply full spacetime curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-paper1-adler-rsj-phase",
+      "name": "Phase (Adler/RSJ) Dynamics",
+      "source_index": 36,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-paper1-arp-reinforce-decay",
+      "name": "Generic ARP Reinforce/Decay Law",
+      "source_index": 37,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-paper1-activity-closure",
+      "name": "Activity Closure A = G|sinφ| (Parity Lock Mechanism)",
+      "source_index": 38,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-paper1-slip-asymptote",
+      "name": "Slip-Regime Asymptote (1/π Signature)",
+      "source_index": 39,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-paper1-langevin-noise",
+      "name": "Noise-Robust Langevin Extension (Rounded Transition)",
+      "source_index": 40,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-paper1-qwz-hamiltonian",
+      "name": "QWZ Chern-Insulator Hamiltonian (Reference Form)",
+      "source_index": 41,
+      "classification": "baseline-preserve",
+      "review": "Retain reference identity, historical baseline, or conditional dimensional formula. Do not replace classical constants or assume optical data imply full spacetime curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-paper1-adaptive-geometry-mass",
+      "name": "Adaptive Geometry → Effective Mass Channel (Step-2 Coupling)",
+      "source_index": 42,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-paper1-chern-marker-bianco-resta",
+      "name": "Real-Space Chern Marker (Bianco–Resta, Open Boundaries)",
+      "source_index": 43,
+      "classification": "baseline-preserve",
+      "review": "Retain reference identity, historical baseline, or conditional dimensional formula. Do not replace classical constants or assume optical data imply full spacetime curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-mesh-synced-certificate-consistency",
+      "name": "Mesh-Synced Certificate Consistency",
+      "source_index": 44,
+      "classification": "baseline-preserve",
+      "review": "Retain reference identity, historical baseline, or conditional dimensional formula. Do not replace classical constants or assume optical data imply full spacetime curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-entropy-production-rate-aepr",
+      "name": "Adaptive Entropy Production Rate (AEPR)",
+      "source_index": 45,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-entropy-production-rate-aepr-e-aepr-2",
+      "name": "Adaptive Entropy Production Rate (AEPR)",
+      "source_index": 46,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-hlatn-white-paper-eqn-7",
+      "name": "HLATN_White_Paper — eqn 7",
+      "source_index": 47,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-hlatn-white-paper-eqn-10",
+      "name": "HLATN_White_Paper — eqn 10",
+      "source_index": 48,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-hlatn-white-paper-eqn-11",
+      "name": "HLATN_White_Paper — eqn 11",
+      "source_index": 49,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-hlatn-three-force-conductance-lock",
+      "name": "HLATN Three-Force Conductance Lock",
+      "source_index": 50,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-hlatn-phase-lift-branch-safe-update",
+      "name": "HLATN Phase-Lift Branch-Safe Update",
+      "source_index": 51,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-hlatn-plaquette-holonomy",
+      "name": "HLATN Plaquette Holonomy",
+      "source_index": 52,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-entropy-modulated-phase-lift-conductance-equation-em-plc",
+      "name": "Entropy-Modulated Phase-Lift Conductance Equation (EM-PLC)",
+      "source_index": 53,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-egatl-phase-coupled-conductance-update",
+      "name": "EGATL Phase-Coupled Conductance Update",
+      "source_index": 54,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-slack-test-equation",
+      "name": "Slack Test Equation",
+      "source_index": 55,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-entropy-production-rate-aepr-ate-aepr",
+      "name": "Adaptive Entropy Production Rate (AEPR)",
+      "source_index": 56,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-damped-harmonic-oscillator",
+      "name": "Adaptive Damped Harmonic Oscillator",
+      "source_index": 57,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-grok-surprise-augmented-phase-lifted-entropy-gated-condu",
+      "name": "Grok Surprise-Augmented Phase-Lifted Entropy-Gated Conductance Update",
+      "source_index": 58,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-gemini-curve-memory-topological-frustration-pruning",
+      "name": "Gemini Curve-Memory Topological Frustration Pruning",
+      "source_index": 59,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-egatl-hlatn-aepr-adaptiveentropyproduction",
+      "name": "EGATL-HLATN-AEPR-AdaptiveEntropyProduction",
+      "source_index": 60,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-egatl-hlatn-threeforceconductance",
+      "name": "EGATL-HLATN-ThreeForceConductance",
+      "source_index": 61,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-egatl-hlatn-phaseliftupdate",
+      "name": "EGATL-HLATN-PhaseLiftUpdate",
+      "source_index": 62,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-egatl-hlatn-adaptiveruler",
+      "name": "EGATL-HLATN-AdaptiveRuler",
+      "source_index": 63,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-egatl-hlatn-plaquetteholonomy",
+      "name": "EGATL-HLATN-PlaquetteHolonomy",
+      "source_index": 64,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-egatl-hlatn-parityfliprate",
+      "name": "EGATL-HLATN-ParityFlipRate",
+      "source_index": 65,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-mean-event-equilibrium-for-adaptive-discrete",
+      "name": "Mean-Event Equilibrium for Adaptive πₐ (discrete)",
+      "source_index": 66,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-topological-coherence-order-parameter-arp-locking",
+      "name": "Topological Coherence Order Parameter (ARP Locking)",
+      "source_index": 67,
+      "classification": "correction-or-evidence-hold",
+      "review": "cos(Theta/pi_a)=1 only at even integer multiples of pi_a; odd multiples yield -1. Correct locking description before extending.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-phase-lift-clipped-unwrap-branch-safe",
+      "name": "Phase-Lift Clipped Unwrap (Branch-Safe)",
+      "source_index": 68,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-bound-dynamics-event-driven-geometry",
+      "name": "Adaptive-π Bound Dynamics (Event-Driven Geometry)",
+      "source_index": 69,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-winding-parity-estimator-and-flip-rate-order-parameter",
+      "name": "Winding–Parity Estimator and Flip-Rate Order Parameter",
+      "source_index": 70,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-entropy-gated-complex-conductance-arp-network",
+      "name": "Entropy-Gated Complex Conductance (ARP Network)",
+      "source_index": 71,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-entropy-production-event-injection-s-field",
+      "name": "Entropy Production / Event Injection (S-Field)",
+      "source_index": 72,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-phase-coupled-suppression-conductance-law",
+      "name": "Phase-Coupled Suppression Conductance Law",
+      "source_index": 73,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-redshift-law-with-bounded-oscillatory-steering",
+      "name": "ARP Redshift Law with Bounded Oscillatory Steering",
+      "source_index": 74,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-ruler-qwz-effective-mass-geometry-induced-trans",
+      "name": "Adaptive-Ruler QWZ Effective Mass (Geometry-Induced Transition)",
+      "source_index": 75,
+      "classification": "correction-or-evidence-hold",
+      "review": "For m_eff=m0/(1-epsilon^2), crossing |m_eff|=2 gives epsilon_c=sqrt(1-|m0|/2), not sqrt(1-(|m0|/2)^2). Assumes 0<|m0|<2.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-phase-resolved-operator-general",
+      "name": "Phase-Resolved Operator (General)",
+      "source_index": 76,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-branch-fault-criterion",
+      "name": "Branch Fault Criterion",
+      "source_index": 77,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-history-resolved-phase-with-adaptive-ruler",
+      "name": "History-Resolved Phase with Adaptive Ruler",
+      "source_index": 78,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-phase-lift-commutator-bound",
+      "name": "Phase-Lift Commutator Bound",
+      "source_index": 79,
+      "classification": "correction-or-evidence-hold",
+      "review": "Operator domains, norm, and bound need proof; scalar period or matrix geometry does not establish commutator inequality.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-topological-self-healing-conductance-law",
+      "name": "Adaptive Topological Self-Healing Conductance Law",
+      "source_index": 80,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-surprise-augmented-history-resolved-complex-conductance-",
+      "name": "Surprise-Augmented History-Resolved Complex Conductance with Curve-Memory Pruning",
+      "source_index": 81,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-chern-self-healing-conductance-law",
+      "name": "Adaptive Chern Self-Healing Conductance Law",
+      "source_index": 82,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-adaptive-chern-self-healing-conductance-law-ctance-l",
+      "name": "Adaptive Chern Self-Healing Conductance Law",
+      "source_index": 83,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-phase-lifted-thouless-pump-memory-law",
+      "name": "Phase-Lifted Thouless Pump Memory Law",
+      "source_index": 84,
+      "classification": "correction-or-evidence-hold",
+      "review": "Thouless quantization and phase-memory correction require a specified physical model and gauge-invariant derivation; no matrix substitution.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-landauer-phase-lift-conductance-law",
+      "name": "Landauer-Phase-Lift Conductance Law",
+      "source_index": 85,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-phase-lifted-rg-memory-flow",
+      "name": "Phase-Lifted RG Memory Flow",
+      "source_index": 86,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-directional-strength-proxy-chern-law",
+      "name": "Directional-Strength Proxy Chern Law",
+      "source_index": 87,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-slip-suppressed-edge-recovery-law",
+      "name": "Slip-Suppressed Edge Recovery Law",
+      "source_index": 88,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-newton-s-second-law",
+      "name": "Newton's Second Law",
+      "source_index": 89,
+      "classification": "baseline-preserve",
+      "review": "Retain reference identity, historical baseline, or conditional dimensional formula. Do not replace classical constants or assume optical data imply full spacetime curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-boundary-reroute-recovery-index",
+      "name": "Boundary-Reroute Recovery Index",
+      "source_index": 90,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-entropy-gated-edge-recovery-score",
+      "name": "Entropy-Gated Edge Recovery Score",
+      "source_index": 91,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-power-law-flat-adaptive-pi-radial-operator",
+      "name": "Power-Law Flat Adaptive Pi Radial Operator",
+      "source_index": 92,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-cosmological-redshift-mapping",
+      "name": "ARP Cosmological Redshift Mapping",
+      "source_index": 93,
+      "classification": "correction-or-evidence-hold",
+      "review": "Phenomenological cosmological mapping; require comparison with relativistic baseline and observations.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-channel-loop-signature-pi-f-health-observable",
+      "name": "Flat-Channel Loop Signature (pi_f Health Observable)",
+      "source_index": 94,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-loop-coherence-gated-edge-recovery-score",
+      "name": "Loop-Coherence-Gated Edge Recovery Score",
+      "source_index": 95,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-channel-deficit-gated-self-healing-law",
+      "name": "Flat-Channel Deficit-Gated Self-Healing Law",
+      "source_index": 96,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-history-resolved-pif-anticipatory-self-healing-law",
+      "name": "History-Resolved pi_f Anticipatory Self-Healing Conductance Law",
+      "source_index": 97,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-effective-dimension-of-the-power-law-flat-branch",
+      "name": "Effective Dimension of the Power-Law Flat Branch",
+      "source_index": 98,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-history-resolved-loop-coherent-chern-self-healing-law",
+      "name": "History-Resolved Loop-Coherent Chern Self-Healing Law",
+      "source_index": 99,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-loop-coherence-and-curve-memory-stabilized-bz-conductanc",
+      "name": "Loop-Coherence and Curve-Memory Stabilized BZ Conductance Law",
+      "source_index": 100,
+      "classification": "constitutive-model-review",
+      "review": "Psi may be negative; nonnegative reinforcement for every Psi in [-1,1] needs 0<=kappa_Psi<=1 or a different bounded gate.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-pi-f-loop-health-balance-law",
+      "name": "pi_f Loop-Health Balance Law",
+      "source_index": 101,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-adaptive-inverse-square-normal-form-with-kelvin-mel",
+      "name": "Flat-Adaptive Inverse-Square Normal Form with Kelvin-Mellin Structure",
+      "source_index": 102,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-adaptive-annular-capacity-law",
+      "name": "Flat-Adaptive Annular Capacity Law",
+      "source_index": 103,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-adaptive-radial-heat-kernel-power-law-branch-origin",
+      "name": "Flat-Adaptive Radial Heat Kernel (Power-Law Branch, Origin Source)",
+      "source_index": 104,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-local-plaquette-flux-proxy-chern",
+      "name": "Local Plaquette-Flux Proxy Chern",
+      "source_index": 105,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-geometry-normalized-plaquette-flux-edge-enrichment",
+      "name": "Geometry-Normalized Plaquette-Flux Edge Enrichment",
+      "source_index": 106,
+      "classification": "metric-extension",
+      "review": "Use proper cell area and integrated flux; exact equal-area reduction and fixed-density subdivision invariance. Keep phase/Chern normalization unchanged.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-adaptive-angular-eigenfunction-law",
+      "name": "Flat-Adaptive Angular Eigenfunction Law",
+      "source_index": 107,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-adaptive-area-inversion-and-exponent-recovery",
+      "name": "Flat-Adaptive Area Inversion and Exponent Recovery",
+      "source_index": 108,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-adaptive-annular-green-kernel",
+      "name": "Flat-Adaptive Annular Green Kernel",
+      "source_index": 109,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-adaptive-separated-radial-sturm-liouville-law",
+      "name": "Flat-Adaptive Separated Radial Sturm-Liouville Law",
+      "source_index": 110,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-flat-adaptive-radial-poisson-reconstruction-law",
+      "name": "Flat-Adaptive Radial Poisson Reconstruction Law",
+      "source_index": 111,
+      "classification": "flat-branch-preserve",
+      "review": "Preserve historical pi_f or weighted radial/flat-channel branch; distinguish scalar measure and intrinsic metric. Re-derive a separate anisotropic operator if warranted.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-curvature-saturation-radius-kretschmann-branch",
+      "name": "Curvature-Saturation Radius (Kretschmann Branch)",
+      "source_index": 112,
+      "classification": "baseline-preserve",
+      "review": "Dimensional cap remains conditional on assumed Kretschmann bound; screen data alone cannot determine full invariant.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-schwarzschild-kretschmann-core-radius",
+      "name": "Schwarzschild Kretschmann Core Radius",
+      "source_index": 113,
+      "classification": "baseline-preserve",
+      "review": "Retain reference identity, historical baseline, or conditional dimensional formula. Do not replace classical constants or assume optical data imply full spacetime curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-planck-normalized-kretschmann-core-radius",
+      "name": "Planck-Normalized Kretschmann Core Radius",
+      "source_index": 114,
+      "classification": "baseline-preserve",
+      "review": "Retain reference identity, historical baseline, or conditional dimensional formula. Do not replace classical constants or assume optical data imply full spacetime curvature.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-arp-kirchhoff-coupled-lyapunov-contraction-theorem",
+      "name": "ARP Kirchhoff-Coupled Lyapunov Contraction Theorem",
+      "source_index": 115,
+      "classification": "correction-or-evidence-hold",
+      "review": "With Lipschitz constant for |I| (not alpha_G|I|), sufficient fixed-equilibrium decay is mu_G>alpha_G L_I. A moving equilibrium introduces a drift term.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-kirchhoff-lipschitz-sufficient-condition-for-arp-contrac",
+      "name": "Kirchhoff-Lipschitz Sufficient Condition for ARP Contraction",
+      "source_index": 116,
+      "classification": "correction-or-evidence-hold",
+      "review": "Restore alpha_G in contraction margin; uniform positive conductance floor and bounded domain needed for a uniform Lipschitz guarantee.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "eq-kirchhoff-collapse-identity-falsifier",
+      "name": "Kirchhoff Collapse-Identity Falsifier",
+      "source_index": 117,
+      "classification": "correction-or-evidence-hold",
+      "review": "Finite-time residual is not an asymptotic counterexample; any positive fixed point of the stated ARP ODE satisfies the identity. Test convergence or construct rigorous nonconvergence.",
+      "status": "triage-only; not individually executed"
+    }
+  ],
+  "core": [
+    {
+      "id": "core-phase-ambiguity",
+      "name": "Phase Ambiguity (multi-valuedness axiom)",
+      "source_index": 1,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-phase-lift",
+      "name": "Phase-Lift operator definition (⧉)",
+      "source_index": 2,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-unwrap-rule",
+      "name": "Deterministic Unwrapping Rule",
+      "source_index": 3,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-path-continuity",
+      "name": "Path Continuity (Stateful Phase-Lift)",
+      "source_index": 4,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-pr-root",
+      "name": "PR-Root as a special case of Phase-Lift (⧉√)",
+      "source_index": 5,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-winding-parity",
+      "name": "Winding Number + ℤ₂ Parity Invariants",
+      "source_index": 6,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-conformal-metric",
+      "name": "Adaptive-π Conformal Scale Factor and Metric",
+      "source_index": 7,
+      "classification": "metric-extension",
+      "review": "Full SPD base metric in a declared chart; use Pi-derived angular block only in its valid transverse domain, not a full n-dimensional optical metric.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-adaptive-arc-length",
+      "name": "Adaptive Arc Length",
+      "source_index": 8,
+      "classification": "metric-extension",
+      "review": "L=integral sqrt(dot gamma^T g dot gamma) dt; original conformal limit exact.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-pi-a",
+      "name": "Adaptive-π field definition + limit (πₐ → π)",
+      "source_index": 9,
+      "classification": "phase-or-topology-preserve",
+      "review": "Variable scalar phase-period field is not matrix Pi.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-pi-a-dynamics",
+      "name": "Reinforce/Decay Dynamics for πₐ",
+      "source_index": 10,
+      "classification": "phase-or-topology-preserve",
+      "review": "Scalar phase, wrapping, event, or topology variable is not a transverse Jacobi matrix. Keep classical 2pi normalization or explicitly defined scalar period; test any separate geometry coupling.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-arp-ode",
+      "name": "ARP Core Law (canonical ODE)",
+      "source_index": 11,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-curvature-salience",
+      "name": "Curvature as Salience (Curve-Memory Primitive)",
+      "source_index": 12,
+      "classification": "metric-extension",
+      "review": "For unit-speed curves, kappa_g=||nabla_T T||_g; ordinary second derivative alone is not covariant.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-reinforce-decay-memory",
+      "name": "Reinforce/Decay Memory Law (generic)",
+      "source_index": 13,
+      "classification": "constitutive-model-review",
+      "review": "Geometry may modify current, rates, or observables through a declared coupling. No automatic tensor substitution; derive and benchmark against unchanged baseline with equal resource budget.",
+      "status": "triage-only; not individually executed"
+    },
+    {
+      "id": "core-phase-lifted-stokes",
+      "name": "Phase-Lifted Stokes Quantization (Adaptive-π)",
+      "source_index": 14,
+      "classification": "correction-or-evidence-hold",
+      "review": "A Stokes/lift relation needs consistent phase period, gauge and connection. Do not equate geometry parity with phase parity.",
+      "status": "triage-only; not individually executed"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-2026-02-24-mesh-synced-certificate-consistency",
+      "name": "Mesh-Synced Certificate Consistency",
+      "status": "promoted",
+      "linked_equation_id": "eq-mesh-synced-certificate-consistency",
+      "classification": "baseline-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-slack-test-equation",
+      "name": "Slack Test Equation",
+      "status": "promoted",
+      "linked_equation_id": "eq-slack-test-equation",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-egatl-phase-coupled-conductance-update",
+      "name": "EGATL Phase-Coupled Conductance Update",
+      "status": "promoted",
+      "linked_equation_id": "eq-egatl-phase-coupled-conductance-update",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-entropy-modulated-phase-lift-conductance-equatio",
+      "name": "Entropy-Modulated Phase-Lift Conductance Equation (EM-PLC)",
+      "status": "promoted",
+      "linked_equation_id": "eq-entropy-modulated-phase-lift-conductance-equation-em-plc",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-adaptive-entropy-production-rate-aepr",
+      "name": "Adaptive Entropy Production Rate (AEPR)",
+      "status": "promoted",
+      "linked_equation_id": "eq-adaptive-entropy-production-rate-aepr-ate-aepr",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-adaptive-entropy-production-rate-aepr-2",
+      "name": "Adaptive Entropy Production Rate (AEPR)",
+      "status": "promoted",
+      "linked_equation_id": "eq-adaptive-entropy-production-rate-aepr-e-aepr-2",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-hlatn-white-paper-eqn-7",
+      "name": "HLATN Three-Force Conductance Lock",
+      "status": "promoted",
+      "linked_equation_id": "eq-hlatn-three-force-conductance-lock",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-hlatn-white-paper-eqn-10",
+      "name": "HLATN Phase-Lift Branch-Safe Update",
+      "status": "promoted",
+      "linked_equation_id": "eq-hlatn-phase-lift-branch-safe-update",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-hlatn-white-paper-eqn-11",
+      "name": "HLATN Plaquette Holonomy",
+      "status": "promoted",
+      "linked_equation_id": "eq-hlatn-plaquette-holonomy",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-adaptive-damped-harmonic-oscillator",
+      "name": "Adaptive Damped Harmonic Oscillator",
+      "status": "promoted",
+      "linked_equation_id": "eq-adaptive-damped-harmonic-oscillator",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-25-arp-cosmological-redshift-mapping",
+      "name": "ARP Cosmological Redshift Mapping",
+      "status": "promoted",
+      "linked_equation_id": "eq-arp-cosmological-redshift-mapping",
+      "classification": "correction-or-evidence-hold",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-grok-surprise-augmented-phase-lifted-entropy-gat",
+      "name": "Grok Surprise-Augmented Phase-Lifted Entropy-Gated Conductance Update",
+      "status": "promoted",
+      "linked_equation_id": "eq-grok-surprise-augmented-phase-lifted-entropy-gated-condu",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-gemini-curve-memory-topological-frustration-prun",
+      "name": "Gemini Curve-Memory Topological Frustration Pruning",
+      "status": "promoted",
+      "linked_equation_id": "eq-gemini-curve-memory-topological-frustration-pruning",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-egatl-hlatn-aepr-adaptiveentropyproduction-2",
+      "name": "EGATL-HLATN-AEPR-AdaptiveEntropyProduction",
+      "status": "promoted",
+      "linked_equation_id": "eq-egatl-hlatn-aepr-adaptiveentropyproduction",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-egatl-hlatn-threeforceconductance",
+      "name": "EGATL-HLATN-ThreeForceConductance",
+      "status": "promoted",
+      "linked_equation_id": "eq-egatl-hlatn-threeforceconductance",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-egatl-hlatn-phaseliftupdate",
+      "name": "EGATL-HLATN-PhaseLiftUpdate",
+      "status": "promoted",
+      "linked_equation_id": "eq-egatl-hlatn-phaseliftupdate",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-egatl-hlatn-adaptiveruler",
+      "name": "EGATL-HLATN-AdaptiveRuler",
+      "status": "promoted",
+      "linked_equation_id": "eq-egatl-hlatn-adaptiveruler",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-egatl-hlatn-plaquetteholonomy",
+      "name": "EGATL-HLATN-PlaquetteHolonomy",
+      "status": "promoted",
+      "linked_equation_id": "eq-egatl-hlatn-plaquetteholonomy",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-24-egatl-hlatn-parityfliprate",
+      "name": "EGATL-HLATN-ParityFlipRate",
+      "status": "promoted",
+      "linked_equation_id": "eq-egatl-hlatn-parityfliprate",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-25-mean-event-equilibrium-for-adaptive-discrete",
+      "name": "Mean-Event Equilibrium for Adaptive πₐ (discrete)",
+      "status": "promoted",
+      "linked_equation_id": "eq-mean-event-equilibrium-for-adaptive-discrete",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-02-25-topological-coherence-order-parameter-arp-locking",
+      "name": "Topological Coherence Order Parameter (ARP Locking)",
+      "status": "promoted",
+      "linked_equation_id": "eq-topological-coherence-order-parameter-arp-locking",
+      "classification": "correction-or-evidence-hold",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-04-phase-lift-clipped-unwrap-branch-safe",
+      "name": "Phase-Lift Clipped Unwrap (Branch-Safe)",
+      "status": "promoted",
+      "linked_equation_id": "eq-phase-lift-clipped-unwrap-branch-safe",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-04-adaptive-bound-dynamics-event-driven-geometry",
+      "name": "Adaptive-π Bound Dynamics (Event-Driven Geometry)",
+      "status": "promoted",
+      "linked_equation_id": "eq-adaptive-bound-dynamics-event-driven-geometry",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-04-winding-parity-estimator-and-flip-rate-order-par",
+      "name": "Winding–Parity Estimator and Flip-Rate Order Parameter",
+      "status": "promoted",
+      "linked_equation_id": "eq-winding-parity-estimator-and-flip-rate-order-parameter",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-04-entropy-gated-complex-conductance-arp-network",
+      "name": "Entropy-Gated Complex Conductance (ARP Network)",
+      "status": "promoted",
+      "linked_equation_id": "eq-entropy-gated-complex-conductance-arp-network",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-04-entropy-production-event-injection-s-field",
+      "name": "Entropy Production / Event Injection (S-Field)",
+      "status": "promoted",
+      "linked_equation_id": "eq-entropy-production-event-injection-s-field",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-04-phase-coupled-suppression-conductance-law",
+      "name": "Phase-Coupled Suppression Conductance Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-phase-coupled-suppression-conductance-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-04-arp-redshift-law-with-bounded-oscillatory-steeri",
+      "name": "ARP Redshift Law with Bounded Oscillatory Steering",
+      "status": "promoted",
+      "linked_equation_id": "eq-arp-redshift-law-with-bounded-oscillatory-steering",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-04-adaptive-ruler-qwz-effective-mass-geometry-induc",
+      "name": "Adaptive-Ruler QWZ Effective Mass (Geometry-Induced Transition)",
+      "status": "promoted",
+      "linked_equation_id": "eq-adaptive-ruler-qwz-effective-mass-geometry-induced-trans",
+      "classification": "correction-or-evidence-hold",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-06-phase-resolved-operator-general",
+      "name": "Phase-Resolved Operator (General)",
+      "status": "promoted",
+      "linked_equation_id": "eq-phase-resolved-operator-general",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-06-branch-fault-criterion",
+      "name": "Branch Fault Criterion",
+      "status": "promoted",
+      "linked_equation_id": "eq-branch-fault-criterion",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-06-history-resolved-phase-with-adaptive-ruler",
+      "name": "History-Resolved Phase with Adaptive Ruler",
+      "status": "promoted",
+      "linked_equation_id": "eq-history-resolved-phase-with-adaptive-ruler",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-06-phase-lift-commutator-bound",
+      "name": "Phase-Lift Commutator Bound",
+      "status": "promoted",
+      "linked_equation_id": "eq-phase-lift-commutator-bound",
+      "classification": "correction-or-evidence-hold",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-06-adaptive-topological-self-healing-conductance-la",
+      "name": "Adaptive Topological Self-Healing Conductance Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-adaptive-topological-self-healing-conductance-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-07-surprise-augmented-history-resolved-complex-cond",
+      "name": "Surprise-Augmented History-Resolved Complex Conductance with Curve-Memory Pruning",
+      "status": "promoted",
+      "linked_equation_id": "eq-surprise-augmented-history-resolved-complex-conductance-",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-08-adaptive-chern-self-healing-conductance-law",
+      "name": "Adaptive Chern Self-Healing Conductance Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-adaptive-chern-self-healing-conductance-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-08-adaptive-chern-self-healing-conductance-law-2",
+      "name": "Adaptive Chern Self-Healing Conductance Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-adaptive-chern-self-healing-conductance-law-ctance-l",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-08-phase-lifted-thouless-pump-memory-law",
+      "name": "Phase-Lifted Thouless Pump Memory Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-phase-lifted-thouless-pump-memory-law",
+      "classification": "correction-or-evidence-hold",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-08-landauer-phase-lift-conductance-law",
+      "name": "Landauer-Phase-Lift Conductance Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-landauer-phase-lift-conductance-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-08-phase-lifted-rg-memory-flow",
+      "name": "Phase-Lifted RG Memory Flow",
+      "status": "promoted",
+      "linked_equation_id": "eq-phase-lifted-rg-memory-flow",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-09-directional-strength-proxy-chern-law",
+      "name": "Directional-Strength Proxy Chern Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-directional-strength-proxy-chern-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-09-slip-suppressed-edge-recovery-law",
+      "name": "Slip-Suppressed Edge Recovery Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-slip-suppressed-edge-recovery-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-09-newton-s-second-law",
+      "name": "Newton's Second Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-newton-s-second-law",
+      "classification": "baseline-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-09-boundary-reroute-recovery-index",
+      "name": "Boundary-Reroute Recovery Index",
+      "status": "promoted",
+      "linked_equation_id": "eq-boundary-reroute-recovery-index",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-03-09-entropy-gated-edge-recovery-score",
+      "name": "Entropy-Gated Edge Recovery Score",
+      "status": "promoted",
+      "linked_equation_id": "eq-entropy-gated-edge-recovery-score",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-10-power-law-flat-adaptive-pi-radial-operator",
+      "name": "Power-Law Flat Adaptive Pi Radial Operator",
+      "status": "promoted",
+      "linked_equation_id": "eq-power-law-flat-adaptive-pi-radial-operator",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-12-power-law-flat-adaptive-pi-radial-operator",
+      "name": "Power-Law Flat Adaptive Pi Radial Operator",
+      "status": "duplicate",
+      "linked_equation_id": "eq-power-law-flat-adaptive-pi-radial-operator",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-12-flat-channel-loop-signature-pi-f-health-observab",
+      "name": "Flat-Channel Loop Signature (pi_f Health Observable)",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-channel-loop-signature-pi-f-health-observable",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-12-loop-coherence-gated-edge-recovery-score",
+      "name": "Loop-Coherence-Gated Edge Recovery Score",
+      "status": "promoted",
+      "linked_equation_id": "eq-loop-coherence-gated-edge-recovery-score",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-12-flat-channel-deficit-gated-self-healing-law",
+      "name": "Flat-Channel Deficit-Gated Self-Healing Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-channel-deficit-gated-self-healing-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-12-history-resolved-pi-f-anticipatory-self-healing-",
+      "name": "History-Resolved pi_f Anticipatory Self-Healing Conductance Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-history-resolved-pif-anticipatory-self-healing-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-13-effective-dimension-of-the-power-law-flat-branch",
+      "name": "Effective Dimension of the Power-Law Flat Branch",
+      "status": "promoted",
+      "linked_equation_id": "eq-effective-dimension-of-the-power-law-flat-branch",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-13-history-resolved-loop-coherent-chern-self-healin",
+      "name": "History-Resolved Loop-Coherent Chern Self-Healing Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-history-resolved-loop-coherent-chern-self-healing-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-13-loop-coherence-and-curve-memory-stabilized-bz-co",
+      "name": "Loop-Coherence and Curve-Memory Stabilized BZ Conductance Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-loop-coherence-and-curve-memory-stabilized-bz-conductanc",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-13-pi-f-loop-health-balance-law",
+      "name": "pi_f Loop-Health Balance Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-pi-f-loop-health-balance-law",
+      "classification": "constitutive-model-review",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-13-pi-f-loop-health-balance-law-2",
+      "name": "pi_f Loop-Health Balance Law",
+      "status": "pending",
+      "linked_equation_id": null,
+      "classification": "unlinked-review",
+      "review": "Review independently; no matching explicit registry linkage found."
+    },
+    {
+      "id": "sub-2026-04-14-flat-adaptive-inverse-square-normal-form-with-ke",
+      "name": "Flat-Adaptive Inverse-Square Normal Form with Kelvin-Mellin Structure",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-adaptive-inverse-square-normal-form-with-kelvin-mel",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-14-flat-adaptive-annular-capacity-law",
+      "name": "Flat-Adaptive Annular Capacity Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-adaptive-annular-capacity-law",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-15-flat-adaptive-radial-heat-kernel-power-law-branc",
+      "name": "Flat-Adaptive Radial Heat Kernel (Power-Law Branch, Origin Source)",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-adaptive-radial-heat-kernel-power-law-branch-origin",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-15-local-plaquette-flux-proxy-chern",
+      "name": "Local Plaquette-Flux Proxy Chern",
+      "status": "promoted",
+      "linked_equation_id": "eq-local-plaquette-flux-proxy-chern",
+      "classification": "phase-or-topology-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-15-geometry-normalized-plaquette-flux-edge-enrichme",
+      "name": "Geometry-Normalized Plaquette-Flux Edge Enrichment",
+      "status": "promoted",
+      "linked_equation_id": "eq-geometry-normalized-plaquette-flux-edge-enrichment",
+      "classification": "metric-extension",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-15-flat-adaptive-angular-eigenfunction-law",
+      "name": "Flat-Adaptive Angular Eigenfunction Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-adaptive-angular-eigenfunction-law",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-15-flat-adaptive-area-inversion-and-exponent-recove",
+      "name": "Flat-Adaptive Area Inversion and Exponent Recovery",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-adaptive-area-inversion-and-exponent-recovery",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-15-flat-adaptive-annular-green-kernel",
+      "name": "Flat-Adaptive Annular Green Kernel",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-adaptive-annular-green-kernel",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-15-flat-adaptive-separated-radial-sturm-liouville-l",
+      "name": "Flat-Adaptive Separated Radial Sturm-Liouville Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-adaptive-separated-radial-sturm-liouville-law",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-16-flat-adaptive-radial-poisson-reconstruction-law",
+      "name": "Flat-Adaptive Radial Poisson Reconstruction Law",
+      "status": "promoted",
+      "linked_equation_id": "eq-flat-adaptive-radial-poisson-reconstruction-law",
+      "classification": "flat-branch-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-16-curvature-saturation-radius-kretschmann-branch",
+      "name": "Curvature-Saturation Radius (Kretschmann Branch)",
+      "status": "promoted",
+      "linked_equation_id": "eq-curvature-saturation-radius-kretschmann-branch",
+      "classification": "baseline-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-16-schwarzschild-kretschmann-core-radius",
+      "name": "Schwarzschild Kretschmann Core Radius",
+      "status": "promoted",
+      "linked_equation_id": "eq-schwarzschild-kretschmann-core-radius",
+      "classification": "baseline-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-16-planck-normalized-kretschmann-core-radius",
+      "name": "Planck-Normalized Kretschmann Core Radius",
+      "status": "promoted",
+      "linked_equation_id": "eq-planck-normalized-kretschmann-core-radius",
+      "classification": "baseline-preserve",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-18-arp-kirchhoff-coupled-lyapunov-contraction-theor",
+      "name": "ARP Kirchhoff-Coupled Lyapunov Contraction Theorem",
+      "status": "promoted",
+      "linked_equation_id": "eq-arp-kirchhoff-coupled-lyapunov-contraction-theorem",
+      "classification": "correction-or-evidence-hold",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-18-kirchhoff-lipschitz-sufficient-condition-for-arp",
+      "name": "Kirchhoff-Lipschitz Sufficient Condition for ARP Contraction",
+      "status": "promoted",
+      "linked_equation_id": "eq-kirchhoff-lipschitz-sufficient-condition-for-arp-contrac",
+      "classification": "correction-or-evidence-hold",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-04-18-kirchhoff-collapse-identity-falsifier",
+      "name": "Kirchhoff Collapse-Identity Falsifier",
+      "status": "promoted",
+      "linked_equation_id": "eq-kirchhoff-collapse-identity-falsifier",
+      "classification": "correction-or-evidence-hold",
+      "review": "Linked registry audit; not a separate execution."
+    },
+    {
+      "id": "sub-2026-12-06-matrix-adaptive-pi-jacobi-transport",
+      "name": "Matrix Adaptive Pi Jacobi Transport",
+      "status": "ready",
+      "linked_equation_id": null,
+      "classification": "new-matrix-pi-candidate",
+      "review": "Recent candidate; preserve review and source evidence; requires independent validation."
+    },
+    {
+      "id": "sub-2026-12-06-adaptive-orientation-scale-shape-and-parity",
+      "name": "Adaptive Orientation Scale Shape and Parity",
+      "status": "ready",
+      "linked_equation_id": null,
+      "classification": "new-matrix-pi-candidate",
+      "review": "Recent candidate; preserve review and source evidence; requires independent validation."
+    },
+    {
+      "id": "sub-2026-12-06-adaptive-expansion-and-shear-rate",
+      "name": "Adaptive Expansion and Shear Rate",
+      "status": "ready",
+      "linked_equation_id": null,
+      "classification": "new-matrix-pi-candidate",
+      "review": "Recent candidate; preserve review and source evidence; requires independent validation."
+    },
+    {
+      "id": "sub-2026-12-06-adaptive-memory-cost-recurrence",
+      "name": "Adaptive Memory Cost Recurrence",
+      "status": "ready",
+      "linked_equation_id": null,
+      "classification": "new-matrix-pi-candidate",
+      "review": "Recent candidate; preserve review and source evidence; requires independent validation."
+    },
+    {
+      "id": "sub-2026-12-06-adaptive-memory-uncertainty-hermite-bound",
+      "name": "Adaptive Memory Uncertainty Hermite Bound",
+      "status": "ready",
+      "linked_equation_id": null,
+      "classification": "new-matrix-pi-candidate",
+      "review": "Recent candidate; preserve review and source evidence; requires independent validation."
+    },
+    {
+      "id": "sub-2026-12-06-matrix-adaptive-pi-spatial-memory-metric",
+      "name": "Matrix Adaptive Pi Spatial Memory Metric",
+      "status": "ready",
+      "linked_equation_id": null,
+      "classification": "new-matrix-pi-candidate",
+      "review": "Recent candidate; preserve review and source evidence; requires independent validation."
+    }
+  ]
+}

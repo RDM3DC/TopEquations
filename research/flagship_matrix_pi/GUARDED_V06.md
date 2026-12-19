@@ -1,0 +1,17 @@
+# Flagship v0.6 — single-edge derating guard
+
+Parent main fe05ee27b82f68e70ee57499cf9acde3e76d6449. See PROTOCOL_V06.md. 24 independently seeded connected networks (12 ring/chord, 12 geometric MST plus short edges), 8–12 nodes, 13–24 edges. Seeds 500–523. Five policies, 120 simulations. Positive capacity and health, grounded real Laplacian. Shared motion limit .5 per time, T=12, dt=.2, capacity floor .15, shape norm .65, movement tariffs .05 and .20. Three observed damage periods and two source/sink changes. Same disturbances across policies, no future information. Derating retains positive health; complete edge disconnection is not tested.
+
+For grounded incidence columns b_e, grounded Laplacian L, source s, V=L^-1 s, P=s^T V, R_e=b_e^T L^-1 b_e. Reducing conductance by delta_e=.9 K_e gives P_e'=P+delta_e (b_e^T V)^2/(1-delta_e R_e) via Sherman–Morrison. The maximum is the worst of the specified single extra deratings. The candidate guard rejects increases greater than 1e-12 relative to current allocation under unchanged source and health. The no-move candidate remains feasible. This guarantees only local nonincrease of this modeled risk within tolerance, not a bound across exogenous changes or multiple/complete failures. Candidate directions are nominal v0.5 sensitivities, not a global robust optimizer. Standard rank-one identity, not a new physical law.
+
+| Policy | Mean power | Damage mean | Mean damage peak | Worst realized peak | Mean outage risk | Total modeled cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Static | .949069 | 1.097864 | 1.785865 | 14.794670 | 3.260860 | 11.388832 |
+| Capacity only | .823838 | .908639 | 1.913192 | 18.402895 | 2.764142 | 10.141009 |
+| v0.5 joint | .802271 | .884139 | 1.894391 | 18.402895 | 2.703269 | 9.927162 |
+| v0.6 guard | .802387 | .883937 | 1.895030 | 18.402895 | 2.697865 | 9.930058 |
+| Conventional metric guard | .802387 | .883937 | 1.895030 | 18.402895 | 2.697865 | 9.930058 |
+
+Reject preregistered joint success hypothesis: cost +.02918% and mean realized damage peak +.03374% vs joint. Mean modeled risk -.19993%, mean damage power -.02283%, worst realized peak unchanged. Guard improves paired peak in only 3/24 scenarios (strict tolerance 1e-10), total cost in 3/24. Static has lower mean and worst damage peaks. 217 risk-increasing candidate moves rejected in guarded arm (217 in conventional arm). No observed positive guard violation. Maximum capacity residual 7.11e-15, Kirchhoff residual 5.33e-15, power residual 7.11e-15; min capacity .15, shape norm <=.65 within rounding, max cumulative motion <=6. Conventional metric matches to 5.69e-14. No superiority over ordinary tensor methods. Retain guard as optional local control; next test a robust objective across multiple plausible source-sink demands and explicit outage scenarios, including risk-gradient candidate directions, with fresh seeds. Costs are illustrative rather than measured physical work. No BZ/Chern validation, full CI, new score or gold promotion.
+
+Reproduction: from research/flagship_matrix_pi run python -m unittest discover -v and python guarded.py > v06_results.json (NumPy 2.3.5, SciPy 1.17.0). Run audit regression tests separately from research directory; local combined suite collected together, 91/91 passed (10 new; 6.258s). Exact local source hashes guarded.py 8b93b98924c6708b611dbaf71503c2a162abd6ca, test_guarded.py 24411d81411a5816870ac9f34c711bbaba2d9a9d, protocol a2c69b85fa9ede07fedd12269577bc17d1401b8e.

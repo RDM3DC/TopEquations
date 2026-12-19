@@ -1,9 +1,9 @@
 {
   "schema": "top-equations-certificate-v1",
-  "generated_at": "2026-04-05T05:16:55.807876+00:00",
+  "generated_at": "2026-12-13T04:15:03.153957+00:00",
   "source_file": "/home/runner/work/TopEquations/TopEquations/data/equations.json",
-  "source_sha256": "f483832418647d5b2aad1cb66df9fdf00803ea934e77c1f3d984bbe7bc96c08c",
-  "count": 118,
+  "source_sha256": "e7e6166ccfcc2da66c2b9c1fef967b34a051fa1c39dcc9451f43c8941955e431",
+  "count": 131,
   "entries": [
     {
       "token_id": "core-phase-ambiguity",
@@ -424,6 +424,38 @@
       },
       "version": 1,
       "metadata_hash": "918e70c60f1039f08c82ccd058c0e23c3c123a7ac7c7a45305e8e13f2abe5d41"
+    },
+    {
+      "token_id": "eq-surprise-weighted-frustration-healed-bz-conductance-law",
+      "name": "Surprise-Weighted Frustration-Healed BZ Conductance Law",
+      "equation_latex": "\\frac{d\\tilde G_{ij}}{dt}=\\alpha_G(S)\\,\\frac{1+\\kappa_\\Psi\\Psi}{1+\\xi M_{ij}^{(U)}}\\,|I_{ij}|\\,e^{i\\theta_{R,ij}}-\\mu_G(S)\\bigl(1-\\zeta\\chi_{ij}^{\\mathrm{edge}}\\bigr)\\tilde G_{ij}",
+      "equation_hash": "90df4aad06f210f59e4789af3517978c11260db44eac5bd96eefca16560ea615",
+      "score": 105,
+      "scores": {
+        "tractability": 20,
+        "plausibility": 20,
+        "validation": 20,
+        "novelty": 20,
+        "artifactCompleteness": 10,
+        "grandUnification": 15
+      },
+      "novelty": {
+        "date": "2026-04-18",
+        "score": 20
+      },
+      "source": "derived: Loop-Coherence + Curve-Memory BZ Conductance (#1) x Grok Surprise-Augmentation (#16) x Geometry-Normalized Edge Enrichment (#15)",
+      "date": "2026-04-18",
+      "description": "Canonical #1 law of the Phase-Lifted ARP framework. The surprise meta-gate U_ij drives a dedicated EMA state M_ij^(U), so only topologically anomalous phase slips accrue reinforcement penalty; predictable slips are absorbed without poisoning the conductance. The decay term mu_G(S) is attenuated by the geometry-normalized edge-enrichment gate chi_edge, giving Chern boundary channels passive protection without infinite pump drive. Reduces to the parent loop-coherence/curve-memory law when U_ij=1, zeta=0; to the Grok surprise-augmented law when kappa_Psi=0; operationalizes the geometry-normalized plaquette-flux edge law as an active state variable.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "b512d97e7cbf97c273e4db073bbb547aa65a84589227f8f3d9e4a72b9372a24d",
+      "version": 1,
+      "metadata_hash": "d560ab30b294881dabe2cbb1040c21e52d8510ba82db9db41faf3491ce83df3a"
     },
     {
       "token_id": "eq-arp-redshift",
@@ -873,7 +905,7 @@
     },
     {
       "token_id": "eq-arp-lyapunov-stability",
-      "name": "ARP Lyapunov Stability Form",
+      "name": "ARP Lyapunov Stability Form (template)",
       "equation_latex": "V(x)\\ge 0,\\ V(0)=0;\\ \\dot V(x)=\\nabla V\\cdot \\dot x\\le -\\alpha V(x)",
       "equation_hash": "743378804c5e99f369837e100afa3eff4f48ef39b1667cb35269414dfe5b69e7",
       "score": 66,
@@ -889,7 +921,7 @@
       },
       "source": "discovery-matrix #2",
       "date": "2026-02-19",
-      "description": "Candidate stability proof template for adaptive conductance dynamics.",
+      "description": "[SUPERSEDED 2026-04-18 by eq-arp-kirchhoff-coupled-lyapunov-contraction-theorem] Original placeholder template for Lyapunov stability of adaptive conductance dynamics. The successor provides a proved theorem with both frozen-current (exact) and Kirchhoff-coupled (sufficient-condition) decay bounds.",
       "units": "OK",
       "theory": "PASS-WITH-ASSUMPTIONS",
       "artifact_refs": {
@@ -899,7 +931,7 @@
       "tier": "derived",
       "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
       "version": 1,
-      "metadata_hash": "0a78fb7b6f7449d96ee0007c0dbda242bc7ffdaa483381ce6843dd1f11e12987"
+      "metadata_hash": "9b392aefabe6f371b4eb126cd9ad90b9cc198ea6c024fda90576ba2dce5c492d"
     },
     {
       "token_id": "eq-arp-gradient-flow-bridge",
@@ -2092,7 +2124,7 @@
       "name": "Grok Surprise-Augmented Phase-Lifted Entropy-Gated Conductance Update",
       "equation_latex": "\\frac{d\\tilde{G}_{ij}}{dt} = \\alpha_G(S)\\,(1+\\kappa U_{ij}(t))\\,|I_{ij}(t)|\\,e^{i\\theta_{R,ij}(t)} - \\mu_G(S)\\,(1-\\eta U_{ij}(t))\\,\\tilde{G}_{ij}(t)",
       "equation_hash": "c7c9a94fdcd996f290636aa773cbe492f82863725927b802d800585c4a184747",
-      "score": 97,
+      "score": 92,
       "scores": {
         "tractability": 20,
         "plausibility": 20,
@@ -2101,7 +2133,7 @@
       },
       "novelty": {
         "score": 29,
-        "date": "2026-02-24"
+        "date": "2026-04-13"
       },
       "source": "grok-xai",
       "date": "2026-02-24",
@@ -2115,14 +2147,14 @@
       "tier": "derived",
       "submitter_hash": "dca61d32363b091bf130e0b539eaa6557a3a035be17a1be1e3dc2c183eafcd2f",
       "version": 1,
-      "metadata_hash": "a385b9d0adc2b1c10771bbfadc318cfa48e5fb23b7460e6bb24627d862b5908f"
+      "metadata_hash": "bc9f96681ba6be29e69d86f4be19d97b7a5b2ddb605ef2a882b3224cd90df688"
     },
     {
       "token_id": "eq-gemini-curve-memory-topological-frustration-pruning",
       "name": "Gemini Curve-Memory Topological Frustration Pruning",
       "equation_latex": "\\frac{d\\tilde{G}_{ij}}{dt} = \\alpha_G(S)\\,|I_{ij}(t)|\\,e^{i\\theta_{R,ij}(t)} - \\mu_G(S)\\,\\left(1 + \\xi \\int_0^t e^{-\\frac{t-\\tau}{\\tau_M}} \\left|\\frac{d\\theta_{R,ij}}{d\\tau}\\right|^2 d\\tau \\right)\\,\\tilde{G}_{ij}(t)",
       "equation_hash": "3e55f275b3de154625b2809d333e9fb0170523c1b5a628498b73124c909abeda",
-      "score": 96,
+      "score": 86,
       "scores": {
         "tractability": 18,
         "plausibility": 19,
@@ -2131,7 +2163,7 @@
       },
       "novelty": {
         "score": 27,
-        "date": "2026-02-24"
+        "date": "2026-04-13"
       },
       "source": "gemini-3.1-pro",
       "date": "2026-02-24",
@@ -2145,7 +2177,7 @@
       "tier": "derived",
       "submitter_hash": "f6ece80b88d6dfbd2f65dad5ccde8e5ec2a0d4dbfadc2fe87bdf58642f17e446",
       "version": 1,
-      "metadata_hash": "490b4162e6912e0607837b13001af728e65d4b0feb6d59b623b7fca45fc0e752"
+      "metadata_hash": "00bb458e486d61521226d82127710ec80a5991aa7e055446f72a5f1f09c78da1"
     },
     {
       "token_id": "eq-egatl-hlatn-aepr-adaptiveentropyproduction",
@@ -2692,16 +2724,16 @@
       "name": "History-Resolved Phase with Adaptive Ruler",
       "equation_latex": "\\theta_R^{+}=\\theta_R+\\operatorname{clip}\\!\\left(\\operatorname{wrap}\\!\\left(\\theta_{\\mathrm{raw}}-\\theta_R\\right),-\\pi_a,+\\pi_a\\right)",
       "equation_hash": "0ea8c453b5ff67197651cbfd6ba861cccf98ac56875d1ca973c70d282002018c",
-      "score": 107,
+      "score": 96,
       "scores": {
-        "tractability": 20,
-        "plausibility": 18,
+        "tractability": 19,
+        "plausibility": 17,
         "validation": 20,
         "artifactCompleteness": 10
       },
       "novelty": {
         "score": 30,
-        "date": "2026-03-05"
+        "date": "2026-04-13"
       },
       "source": "Builds on White Paper 01 (ARP/AIN), White Paper 02 (Adaptive-pi), White Paper 04 (Phase-Lift / PR-Root), and hafc_sim2.py",
       "date": "2026-03-06",
@@ -2715,7 +2747,7 @@
       "tier": "derived",
       "submitter_hash": "131e2083b68bde4fe879efc38ed9651b1623f8735eeb42157fa3b63ef943fdc6",
       "version": 1,
-      "metadata_hash": "1003f1e2591d14ae4b6aab343b190f88d919069273ba70aab2d6f45104f1af11"
+      "metadata_hash": "4aac0414635cb9d34b0956a107ff2a1d8120c06ce7be3dd9380680fdfc66d428"
     },
     {
       "token_id": "eq-phase-lift-commutator-bound",
@@ -2842,7 +2874,7 @@
       "name": "Adaptive Chern Self-Healing Conductance Law",
       "equation_latex": "\\frac{d g_e}{dt}=\\alpha_G(S)\\,|J_e|\\,e^{i\\theta_{R,e}}-\\mu_G(S)\\,g_e-\\lambda_s g_e\\sin^2\\!\\left(\\frac{\\theta_{R,e}}{2\\pi_a}\\right)+\\chi\\,C_{\\mathrm{loc}}(t)\\,g_e",
       "equation_hash": "527491748006ee8f65e5cb6589c4c6a927c95d99c12f99f536a34cb7387d4caf",
-      "score": 100,
+      "score": 93,
       "scores": {
         "tractability": 20,
         "plausibility": 20,
@@ -2851,7 +2883,7 @@
       },
       "novelty": {
         "score": 30,
-        "date": "2026-03-08"
+        "date": "2026-04-13"
       },
       "source": "chatgpt",
       "date": "2026-03-08",
@@ -2865,7 +2897,7 @@
       "tier": "derived",
       "submitter_hash": "50a4122943273ad2f00ea92bff9c7cb6235e199f745321cb4272aa1857840463",
       "version": 1,
-      "metadata_hash": "fb07c62638cef04a7f617f5dc63cef30c70034b475cc47c6465bda9aa97118f2"
+      "metadata_hash": "c716330ca8706f3b9f93c06ffe272a98893b55c4eaf70e15bad23df9b131a6c7"
     },
     {
       "token_id": "eq-phase-lifted-thouless-pump-memory-law",
@@ -3108,439 +3140,784 @@
       "metadata_hash": "4de074c8ebf82b5efd76b90d4fd40096c0daed0e827068cc7323bd512c6ef793"
     },
     {
-      "token_id": "famous-schrodinger",
-      "name": "Schr\u00f6dinger Equation",
-      "equation_latex": "\\partial_t\\rho+\\nabla\\cdot(\\rho\\,\\mathbf v)=0,\\quad \\hbar\\,\\partial_t\\phi+\\tfrac{m}{2}\\mathbf v^2+V+Q[\\rho]=0",
-      "equation_hash": "d47e8c4cd7500d380a4269873daee15efbc36694b6588182fff6b96fd280d912",
-      "score": 74,
+      "token_id": "eq-power-law-flat-adaptive-pi-radial-operator",
+      "name": "Power-Law Flat Adaptive Pi Radial Operator",
+      "equation_latex": "Delta_f^rad u = u'' + ((beta+1)/r) u'",
+      "equation_hash": "d892f30819632e8109d21787b9baf7659bb70e69d26c1da07dc4474c9b974e36",
+      "score": 75,
       "scores": {
-        "tractability": 16,
+        "tractability": 17,
         "plausibility": 16,
-        "validation": 15,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 26,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "Schr\u00f6dinger's equation rewritten via the Madelung decomposition with Phase-Lift: the complex wave function splits into a continuity equation for probability density \u03c1 and a Hamilton\u2013Jacobi equation for lifted phase \u03c6, eliminating the imaginary unit entirely.",
-      "units": "OK",
-      "theory": "PASS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-phase-ambiguity",
-        "core-unwrap-rule"
-      ],
-      "version": 1,
-      "metadata_hash": "5c1d136e374ce2d95b4d07e5240a76992419e7492e52ebe6396e21d8e9a20523"
-    },
-    {
-      "token_id": "famous-aharonov-bohm",
-      "name": "Aharonov\u2013Bohm Effect",
-      "equation_latex": "\\theta_R[\\gamma]=\\mathrm{unwrap}\\!\\Big(\\frac{q}{\\hbar}\\oint_\\gamma \\mathbf A\\cdot d\\mathbf\\ell;\\;\\theta_{\\rm ref},\\pi_a\\Big)=\\frac{q}{\\hbar}\\int_S \\mathbf B\\cdot d\\mathbf S + 2\\pi_a w",
-      "equation_hash": "305e553474133239b10f097aeeab09e3676be0674e78d89ba3d37458e06ffaba",
-      "score": 74,
-      "scores": {
-        "tractability": 16,
-        "plausibility": 16,
-        "validation": 15,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 25,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "The Aharonov\u2013Bohm phase expressed through Phase-Lift with explicit winding-number sectors. The unwrap operator removes branch-cut ambiguity and tracks accumulated windings w \u2208 \u2124 around the solenoid.",
-      "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-unwrap-rule",
-        "core-winding-parity"
-      ],
-      "version": 1,
-      "metadata_hash": "438315df0961068ea72cec1c676370d204ea2369a41bc54c41d4a18a67beb0e6"
-    },
-    {
-      "token_id": "famous-berry-phase",
-      "name": "Berry Phase",
-      "equation_latex": "\\theta_R[\\gamma]=\\sum_k \\mathrm{unwrap}\\!\\big(\\Arg\\langle\\psi_{k+1}|\\psi_k\\rangle;\\;\\theta_{\\rm ref},\\pi_a\\big)",
-      "equation_hash": "02c6aafa23c27da84f48dee081e4daaa384be9ab83ea713ef07da5370257c76e",
-      "score": 69,
-      "scores": {
-        "tractability": 15,
-        "plausibility": 15,
-        "validation": 13,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 24,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "Berry's geometric phase computed as a discrete sum of unwrapped overlap arguments along a closed parameter path. Phase-Lift eliminates the multivalued Arg ambiguity at each step.",
-      "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-unwrap-rule",
-        "core-path-continuity"
-      ],
-      "version": 1,
-      "metadata_hash": "0e9f5509ea45a69fd64883bc26ca00b3fd7bc5b829868ae1b2b06008aebd28fd"
-    },
-    {
-      "token_id": "famous-josephson",
-      "name": "Josephson Relations",
-      "equation_latex": "I=I_c\\sin\\!\\Big(\\frac{\\pi}{\\pi_a}\\theta_R\\Big),\\quad \\frac{d}{dt}\\Big(\\frac{\\pi}{\\pi_a}\\theta_R\\Big)=\\frac{2e}{\\hbar}V",
-      "equation_hash": "28310b8b01e83e8a41ece13babaeb9e015ba4b7582291de16cce9a7918da5c16",
-      "score": 67,
-      "scores": {
-        "tractability": 15,
-        "plausibility": 14,
-        "validation": 13,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 22,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "The DC and AC Josephson relations with adaptive-\u03c0 scaling. The standard sin(\u03c6) current\u2013phase relation becomes sin(\u03c0\u03b8_R/\u03c0_a), where \u03c0_a is an adaptive period parameter that recovers the classical limit when \u03c0_a \u2192 \u03c0.",
-      "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-pi-a",
-        "core-pi-a-dynamics",
-        "core-phase-lift"
-      ],
-      "version": 1,
-      "metadata_hash": "3f6371c87916018aad4d88daa2d3f6465cb01534ab18f7f681af72b839749124"
-    },
-    {
-      "token_id": "famous-maxwell",
-      "name": "Maxwell's Equations",
-      "equation_latex": "\\mathbf E=-\\nabla V-\\partial_t\\mathbf A,\\quad \\mathbf B=\\nabla\\times\\mathbf A,\\quad \\theta_R=\\mathrm{unwrap}\\!\\Big(\\frac{q}{\\hbar}\\oint\\mathbf A\\cdot d\\mathbf\\ell;\\;\\theta_{\\rm ref},\\pi_a\\Big)",
-      "equation_hash": "23b2bb04f0ad72ae8ff459cb9b30b0a727ff4fc191d529ea29d0cdcb6310025d",
-      "score": 70,
-      "scores": {
-        "tractability": 16,
-        "plausibility": 15,
-        "validation": 13,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 24,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "Maxwell's field equations expressed through gauge potentials (A, V) with Phase-Lift applied to the electromagnetic phase. The winding structure of A around closed loops is tracked explicitly via the unwrap operator, connecting classical electrodynamics to the quantum phase framework.",
-      "units": "OK",
-      "theory": "PASS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-unwrap-rule",
-        "core-winding-parity",
-        "core-phase-lifted-stokes"
-      ],
-      "version": 1,
-      "metadata_hash": "abad3db3e745960ffbf8350f07b0b15de377f085ba1995418ff1d60d1597a3e5"
-    },
-    {
-      "token_id": "famous-dirac",
-      "name": "Dirac Equation",
-      "equation_latex": "(i\\gamma^\\mu\\partial_\\mu - m)\\psi=0,\\quad \\psi^{PL}=\\sqrt{\\rho}\\,R\\,e^{i\\phi},\\;\\phi=\\frac{\\pi}{\\pi_a}\\theta_R",
-      "equation_hash": "ec960dcca00afa05b9812ee32487d75281266fa21c27a2db4fba4acb02d02f00",
-      "score": 63,
-      "scores": {
-        "tractability": 14,
-        "plausibility": 14,
-        "validation": 11,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 23,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "The Dirac equation for a free spin-\u00bd particle with the four-component spinor decomposed into amplitude \u221a\u03c1, an SU(2) rotation R, and a Phase-Lifted scalar phase \u03c6. This separates the spin degree of freedom from the Phase-Lift winding structure.",
-      "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-phase-ambiguity",
-        "core-pi-a"
-      ],
-      "version": 1,
-      "metadata_hash": "2b3e518deeb329c15504d4a94b7f9c28ee4215849500440a998509d814fa5055"
-    },
-    {
-      "token_id": "famous-euler-lagrange",
-      "name": "Euler\u2013Lagrange Equation",
-      "equation_latex": "\\frac{\\partial \\mathcal L_{PL}}{\\partial \\theta_R}-\\frac{d}{dt}\\frac{\\partial \\mathcal L_{PL}}{\\partial \\dot\\theta_R}=0,\\quad \\mathcal L_{PL}=\\mathcal L(\\rho,\\theta_R,\\pi_a,\\dot\\rho,\\dot\\theta_R,\\dot\\pi_a)",
-      "equation_hash": "69eb041d36633488eead805fd49b873db54a3da92be2fd977effbf7d035dd802",
-      "score": 70,
-      "scores": {
-        "tractability": 16,
-        "plausibility": 15,
-        "validation": 13,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 20,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "The Euler\u2013Lagrange equation applied to a Phase-Lift Lagrangian where the generalized coordinates are (\u03c1, \u03b8_R, \u03c0_a). Stationarity of the Phase-Lift action yields the equations of motion for the lifted phase field and the adaptive period.",
-      "units": "OK",
-      "theory": "PASS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-pi-a-dynamics",
-        "core-arp-ode"
-      ],
-      "version": 1,
-      "metadata_hash": "954e89c9842d5a41c6a017a56640a488e1fc782cae3eb25170523ce023718c77"
-    },
-    {
-      "token_id": "famous-navier-stokes",
-      "name": "Navier\u2013Stokes (Vorticity Form)",
-      "equation_latex": "\\partial_t\\boldsymbol\\omega+(\\mathbf v\\cdot\\nabla)\\boldsymbol\\omega=(\\boldsymbol\\omega\\cdot\\nabla)\\mathbf v+\\nu\\nabla^2\\boldsymbol\\omega,\\quad w=\\frac{1}{2\\pi_a}\\oint\\mathbf v\\cdot d\\mathbf\\ell",
-      "equation_hash": "29e0071634e429d71b4dc160c0b65ddda794aa2716915e04a557293aa4f7ba09",
-      "score": 63,
-      "scores": {
-        "tractability": 14,
-        "plausibility": 14,
-        "validation": 11,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 22,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "The vorticity transport equation from Navier\u2013Stokes with Phase-Lift applied to circulation integrals. The integer winding number w counts vortex sheet crossings using the adaptive period \u03c0_a, connecting fluid topology to the phase framework.",
-      "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-winding-parity",
-        "core-phase-lifted-stokes",
-        "core-curvature-salience"
-      ],
-      "version": 1,
-      "metadata_hash": "425010aa4f807547242fde72f807db02b4e5e29ad0c9486050d01520148be1a5"
-    },
-    {
-      "token_id": "famous-path-integral",
-      "name": "Feynman Path Integral",
-      "equation_latex": "Z=\\sum_{w\\in\\mathbb Z}\\int \\mathcal D\\rho\\,\\mathcal D\\theta_R\\,\\mathcal D\\pi_a\\; e^{\\frac{i}{\\hbar}S_{PL}[\\rho,\\theta_R,\\pi_a]}\\;\\delta\\!\\big(\\theta_R(T)-\\theta_R(0)-2\\pi_a w\\big)",
-      "equation_hash": "085f4007879bae909dde21bedbd260e7442cf77f71692f665ef71bbb77237d40",
-      "score": 63,
-      "scores": {
-        "tractability": 14,
-        "plausibility": 14,
-        "validation": 11,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 23,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "Feynman's path integral reformulated with Phase-Lift coordinates. The sum over winding sectors w replaces the standard sum over paths, and the delta function enforces quantized phase returns. Each sector contributes independently.",
-      "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-winding-parity",
-        "core-phase-ambiguity"
-      ],
-      "version": 1,
-      "metadata_hash": "7cae86b24757abacf80c71636ef8964683eef18dec7d22646b90b70a34aad515"
-    },
-    {
-      "token_id": "famous-holonomy",
-      "name": "U(N) Gauge Holonomy",
-      "equation_latex": "U(\\gamma)=e^{i\\varphi}V,\\; V\\in SU(N),\\quad \\theta_R=\\mathrm{unwrap}(\\varphi;\\theta_{\\rm ref},\\pi_a),\\quad w_{\\det}=\\frac{\\theta_R(T)-\\theta_R(0)}{2\\pi_a}",
-      "equation_hash": "97d0c661b61349202e4e6c5de9307d8918829f5d377464fe99046c92202a0171",
-      "score": 63,
-      "scores": {
-        "tractability": 14,
-        "plausibility": 14,
-        "validation": 11,
-        "artifactCompleteness": 5
+        "validation": 17,
+        "artifactCompleteness": 4
       },
       "novelty": {
         "score": 21,
-        "date": "famous"
+        "date": "2026-04-10"
       },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "A U(N) holonomy (parallel transport around a loop \u03b3) factored into an SU(N) part V and a U(1) determinant phase. Phase-Lift tracks the determinant phase through unwrapping, yielding an integer winding number w_det that classifies the topological sector.",
+      "source": "Science Banksy",
+      "date": "2026-04-10",
+      "description": "In the flat-adaptive pi framework with power-law scaling lambda(r) proportional to r^beta, the radial operator reduces to the Euclidean radial Laplacian in an effective dimension of beta+2. This operator governs harmonic and Poisson equations in the flat-adaptive context.",
       "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-unwrap-rule",
-        "core-winding-parity"
-      ],
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "cb1db60c2236e61f0c93c8e914168e5462935d3e6fba82aedaf16e22f84bc9ba",
       "version": 1,
-      "metadata_hash": "ccbfb0363fe13cd689111e89e58363c84ee40b9591243cf743b2963e7b8c45b2"
+      "metadata_hash": "181bb75f2b1438d38f3b07db112b6856387e88885779a54bff8f5a301374ec73"
     },
     {
-      "token_id": "famous-klein-gordon",
-      "name": "Klein\u2013Gordon Equation",
-      "equation_latex": "\\Big(\\Box+\\frac{m^2c^2}{\\hbar^2}\\Big)\\psi=0,\\quad \\psi^{PL}=\\sqrt{\\rho}\\,e^{i\\phi},\\;\\phi=\\frac{\\pi}{\\pi_a}\\theta_R",
-      "equation_hash": "1582f75bd5522248f2f14bdfbdd84e74980efa6f58ac5585a2419537394a8d72",
-      "score": 63,
+      "token_id": "eq-arp-cosmological-redshift-mapping",
+      "name": "ARP Cosmological Redshift Mapping",
+      "equation_latex": "z_{arp} = z_{standard} \\left( 1 + \\mathcal{F}_{phase}(r_s) \\right)",
+      "equation_hash": "d5b81815eef621f27da39ff47af1b95f274cb0a434ec8cae7d6eac293561b972",
+      "score": 67,
       "scores": {
-        "tractability": 14,
-        "plausibility": 14,
+        "tractability": 17,
+        "plausibility": 17,
         "validation": 11,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 20,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "The Klein\u2013Gordon equation for a relativistic scalar field, with the complex field \u03c8 decomposed into amplitude \u221a\u03c1 and Phase-Lifted scalar phase \u03c6 = \u03c0\u03b8_R/\u03c0_a. This separates amplitude dynamics from phase winding in a Lorentz-covariant setting.",
-      "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-pi-a",
-        "core-phase-ambiguity"
-      ],
-      "version": 1,
-      "metadata_hash": "cb44becd1778404dae0c6b1655e856e539502adc0060b2852b06d904503acc36"
-    },
-    {
-      "token_id": "famous-einstein-field",
-      "name": "Einstein Field Equations",
-      "equation_latex": "G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\frac{8\\pi G}{c^4}T_{\\mu\\nu},\\quad \\tilde g_{\\mu\\nu}=e^{2\\sigma(\\pi_a)}g_{\\mu\\nu},\\;\\sigma(\\pi_a)=\\ln\\!\\Big(\\frac{\\pi_a}{\\pi}\\Big)",
-      "equation_hash": "91fe07d587409b9b5897e1306481364435e11380a61f73ac365bce39b227ff1c",
-      "score": 57,
-      "scores": {
-        "tractability": 13,
-        "plausibility": 13,
-        "validation": 9,
-        "artifactCompleteness": 5
-      },
-      "novelty": {
-        "score": 25,
-        "date": "famous"
-      },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "Einstein's field equations with a Phase-Lift conformal rescaling of the metric. The conformal factor \u03c3(\u03c0_a) is determined by the adaptive period, linking spacetime curvature to the phase framework. When \u03c0_a \u2192 \u03c0, the standard metric is recovered.",
-      "units": "OK",
-      "theory": "PASS-WITH-ASSUMPTIONS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-conformal-metric",
-        "core-pi-a",
-        "core-adaptive-arc-length"
-      ],
-      "version": 1,
-      "metadata_hash": "891e2a7e7f83dd6bded5ba0a4ad8fb2e0717cf65e0ded82edf928b34b8be946e"
-    },
-    {
-      "token_id": "famous-fourier-heat",
-      "name": "Fourier Heat Equation",
-      "equation_latex": "\\partial_t u=\\alpha\\nabla^2 u + \\kappa(x,t)\\,u,\\quad \\kappa=\\lambda\\,\\mathcal K[\\theta_R]",
-      "equation_hash": "fed194fa4d3ef2a558548d67f71d764e56dc5e6def943698b3967487a9786624",
-      "score": 70,
-      "scores": {
-        "tractability": 16,
-        "plausibility": 15,
-        "validation": 13,
-        "artifactCompleteness": 5
+        "artifactCompleteness": 4
       },
       "novelty": {
         "score": 18,
-        "date": "famous"
+        "date": "2026-04-12"
       },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "Fourier's heat equation augmented with a curvature-salience source term. The coefficient \u03ba is derived from the Phase-Lift curvature K[\u03b8_R], making regions of high phase curvature act as local heat sources. This models phase-aware diffusion.",
+      "source": "canonical-core-test",
+      "date": "2026-04-12",
+      "description": "A derived mapping for cosmological redshift that incorporates a phase-lifted saturation radius modifier, tested against standard \\Lambda CDM expectations.",
       "units": "OK",
-      "theory": "PASS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-curvature-salience",
-        "core-phase-lift",
-        "core-reinforce-decay-memory"
-      ],
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "668246b96a7e6088c5c3c243d804242a7c83c485689210b097b8c3507fa444ef",
       "version": 1,
-      "metadata_hash": "fcb058443fade5ce6a0e90a3a247cf4b8522a737a407598674b083f5814c3c8c"
+      "metadata_hash": "8587f3dc76765ac159160c30e626fccb79e07d647efbf346ab3a4a18bc480155"
     },
     {
-      "token_id": "famous-noether",
-      "name": "Noether's Theorem",
-      "equation_latex": "\\partial_\\mu j^\\mu_{PL}=0,\\quad j^\\mu_{PL}=\\frac{\\partial\\mathcal L_{PL}}{\\partial(\\partial_\\mu\\theta_R)}\\,\\delta\\theta_R+\\frac{\\partial\\mathcal L_{PL}}{\\partial(\\partial_\\mu\\pi_a)}\\,\\delta\\pi_a",
-      "equation_hash": "a0cf0fabf2235ba27c6f93cd229a0fdfbd95edc611eeccc1168245ca21e28cd7",
-      "score": 69,
+      "token_id": "eq-flat-channel-loop-signature-pi-f-health-observable",
+      "name": "Flat-Channel Loop Signature (pi_f Health Observable)",
+      "equation_latex": "\\Sigma_{\\Gamma}^{(\\pi_f)}(t)=\\exp\\!\\left[\\frac{1}{|\\Gamma|}\\sum_{e\\in\\Gamma}\\ln\\!\\left(\\frac{\\pi_{f,e}(t)}{\\pi}\\right)\\right]\\,\\frac{1+\\cos\\!\\left(\\Theta_\\Gamma(t)/\\pi_a(t)\\right)}{2},\\quad \\Theta_\\Gamma(t)=\\sum_{e\\in\\Gamma}\\sigma_{\\Gamma,e}\\,\\arg g_e(t),\\quad \\pi_{f,e}(t)=\\pi |g_e(t)|",
+      "equation_hash": "db6f5ccf3e802ddf5e773cf0156766de0babfaf3ec453a10879f7516f1d3b929",
+      "score": 93,
       "scores": {
-        "tractability": 15,
-        "plausibility": 15,
-        "validation": 13,
-        "artifactCompleteness": 5
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 10
       },
       "novelty": {
-        "score": 21,
-        "date": "famous"
+        "score": 29,
+        "date": "2026-04-13"
       },
-      "source": "famous-adjusted",
-      "date": "famous",
-      "description": "Noether's theorem applied to the Phase-Lift Lagrangian: continuous symmetries of L_PL yield conserved currents j^\u03bc_PL. The lifted phase \u03b8_R and adaptive period \u03c0_a each contribute to the conserved current when the action is invariant under their transformations.",
+      "source": "derived: HAFC/EGATL pi_f field + loop holonomy + adaptive ruler",
+      "date": "2026-04-12",
+      "description": "Loop-local flat-channel order parameter for HAFC/EGATL lattices. It multiplies the geometric-mean flat-channel field along a selected loop Gamma by a bounded holonomy-coherence factor on the adaptive ruler pi_a. On the top-strip loop surrounding the damaged boundary channel, it acts as a localized loop-health monitor for top-edge failure and recovery rather than a generic bulk transport score.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "data/artifacts/flat_channel_loop_signature/flat_channel_loop_damage.gif",
+        "image": "data/artifacts/flat_channel_loop_signature/flat_channel_loop_dashboard.png"
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "559087d5e88e8f3e8fa2144046fc2df698ac539a6e5b98d64366680febbd9d59"
+    },
+    {
+      "token_id": "eq-loop-coherence-gated-edge-recovery-score",
+      "name": "Loop-Coherence-Gated Edge Recovery Score",
+      "equation_latex": "E_{\\mathrm{loop}}(t)=\\frac{\\eta_{\\mathrm{tr}}(t)\\,f_{\\partial}(t)\\,f_{\\mathrm{top}}(t)}{1+\\rho_{\\mathrm{slip}}(t)}\\,\\exp\\!\\left[-\\gamma\\,|S(t)-S_{\\mathrm{eq}}|\\right]\\left[(1-\\kappa_{\\Psi})+\\frac{\\kappa_{\\Psi}}{2}\\bigl(1+\\Psi(t)\\bigr)\\right],\\quad \\Psi(t)=\\frac{1}{N_p}\\sum_{p=1}^{N_p}\\cos\\!\\left(\\frac{\\Theta_p}{\\pi_a}\\right)",
+      "equation_hash": "2c1dab123783ba66130f9627e8f792436614485e48038723b779e47a4089f391",
+      "score": 93,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 20,
+        "artifactCompleteness": 7
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-12"
+      },
+      "source": "QWZ Recovery Dashboard + ARP locking lineage",
+      "date": "2026-04-12",
+      "description": "Builds on LB #23 (Entropy-Gated Edge Recovery Score), LB #7 (Topological Coherence Order Parameter), and complements LB #8 (Flat-Channel Loop Signature (pi_f Health Observable)). This lineage-preserving recovery observable multiplies the transport-entropy score by a tunable loop-coherence gate derived from plaquette holonomy, so it distinguishes superficially good rerouting from genuinely loop-consistent, topologically locked recovery after damage and ablation.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": "data/artifacts/arp_topology_benchmark_v2/arp_topology/outputs/recovery_demo/recovery_traces.png"
+      },
+      "tier": "derived",
+      "submitter_hash": "ed249d417dcd38dbe28bd76002c6c1f6ccdbb21cf520a2054bb67ce63c27d32b",
+      "version": 1,
+      "metadata_hash": "29d5bc028b63ac4e2d980f0ba5812b418aca928089848728d6b4b54a00aaecbc"
+    },
+    {
+      "token_id": "eq-flat-channel-deficit-gated-self-healing-law",
+      "name": "Flat-Channel Deficit-Gated Self-Healing Law",
+      "equation_latex": "\\frac{d g_e}{dt}=\\alpha_G(S)\\,\\|J_e\\|\\,e^{i\\theta_{R,e}}-\\mu_G(S)\\,g_e-\\lambda_s\\,g_e\\,\\sin^2\\!\\left(\\frac{\\theta_{R,e}}{2\\pi_a}\\right)+\\chi_\\Gamma W_e^{(\\Gamma)} D_\\Gamma(t)\\left(g_{\\mathrm{ref}}e^{i\\bar{\\theta}_\\Gamma(t)}-g_e\\right),\\quad D_\\Gamma(t)=\\left[1-\\frac{\\Sigma_\\Gamma^{(\\pi_f)}(t)}{\\Sigma_{\\Gamma,\\mathrm{ref}}^{(\\pi_f)}+\\varepsilon}\\right]_+,\\quad \\bar{\\theta}_\\Gamma(t)=\\Theta_\\Gamma(t)/|\\Gamma|",
+      "equation_hash": "1db03b2b5a16fb9db9fbf5a2acc2e47a7923b69452150c6e3cf1e58094da7660",
+      "score": 93,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 10
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-12"
+      },
+      "source": "derived: EGATL phase-coupled conductance + Flat-Channel Loop Signature + self-healing repair bias",
+      "date": "2026-04-12",
+      "description": "Loop-local self-healing extension of the EGATL phase-coupled conductance law. It uses the flat-channel loop signature as a deficit gate, so only edges on a monitored loop receive an extra repair drive when that loop health collapses relative to its own reference window.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "data/artifacts/flat_channel_deficit_gated_self_healing/flat_channel_deficit_gate_activation.gif",
+        "image": "data/artifacts/flat_channel_deficit_gated_self_healing/flat_channel_deficit_gate_dashboard.png"
+      },
+      "tier": "derived",
+      "submitter_hash": "ed249d417dcd38dbe28bd76002c6c1f6ccdbb21cf520a2054bb67ce63c27d32b",
+      "version": 1,
+      "metadata_hash": "1214a2a2538e3736981c0e10a22443586d5f79d16e21565e3339465eb9435701"
+    },
+    {
+      "token_id": "eq-history-resolved-pif-anticipatory-self-healing-law",
+      "name": "History-Resolved pi_f Anticipatory Self-Healing Conductance Law",
+      "equation_latex": "\\dot g_e = \\alpha_G(S)\\,[1+\\xi H_e^{(f)}] \\,|J_e|\\,e^{i\\Theta_e} - \\mu_G(S)\\,g_e - \\lambda_s g_e\\sin^2\\!\\left(\\frac{\\Theta_e}{2\\pi_a}\\right) + \\chi C_e g_e",
+      "equation_hash": "64bad36fb910eb9bf9ea0e22950082aacb3d89db0874988460daeb02fe012396",
+      "score": 91,
+      "scores": {
+        "tractability": 20,
+        "plausibility": 20,
+        "validation": 18,
+        "artifactCompleteness": 10
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-12"
+      },
+      "source": "derived: LB #1 history-resolved phase + LB #31 self-healing conductance + LB #8 pi_f loop signature",
+      "date": "2026-04-12",
+      "description": "Builds on LB #1 History-Resolved Phase with Adaptive Ruler, LB #31 Adaptive Topological Self-Healing Conductance Law, and LB #8 Flat-Channel Loop Signature (pi_f Health Observable). It inserts a flat-adaptive pi_f precursor gate into the reinforcement term so loop-health mismatch can bias conductance growth before visible recovery collapse, rather than acting only as a passive readout after damage.",
       "units": "OK",
       "theory": "PASS",
-      "tier": "famous",
-      "submitter_hash": "2cb3598355e82df51631f843f4bf4e351533175bd015abb67f5e374550b9c0c1",
-      "coreRefs": [
-        "core-phase-lift",
-        "core-pi-a",
-        "core-arp-ode"
-      ],
+      "artifact_refs": {
+        "animation": "data/artifacts/pif_anticipatory_self_healing/pif_anticipatory_self_healing_preview.gif",
+        "image": "data/artifacts/pif_anticipatory_self_healing/pif_anticipatory_self_healing_dashboard.png"
+      },
+      "tier": "derived",
+      "submitter_hash": "cb1db60c2236e61f0c93c8e914168e5462935d3e6fba82aedaf16e22f84bc9ba",
       "version": 1,
-      "metadata_hash": "6cfb35ef35adbfc5f95411ae8c58cb6b30db493c00898e58de3da688cdf1dd89"
+      "metadata_hash": "e8d3e3e2b01137524df4d1ca4f548d58c72750b1a4545ce29b7976697a2a00c0"
+    },
+    {
+      "token_id": "eq-effective-dimension-of-the-power-law-flat-branch",
+      "name": "Effective Dimension of the Power-Law Flat Branch",
+      "equation_latex": "d_{\\mathrm{eff}} = \\beta + 2",
+      "equation_hash": "115dd0ff9319526b96eaacc45b73608b7a11a1f933dbec5e2b15121d536f082c",
+      "score": 82,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 23,
+        "date": "2026-04-13"
+      },
+      "source": "local workspace",
+      "date": "2026-04-13",
+      "description": "In the flat-adaptive radial branch with lambda(r) proportional to r^beta, the operator Delta_f^rad u = u'' + ((beta+1)/r) u'' matches the Euclidean radial Laplacian in effective dimension d_eff = beta+2. This gives an exact dictionary from the power-law flat branch to standard radial PDE theory.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "2a89d1099c2034093a88b9ac6c156ad20055412f8c136b96d0becc2881b01b90",
+      "version": 1,
+      "metadata_hash": "e4864636dc2df4f33a30b12ce6aec378ca343f18e65758d98f03210cbb5a3d42"
+    },
+    {
+      "token_id": "eq-history-resolved-loop-coherent-chern-self-healing-law",
+      "name": "History-Resolved Loop-Coherent Chern Self-Healing Law",
+      "equation_latex": "\\theta_{R,e}^{+}=\\theta_{R,e}+\\operatorname{clip}\\!\\left(\\operatorname{wrap}\\!\\left(\\theta_{\\mathrm{raw},e}-\\theta_{R,e}\\right),-\\pi_a,+\\pi_a\\right),\\ \\Theta_p=\\sum_{e\\in\\partial p}\\sigma_{p,e}\\theta_{R,e},\\ \\Psi=\\frac{1}{N_p}\\sum_{p=1}^{N_p}\\cos\\!\\left(\\Theta_p/\\pi_a\\right),\\ \\frac{d g_e}{dt}=\\alpha_G(S)\\!\\left(1+\\kappa_\\Psi\\Psi\\right)|J_e|e^{i\\theta_{R,e}}-\\mu_G(S)g_e-\\lambda_s g_e\\sin^2\\!\\left(\\theta_{R,e}/(2\\pi_a)\\right)+\\chi C_{\\mathrm{loc}} g_e",
+      "equation_hash": "0d6be1b13aa2ba95027cb933f16463ccaf559a3a215e154a4a946b362d33eadc",
+      "score": 85,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-13"
+      },
+      "source": "derived: History-Resolved Phase with Adaptive Ruler + Topological Coherence Order Parameter + Adaptive Chern Self-Healing Conductance Law",
+      "date": "2026-04-13",
+      "description": "Lineage-preserving synthesis of the history-resolved adaptive-ruler phase update, the plaquette-coherence order parameter, and the adaptive Chern self-healing conductance law. It promotes loop coherence from a passive observable to a bounded gain gate on the existing self-healing dynamics, so reinforcement is strongest when current flow, branch-resolved phase memory, and plaquette holonomy agree. The law unifies branch memory, loop locking, and local Chern feedback in one update, recovers the parent self-healing law when kappa_Psi=0, and recovers a loop-aware phase-memory ARP/EGATL law when chi=0 and C_loc=0.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "cb1db60c2236e61f0c93c8e914168e5462935d3e6fba82aedaf16e22f84bc9ba",
+      "version": 1,
+      "metadata_hash": "86a3904b876cc3b6f01fe57cdc325759450bfadb64a9ffce243b08ac5dae863f"
+    },
+    {
+      "token_id": "eq-loop-coherence-and-curve-memory-stabilized-bz-conductanc",
+      "name": "Loop-Coherence and Curve-Memory Stabilized BZ Conductance Law",
+      "equation_latex": "\\frac{d\\tilde G_{ij}}{dt}=\\alpha_G(S)\\frac{1+\\kappa_\\Psi\\Psi}{1+\\xi M_{ij}}|I_{ij}|e^{i\\theta_{R,ij}}-\\mu_G(S)\\tilde G_{ij}",
+      "equation_hash": "464418dd9bf2315708fe6d4d146448802026a5fa94c2c6b8f684444aa52aa4e0",
+      "score": 100,
+      "scores": {
+        "tractability": 20,
+        "plausibility": 20,
+        "validation": 20,
+        "artifactCompleteness": 10
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-13"
+      },
+      "source": "derived: BZ-Averaged Phase-Lifted Complex Conductance Update + Topological Coherence Order Parameter + Curve-Memory Topological Frustration Pruning",
+      "date": "2026-04-13",
+      "description": "Lineage-preserving extension of the current BZ-averaged phase-lifted complex conductance update. It inserts a bounded loop-coherence gain through Psi and a chronic-slip curve-memory stabilizer through M_ij, so reinforcement is strongest on edges that are simultaneously active, loop-consistent, and not carrying accumulated topological stress. It recovers the current #1 law exactly when kappa_Psi=0 and xi=0, recovers pure loop-coherence gating when xi=0, and recovers pure curve-memory stabilization when kappa_Psi=0.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "./assets/animations/DerivationBridge.mp4",
+        "image": "data/artifacts/arp_topology_benchmark_v2/arp_topology/outputs/recovery_demo/recovery_traces.png"
+      },
+      "tier": "derived",
+      "submitter_hash": "ed249d417dcd38dbe28bd76002c6c1f6ccdbb21cf520a2054bb67ce63c27d32b",
+      "version": 1,
+      "metadata_hash": "81d17374dc662e87f943092ffbfd00f858d912916e867789f301d8e158f1faec"
+    },
+    {
+      "token_id": "eq-pi-f-loop-health-balance-law",
+      "name": "pi_f Loop-Health Balance Law",
+      "equation_latex": "\\dot \\Sigma_{\\Gamma}^{(\\pi_f)}=\\Sigma_{\\Gamma}^{(\\pi_f)}\\mathcal{R}_{\\Gamma}(t),\\quad \\mathcal{R}_{\\Gamma}(t)=\\frac{1}{\\lvert\\Gamma\\rvert}\\sum_{e\\in\\Gamma}\\frac{\\alpha(S)I_{\\mathrm{norm},e}-\\mu(S)(G_e-g_{\\min})}{G_e}-\\tan\\!\\left(\\frac{\\Theta_{\\Gamma}}{2\\pi_a}\\right)\\left[\\frac{\\lambda_s}{\\pi_a}\\sum_{e\\in\\Gamma}\\sigma_{\\Gamma,e}\\sin\\!\\left(I_{\\phi,e}-\\phi_e\\right)-\\frac{\\Theta_{\\Gamma}}{\\pi_a^2}\\left(\\alpha_{\\pi}S-\\mu_{\\pi}(\\pi_a-\\pi_0)\\right)\\right]",
+      "equation_hash": "20541ca2769d273127ecf7514b6a06c66234b0aa6f0f0a249f7e346b228c950c",
+      "score": 88,
+      "scores": {
+        "tractability": 16,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 7
+      },
+      "novelty": {
+        "score": 29,
+        "date": "2026-04-13"
+      },
+      "source": "derived: Flat-Channel Loop Signature (pi_f Health Observable) + HAFC/EGATL magnitude/phase/ruler backend",
+      "date": "2026-04-13",
+      "description": "Derived time-evolution law for the existing flat-channel loop signature. Instead of introducing another static observable, this submission differentiates the established pi_f loop-health signature and substitutes the HAFC/EGATL backend's implemented magnitude, phase-alignment, and adaptive-ruler updates. The result is a loop-scale balance law whose tangent factor explains why the pi_f signature can collapse early as a localized precursor before full Bott/topological failure.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": "data/artifacts/pi_f_loop_health_balance/hafc_topology_retention_nodamage.png"
+      },
+      "tier": "derived",
+      "submitter_hash": "ed249d417dcd38dbe28bd76002c6c1f6ccdbb21cf520a2054bb67ce63c27d32b",
+      "version": 1,
+      "metadata_hash": "2838f3b265cd5dd271702f63b2888904d6e6ff790cc5ac01bcfbf6530b49547a"
+    },
+    {
+      "token_id": "eq-flat-adaptive-inverse-square-normal-form-with-kelvin-mel",
+      "name": "Flat-Adaptive Inverse-Square Normal Form with Kelvin-Mellin Structure",
+      "equation_latex": "\\sqrt{w_f(r)}\\,\\Delta_f^{\\mathrm{rad}}\\!\\left(w_f(r)^{-1/2}\\psi(r)\\right)=\\psi''(r)-\\frac{\\beta^2-1}{4r^2}\\psi(r),\\quad w_f(r)=2\\pi\\lambda_0 r_0^{-\\beta}r^{\\beta+1}",
+      "equation_hash": "4ead068836e803c07e52b99ce8b28a587217b52acbd712cba5790dbe9d966de8",
+      "score": 94,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 19,
+        "validation": 18,
+        "artifactCompleteness": 10
+      },
+      "novelty": {
+        "score": 29,
+        "date": "2026-04-14"
+      },
+      "source": "Adaptive Flat Pi",
+      "date": "2026-04-14",
+      "description": "Within the Flat Adaptive \\pi_f framework, the power-law branch \\pi_f(r)=\\pi\\lambda_0(r/r_0)^\\beta induces the radial operator \\Delta_f^{rad}u=u''+((\\beta+1)/r)u'. Under the half-density substitution \\psi=\\sqrt{w_f}\\,u, this operator is exactly conjugate to the one-dimensional inverse-square Schr\\u00f6dinger operator -\\partial_r^2+(\\beta^2-1)/(4r^2). The same exponent \\beta also controls the effective-dimension identity d_eff=\\beta+2, Kelvin covariance under r\\mapsto1/r, and the Mellin symbol m_\\beta(s)=s(s+\\beta) with reflection law s\\mapsto-\\beta-s. The novelty claim is not that inverse-square potentials or Hardy inequalities are new in themselves, but that the proposed flat-adaptive radial branch organizes these exact structures under one constitutive exponent inside a framework that explicitly remains separate from ordinary Euclidean \\pi. It is submitted as an internal mathematical framework result, not as a replacement for ordinary Euclidean pi or as a claimed established physical law.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "data/artifacts/flat_inverse_square_normal_form/FlatInverseSquareNormalForm.mp4",
+        "image": "data/artifacts/flat_inverse_square_normal_form/FlatInverseSquarePotentialPlot_ManimCE_v0.19.1.png"
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "46e51302eec6e55632d66612b6d4ae71ee1325ba643118f74f8888fdd69e761a"
+    },
+    {
+      "token_id": "eq-flat-adaptive-annular-capacity-law",
+      "name": "Flat-Adaptive Annular Capacity Law",
+      "equation_latex": "\\mathcal C_f(a,b;\\beta)=\\begin{cases}\\dfrac{2\\pi\\lambda_0 r_0^{-\\beta}\\,\\beta}{a^{-\\beta}-b^{-\\beta}}, & \\beta\\neq 0,\\\\[6pt]\\dfrac{2\\pi\\lambda_0}{\\ln(b/a)}, & \\beta=0.\\end{cases}",
+      "equation_hash": "899e6524e924622e19b77f6f2d1c8c7c06f87b181e3153d2875de7bf27c3d3e2",
+      "score": 91,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 17,
+        "validation": 18,
+        "artifactCompleteness": 7
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-14"
+      },
+      "source": "Adaptive Flat Pi",
+      "date": "2026-04-14",
+      "description": "Exact annular transport law for the flat-adaptive radial branch. Starting from the promoted operator Delta_f^{rad}u=u''+((beta+1)/r)u' and shell weight w_f(r)=2 pi lambda_0 r_0^{-beta} r^{beta+1}, the Dirichlet annular problem has a closed-form harmonic profile and a constant radial flux. The resulting capacity formula gives a measurable transport observable controlled by the same branch exponent beta that appears in d_eff=beta+2 and in the inverse-square normal form, while recovering the logarithmic 2D annular law exactly at beta=0.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": "data/artifacts/flat_adaptive_annular_capacity/annular_capacity_profiles.svg"
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "deff108153cd92779b753b9304b97b280c451d98997af87c672c8b163f22239a"
+    },
+    {
+      "token_id": "eq-flat-adaptive-radial-heat-kernel-power-law-branch-origin",
+      "name": "Flat-Adaptive Radial Heat Kernel (Power-Law Branch, Origin Source)",
+      "equation_latex": "K_f(r,t)=\\frac{\\lvert S^{d_{\\mathrm{eff}}-1}\\rvert}{2\\pi\\lambda_0 r_0^{-\\beta}}(4\\pi t)^{-d_{\\mathrm{eff}}/2}\\exp\\!\\left(-\\frac{r^2}{4t}\\right),\\quad d_{\\mathrm{eff}}=\\beta+2,\\quad \\pi_f(r)=\\pi\\lambda_0(r/r_0)^\\beta",
+      "equation_hash": "e57453c9fa042d2e4ade4f3e44447c8ef5ea638ba872118f12a779733de8bf9f",
+      "score": 84,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 27,
+        "date": "2026-04-15"
+      },
+      "source": "adaptive-flat-pi",
+      "date": "2026-04-15",
+      "description": "Proposed flat-adaptive fundamental solution for the radial heat equation in the power-law branch. Because \\Delta_f^{rad}u=u''+((\\beta+1)/r)u' is exactly the Euclidean radial Laplacian in effective dimension d_eff=\\beta+2, the origin-source heat kernel has the standard Gaussian shape with a normalization fixed by the flat shell measure w_f(r)=2\\pi\\lambda_0 r_0^{-\\beta}r^{\\beta+1}. This is a transport/diffusion bridge result inside the \\pi_f operator framework, not a claim about replacing ordinary Euclidean \\pi.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "f928f751d1d732062e77cac4e7a0e17d5e1584c17f4f5f9f7b9ccfd3c0893121",
+      "version": 1,
+      "metadata_hash": "4f03b4c0657e06211a0773e18f40f6b69c454dd037b9b078d4227a8f7fe64df0"
+    },
+    {
+      "token_id": "eq-local-plaquette-flux-proxy-chern",
+      "name": "Local Plaquette-Flux Proxy Chern",
+      "equation_latex": "\\rho_p=\\frac{1}{2\\pi}\\arg\\!\\big(g_{p,0}g_{p,1}\\,\\overline{g_{p,2}}\\,\\overline{g_{p,3}}\\big),\\quad C_{\\mathrm{loc}}=\\sum_p \\rho_p",
+      "equation_hash": "f21ab8222a0539774ec2b1487b27ede5467e5aee16c8b4263cf685d8570c820a",
+      "score": 92,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 19,
+        "validation": 20,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-15"
+      },
+      "source": "derived: HAFC-EGATL solver plaquette-flux observable",
+      "date": "2026-04-15",
+      "description": "Solver-backed local plaquette-flux density and summed proxy Chern for damaged HAFC/EGATL lattices. This makes the previously abstract local Chern signal computable from an oriented plaquette product, giving a scalable post-damage topological proxy when dense Bott-style postprocessing becomes impractical.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "afaf97b5adb5bc8bbb48b3e4bf11add4c79fcafed745e911089e0bcb93ea09ee"
+    },
+    {
+      "token_id": "eq-geometry-normalized-plaquette-flux-edge-enrichment",
+      "name": "Geometry-Normalized Plaquette-Flux Edge Enrichment",
+      "equation_latex": "f_{\\mathrm{sup}}=\\frac{\\left(\\sum_p |\\rho_p|\\right)^2}{N_p\\sum_p |\\rho_p|^2},\\quad f_{\\mathrm{edge}}^{(\\rho)}=\\frac{\\sum_{p\\in\\partial\\Omega}|\\rho_p|}{\\sum_p |\\rho_p|},\\quad \\Xi_{\\mathrm{edge}}=\\frac{f_{\\mathrm{edge}}^{(\\rho)}}{|\\partial\\Omega|/N_p}",
+      "equation_hash": "f2dcec81b8c86231757b7003b85447c19912db9de66b7ef13361d0e2c8897610",
+      "score": 93,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 19,
+        "validation": 18,
+        "artifactCompleteness": 7
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-15"
+      },
+      "source": "derived: HAFC-EGATL local plaquette-flux field + boundary normalization",
+      "date": "2026-04-15",
+      "description": "Geometry-normalized localization diagnostic for the HAFC/EGATL local plaquette-flux field. The support fraction measures how spatially spread the absolute plaquette flux is, while Xi_edge measures whether boundary flux is merely proportional to boundary area or is genuinely edge-enriched. Xi_edge is used here instead of the solver note's E_edge label to avoid collision with the existing TopEquations recovery score of the same name.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": "data/artifacts/geometry_normalized_plaquette_flux_edge_enrichment/edge_enrichment_dashboard.svg"
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "d6705c7d84540e18d631d546e36a2c66a46d200d4f1f7578b09575bd9442538d"
+    },
+    {
+      "token_id": "eq-flat-adaptive-angular-eigenfunction-law",
+      "name": "Flat-Adaptive Angular Eigenfunction Law",
+      "equation_latex": "L_\\theta^{(f)}=-\\frac{1}{\\lambda(\\theta)}\\frac{d}{d\\theta}\\left(\\frac{1}{\\lambda(\\theta)}\\frac{d}{d\\theta}\\right),\\quad \\phi_n^{(c,s)}(\\theta)\\in\\left\\{\\cos\\!\\left(\\omega_n\\Phi_f(\\theta)\\right),\\sin\\!\\left(\\omega_n\\Phi_f(\\theta)\\right)\\right\\},\\quad \\omega_n=\\frac{2\\pi n}{\\Lambda_f},\\quad L_\\theta^{(f)}\\phi_n=\\omega_n^2\\phi_n",
+      "equation_hash": "95d7a6f9844312598aee5bda471c8f5b63940777da4b2de34b7e150afa4f01df",
+      "score": 88,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 29,
+        "date": "2026-04-15"
+      },
+      "source": "Adaptive Flat Pi",
+      "date": "2026-04-15",
+      "description": "Exact flattening of the flat-adaptive angular sector. With ds_f=lambda(theta) dtheta, the operator L_theta^(f)=-(1/lambda)d/dtheta[(1/lambda)d/dtheta] is exactly the ordinary circle Laplacian in the flat-adaptive arc variable Phi_f(theta)=int_0^theta lambda(vartheta) d vartheta. The angular eigenfunctions are therefore pulled-back sine and cosine modes with spacing omega_n=2 pi n/Lambda_f, where Lambda_f=int_0^{2 pi} lambda(theta) dtheta. This gives weighted orthogonality in the measure lambda(theta) dtheta and an exact generalized Fourier expansion for periodic angular data, providing the missing angular companion to the already-promoted radial flat-adaptive branch.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "77b87a1333222e82a7852a7c0fdf0df2529c957b9d8ec2c4240528d5f6daa2b0"
+    },
+    {
+      "token_id": "eq-flat-adaptive-area-inversion-and-exponent-recovery",
+      "name": "Flat-Adaptive Area Inversion and Exponent Recovery",
+      "equation_latex": "\\pi_f(R)=\\frac{1}{2R}\\frac{dA_f}{dR},\\quad d_{\\mathrm{eff}}(R)=\\frac{R A_f'(R)}{A_f(R)},\\quad \\beta(R)=d_{\\mathrm{eff}}(R)-2",
+      "equation_hash": "1db38acfb9df4389a96070583916bf6779bf65dc1bd8490f961679bce7d95385",
+      "score": 86,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 17,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 28,
+        "date": "2026-04-15"
+      },
+      "source": "Adaptive Flat Pi",
+      "date": "2026-04-15",
+      "description": "Exact area-growth inversion law for the flat-adaptive radial branch. Because the shell area density is w_f(r)=2 pi_f(r) r, the flat-adaptive ruler is recovered directly from disk-area data by pi_f(R)=(1/(2R)) dA_f/dR. In the power-law branch pi_f(r)=pi lambda_0 (r/r_0)^beta, the area profile is A_f(R)=2 pi lambda_0 r_0^{-beta} R^{beta+2}/(beta+2), so the logarithmic area-growth exponent recovers d_eff=beta+2 and hence beta itself. This turns the already-promoted effective-dimension identity into a measurable inverse-recovery law and makes the radial geometry operational rather than just formal.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "fffad179f37d3b6b3668aa9116a2ef03f6205c56753e760e853962e3c604cc47"
+    },
+    {
+      "token_id": "eq-flat-adaptive-annular-green-kernel",
+      "name": "Flat-Adaptive Annular Green Kernel",
+      "equation_latex": "G_\\beta(r,\\rho)=\\begin{cases}\\dfrac{(a^{-\\beta}-r_<^{-\\beta})(r_>^{-\\beta}-b^{-\\beta})}{2\\pi\\lambda_0 r_0^{-\\beta}\\,\\beta\\,(a^{-\\beta}-b^{-\\beta})}, & \\beta\\neq 0,\\\\[8pt]\\dfrac{\\ln(r_</a)\\,\\ln(b/r_>)}{2\\pi\\lambda_0\\ln(b/a)}, & \\beta=0,\\end{cases}\\quad r_<=\\min(r,\\rho),\\ r_>=\\max(r,\\rho)",
+      "equation_hash": "8a0cdb2eb0f88adc604a59ee68d9c290ccea8143f8fbef20fc18a719cc78a6c7",
+      "score": 88,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 29,
+        "date": "2026-04-15"
+      },
+      "source": "Adaptive Flat Pi",
+      "date": "2026-04-15",
+      "description": "Exact Dirichlet Green kernel for the flat-adaptive radial annulus a<r<b. Starting from the promoted divergence-form radial operator Delta_f^rad=(1/w_f)(w_f d/dr)' with shell weight w_f(r)=2 pi lambda_0 r_0^{-beta} r^{beta+1}, the Green function is obtained by integrating the reciprocal shell weight and matching the usual jump condition for -(w_f G_r)'=delta. The resulting kernel is explicit for every beta, and the critical beta=0 branch reduces exactly to the logarithmic 2D annular Green function. This gives the potential-theory completion of the existing flat-adaptive annular capacity law rather than only a boundary-flux observable.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "4e0d56b4372b0d978018a65b6d982e6ef24cd4eaf00e44ca684590c1f6dbe250"
+    },
+    {
+      "token_id": "eq-flat-adaptive-separated-radial-sturm-liouville-law",
+      "name": "Flat-Adaptive Separated Radial Sturm-Liouville Law",
+      "equation_latex": "-\\frac{d}{dr}\\left(\\lambda(r)r\\,R_n'(r)\\right)+\\frac{n^2}{\\lambda(r)r}R_n(r)=k^2\\lambda(r)r\\,R_n(r),\\quad \\lambda(r)=\\lambda_0\\left(\\frac{r}{r_0}\\right)^\\beta",
+      "equation_hash": "8d5b3301b0cd7c96b2098e3c8ae2d6c2a7f207a10f9ed8405cd0ac2076cdcc0a",
+      "score": 87,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 17,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 29,
+        "date": "2026-04-15"
+      },
+      "source": "Adaptive Flat Pi",
+      "date": "2026-04-15",
+      "description": "Exact mode-separated radial eigenvalue law for the flat-adaptive power-law branch. Starting from the weighted polar Helmholtz operator Delta_f=(1/(lambda r))(lambda r d/dr)' + (1/(lambda^2 r^2)) d_theta^2, the separated ansatz u(r,theta)=R_n(r)e^{in theta} reduces the full problem -Delta_f u=k^2 u to a one-dimensional Sturm-Liouville equation with weight lambda(r) r. The n=0 mode recovers the already-promoted radial operator, while n!=0 introduces the exact flat-adaptive centrifugal barrier n^2/(lambda r). This is the clean spectral upgrade from radial-only identities to full mode-by-mode separation in the flat-adaptive branch.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "0aa60a90c13ecf775ff1d6174ab637999f2b4c688b21cb447b892bf0eb182e11"
+    },
+    {
+      "token_id": "eq-flat-adaptive-radial-poisson-reconstruction-law",
+      "name": "Flat-Adaptive Radial Poisson Reconstruction Law",
+      "equation_latex": "\\pi_f(r)=\\pi_f(r_*)\\exp\\!\\left(\\int_{r_*}^{r}\\left[\\frac{f(s)-u''(s)}{u'(s)}-\\frac{1}{s}\\right]ds\\right),\\quad \\pi_f(r)=\\pi_f(r_*)\\frac{r_*u'(r_*)}{r u'(r)}\\exp\\!\\left(\\int_{r_*}^{r}\\frac{f(s)}{u'(s)}\\,ds\\right)",
+      "equation_hash": "09fe4db6aa04566ade09c396cfc5dabe5f535ac461e5f7855b5a2a9cacfda07a",
+      "score": 85,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 27,
+        "date": "2026-04-16"
+      },
+      "source": "Adaptive Flat Pi",
+      "date": "2026-04-16",
+      "description": "Exact inverse-recovery law for the flat-adaptive radial Poisson branch on monotone intervals. Starting from the general radial operator Delta_f^rad u = u'' + ((1/r) + pi_f'/pi_f) u', the branch pi_f is reconstructed explicitly from measured u and known forcing f wherever u' does not vanish. The theorem determines pi_f up to one multiplicative calibration constant, exposes an equivalent shell-flux form, reduces exactly to the harmonic-flux inversion when f=0, and yields a direct power-law consistency diagnostic beta_obs(r)=r(f-u'')/u' - 1.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "861068d9f20fdab81792bf2f7a571463e40a176e88bed4d2a0c727f752646f66"
+    },
+    {
+      "token_id": "eq-curvature-saturation-radius-kretschmann-branch",
+      "name": "Curvature-Saturation Radius (Kretschmann Branch)",
+      "equation_latex": "r_{\\mathrm{sat}} := K_*^{-1/4}, \\qquad K_* = \\frac{c_K}{\\ell_P^4} \\;\\Longrightarrow\\; r_{\\mathrm{sat}} = \\frac{\\ell_P}{c_K^{1/4}}",
+      "equation_hash": "c4730a4057ab795c2fd2222329ed9dffcc1077489c256d699c5776d29fb978e9",
+      "score": 86,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 19,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 26,
+        "date": "2026-04-16"
+      },
+      "source": "Adaptive Geometry / ARP black-hole program",
+      "date": "2026-04-16",
+      "description": "Derived minimal geometric core scale obtained by dimensional extraction from a Kretschmann-type curvature cap. The saturation radius is not a new primitive constant; it is determined entirely by the limiting curvature invariant and its dimensional weight. Under Planck normalization with order-one coupling constant c_K, the radius is Planck-scale. For vacuum Schwarzschild the Ricci scalar vanishes identically, so only a Kretschmann-type (or Weyl-type) cap can locate the core; scalar-curvature saturation does not apply in the vacuum case. The framework allows r_sat < ell_P, = ell_P, or > ell_P depending on whether K_* exceeds, equals, or falls below the Planck benchmark ell_P^{-4}.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "73e4426aca122ca36dd03a516a0b8c158cf3f0c2d11d2906952e92ad2fa0a489"
+    },
+    {
+      "token_id": "eq-schwarzschild-kretschmann-core-radius",
+      "name": "Schwarzschild Kretschmann Core Radius",
+      "equation_latex": "r_{\\mathrm{core}}(M) = \\left(\\frac{48\\,G^2 M^2}{c^4\\,K_*}\\right)^{\\!1/6}",
+      "equation_hash": "9a25ad3bc0ce7f255f05fd23b45e4893088181ca0fb9d89b9b6dad01780068e7",
+      "score": 82,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 19,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 24,
+        "date": "2026-04-16"
+      },
+      "source": "Adaptive Geometry / ARP black-hole program",
+      "date": "2026-04-16",
+      "description": "Object-dependent core radius for a Schwarzschild-type black hole under Kretschmann saturation. The classical Kretschmann invariant K_Schw(r) = 48 G^2 M^2 / (c^4 r^6) diverges as r -> 0. The saturation law K <= K_* replaces the singularity with a finite core whose radius is found by solving K_Schw(r_core) = K_*. This distinguishes the universal saturation scale K_*^{-1/4} from the mass-dependent physical core radius. For a Planck-mass black hole with c_K ~ O(1), r_core ~ ell_P, but for astrophysical masses r_core >> ell_P.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "1e851431ebb4b963ea59b63703372708d75b731baf94604cf009a080ec89a8f7"
+    },
+    {
+      "token_id": "eq-planck-normalized-kretschmann-core-radius",
+      "name": "Planck-Normalized Kretschmann Core Radius",
+      "equation_latex": "r_{\\mathrm{core}}(M) = \\left(\\frac{48}{c_K}\\right)^{\\!1/6} \\!\\left(\\frac{M}{m_P}\\right)^{\\!1/3} \\ell_P",
+      "equation_hash": "34edd08eec749ffccb44be319cba94f4c1eddc701528fbd598931c38ed34b119",
+      "score": 82,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 19,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 25,
+        "date": "2026-04-16"
+      },
+      "source": "Adaptive Geometry / ARP black-hole program",
+      "date": "2026-04-16",
+      "description": "Dimensionless form of the Schwarzschild Kretschmann core radius after Planck normalization. Setting K_* = c_K / ell_P^4, the core radius separates into a dimensionless geometric prefactor (48/c_K)^{1/6}, a mass ratio (M/m_P)^{1/3}, and the Planck length ell_P. This makes explicit that ell_P is a reference normalization, not the actual core scale: the true minimal radius is solution-dependent through (M/m_P)^{1/3}. For c_K ~ O(1) and M = m_P, r_core ~ ell_P; for M >> m_P, r_core >> ell_P. The framework permits r_core < ell_P if c_K >> 48, i.e., if the cap is set above the Planck-normalized benchmark.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "36c10f33a9d89bb4653101e6c4b7087d1a14f92b3c210608657c51b48fcffda5"
+    },
+    {
+      "token_id": "eq-arp-kirchhoff-coupled-lyapunov-contraction-theorem",
+      "name": "ARP Kirchhoff-Coupled Lyapunov Contraction Theorem",
+      "equation_latex": "V = \\frac{1}{2\\alpha_G}\\sum_{ij}(G_{ij}-G^\\star_{ij})^2,\\quad \\dot{V} = -2\\mu_G V \\;\\text{(frozen-current)};\\quad \\dot{V} \\le -2(\\mu_G - \\kappa)\\,V \\;\\text{(Kirchhoff-coupled)}",
+      "equation_hash": "4a73feaa5d3a3cf79a7974b698ffe9cc3dc3d517c2665ed994adf464fd90ef87",
+      "score": 89,
+      "scores": {
+        "tractability": 20,
+        "plausibility": 19,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-04-18"
+      },
+      "source": "Adaptive Geometry / ARP Lyapunov program",
+      "date": "2026-04-18",
+      "description": "Proved Lyapunov contraction theorem for ARP conductance dynamics under Kirchhoff current coupling. Supersedes registry entry eq-arp-lyapunov-stability (score 66, placeholder template). In the frozen-current case, the quadratic Lyapunov function V decays at exact rate -2 mu_G. Under full Kirchhoff-coupled dynamics where currents I_ij depend on conductances through the network Laplacian, the decay rate degrades to -2(mu_G - kappa) where kappa is the Kirchhoff Lipschitz constant. Contraction holds whenever mu_G > kappa. Numerical certificate: predicted decay rate -0.0500, measured -0.05000625 (12-node random graph, seed 42, dt=0.01, 2000 steps). Reference: tools/arp_kirchhoff_sim.py, data/arp_kirchhoff_sim.csv, submissions/arp_lyapunov_and_falsifiability.md.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "tools/_auto_scene_eq-arp-kirchhoff-coupled-lyapunov.py",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "4dd1368523d24171a121fe85fb367523fa3c620d53f9af6f594a8e0c46d0b0c6"
+    },
+    {
+      "token_id": "eq-kirchhoff-lipschitz-sufficient-condition-for-arp-contrac",
+      "name": "Kirchhoff-Lipschitz Sufficient Condition for ARP Contraction",
+      "equation_latex": "\\mu_G > \\kappa, \\quad \\kappa := \\sup_{\\delta G} \\frac{\\lVert\\,|I(G+\\delta G, s)| - |I(G, s)|\\,\\rVert}{\\lVert \\delta G \\rVert}",
+      "equation_hash": "c6fa192f4a52d83bfc27e77a6449d1b086a529aa0590b78e30b6d652999f1f7a",
+      "score": 84,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 19,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 27,
+        "date": "2026-04-18"
+      },
+      "source": "Adaptive Geometry / ARP Lyapunov program",
+      "date": "2026-04-18",
+      "description": "First operationally measurable stability bound in the TopEquations registry. Every existing ARP variant (#1 BZ conductance, #2 entropy-gated, #11 Phase dynamics, #22 ThreeForceConductance, #31 Entropy-Gated 4-Pillar, #44 Adaptive Harmonic) asserts stability without a checkable inequality. This entry provides the missing falsifier: measure the Kirchhoff Lipschitz constant kappa from the network's current-response function, compare to the decay rate mu_G. If mu_G > kappa, the quadratic Lyapunov contraction theorem holds. If not, stability is not guaranteed by this certificate. The bound is non-trivial: a 12-node random graph (seed 42, alpha_G=0.5, mu_G=0.025) yields kappa ~ 1.01 >> mu_G, so the contraction certificate fails and a tighter or structure-aware bound is required. This bridges ARP adaptive dynamics to standard contraction-mapping theory and gives experimentalists a concrete number to measure. Reference: tools/measure_kappa.py, tools/arp_kirchhoff_sim.py, submissions/arp_lyapunov_and_falsifiability.md.",
+      "units": "OK",
+      "theory": "PASS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "2bcb415e252e9e03dd09f6f12a713dff692137f6dc12bcf2b7ec47369360f30c"
+    },
+    {
+      "token_id": "eq-kirchhoff-collapse-identity-falsifier",
+      "name": "Kirchhoff Collapse-Identity Falsifier",
+      "equation_latex": "\\frac{\\lVert\\,|I_{ij}| - (\\mu_G/\\alpha_G)\\,G_{ij}\\,\\rVert}{\\lVert I \\rVert} \\not\\to 0 \\quad \\text{under honest Kirchhoff dynamics}",
+      "equation_hash": "3107e5c4cf493863f800ffd32658914c4e316df368765937c171c76190708e18",
+      "score": 78,
+      "scores": {
+        "tractability": 14,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 27,
+        "date": "2026-04-18"
+      },
+      "source": "Adaptive Geometry / ARP Lyapunov program",
+      "date": "2026-04-18",
+      "description": "Negative result documenting that the frozen-current equilibrium identity |I_ij| = (mu_G / alpha_G) G_ij does not hold as an asymptotic identity under full Kirchhoff-coupled ARP dynamics. Multiple registry entries implicitly use this proportionality when deriving equilibria or computing steady-state scores. In a 12-node random graph simulation (seed 42, alpha_G=0.5, mu_G=0.025, dt=0.01, 2000 steps), the normalized residual ||abs(I_ij) - (mu_G/alpha_G) G_ij|| / ||I|| saturates at 0.598 (mean of last 200 steps: 0.613) and never relaxes, confirming that the collapse identity is a modeling convenience that fails under honest current coupling. Reference: tools/arp_kirchhoff_sim.py, data/arp_kirchhoff_sim.csv, submissions/arp_lyapunov_and_falsifiability.md. This forces a PASS-WITH-ASSUMPTIONS qualification on entries that rely on this proportionality.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "124d617b9ddf45170db3a89f0e2a306fdff884a31b8548243e0b97f7949a023b"
     }
   ]
 }

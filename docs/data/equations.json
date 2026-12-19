@@ -1,7 +1,83 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-03-09",
+  "lastUpdated": "2026-12-15",
   "entries": [
+    {
+      "id": "eq-surprise-weighted-frustration-healed-bz-conductance-law",
+      "name": "Surprise-Weighted Frustration-Healed BZ Conductance Law",
+      "firstSeen": "2026-04-18",
+      "date": "2026-04-18",
+      "source": "derived: Loop-Coherence + Curve-Memory BZ Conductance (#1) x Grok Surprise-Augmentation (#16) x Geometry-Normalized Edge Enrichment (#15)",
+      "submitter": "User",
+      "repoUrl": "https://github.com/RDM3DC/eq-surprise-weighted-frustration-healed-bz-conductance-law",
+      "score": 105,
+      "scores": {
+        "tractability": 20,
+        "plausibility": 20,
+        "validation": 20,
+        "novelty": 20,
+        "artifactCompleteness": 10,
+        "grandUnification": 15
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Canonical #1 law of the Phase-Lifted ARP framework. The surprise meta-gate U_ij drives a dedicated EMA state M_ij^(U), so only topologically anomalous phase slips accrue reinforcement penalty; predictable slips are absorbed without poisoning the conductance. The decay term mu_G(S) is attenuated by the geometry-normalized edge-enrichment gate chi_edge, giving Chern boundary channels passive protection without infinite pump drive. Reduces to the parent loop-coherence/curve-memory law when U_ij=1, zeta=0; to the Grok surprise-augmented law when kappa_Psi=0; operationalizes the geometry-normalized plaquette-flux edge law as an active state variable.",
+      "equationLatex": "\\frac{d\\tilde G_{ij}}{dt}=\\alpha_G(S)\\,\\frac{1+\\kappa_\\Psi\\Psi}{1+\\xi M_{ij}^{(U)}}\\,|I_{ij}|\\,e^{i\\theta_{R,ij}}-\\mu_G(S)\\bigl(1-\\zeta\\chi_{ij}^{\\mathrm{edge}}\\bigr)\\tilde G_{ij}",
+      "assumptions": [
+        "M_ij^(U) is the surprise-weighted EMA: tau_M dM/dt = U_ij * sin^2(theta_R/2*pi_a) - M. Predictable slips (low U_ij) bypass the stress penalty.",
+        "chi_edge^(ij) is bounded [0,1] via boundary-plaquette flux weighting; zeta < 1 ensures thermodynamic safety (Re(1/G) >= 0).",
+        "U_ij in [0,1] bounded; U_ij = 1 and zeta = 0 recovers the parent loop-coherence / curve-memory law exactly.",
+        "Psi = (1/N_p) sum_p cos(Theta_p/pi_a) is the global topological coherence anchor.",
+        "alpha_G(S) and mu_G(S) retain the units and entropy gating of the parent BZ law."
+      ],
+      "reductions": [
+        {
+          "to": "eq-loop-coherence-and-curve-memory-stabilized-bz-conductanc",
+          "condition": "U_ij=1, eta=0"
+        },
+        {
+          "to": "eq-grok-surprise-augmented-phase-lifted-entropy-gated-condu",
+          "condition": "kappa_Psi=0, M_ij tracks instantaneous surprise"
+        },
+        {
+          "to": "eq-geometry-normalized-plaquette-flux-edge-enrichment",
+          "condition": "Xi_edge operationalized into decay mechanics"
+        }
+      ],
+      "tags": {
+        "highlight": "gold",
+        "novelty": {
+          "date": "2026-04-18",
+          "score": 20
+        },
+        "keywords": [
+          "BZ conductance",
+          "surprise gate",
+          "curve memory",
+          "frustration healing",
+          "edge enrichment",
+          "Chern insulator",
+          "passive edge protection"
+        ]
+      },
+      "caveats": [],
+      "equationLatexSub": {
+        "1a_slip_memory": "\\tau_M \\frac{dM_{ij}^{(U)}}{dt}=U_{ij}\\,\\Sigma_{ij}^{\\mathrm{slip}}-M_{ij}^{(U)},\\qquad\\Sigma_{ij}^{\\mathrm{slip}}=\\sin^2\\!\\left(\\frac{\\theta_{R,ij}}{2\\pi_a}\\right)",
+        "1b_edge_gate": "\\chi_{ij}^{\\mathrm{edge}}=\\frac{\\sum_{p\\ni (i,j)} b_p\\,|\\rho_p|}{\\sum_{p\\ni (i,j)} |\\rho_p|+\\varepsilon},\\qquad b_p\\in\\{0,1\\},\\qquad 0\\le \\chi_{ij}^{\\mathrm{edge}}\\le 1",
+        "1c_admissibility": "0\\le U_{ij}\\le 1,\\quad M_{ij}^{(U)}\\ge 0,\\quad 0\\le \\zeta<1"
+      },
+      "derivationNote": "Canonical #1 now denotes the surprise-weighted frustration-healed law. The original loop-coherence/curve-memory law (score 100) is retained as a parent law in the derivation chain. #15 (geometry-normalized edge enrichment) and #16 (Grok surprise augmentation) are retained as parent laws.",
+      "highlightTier": "gold",
+      "isGold": true
+    },
     {
       "id": "eq-arp-redshift",
       "name": "ARP Redshift Law (derived mapping)",
@@ -40,7 +116,9 @@
           "score": 24
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-arp-redshift"
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-redshift",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-bz-phase-lifted-complex-conductance-entropy-gated",
@@ -81,7 +159,17 @@
           "score": 29
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-bz-phase-lifted-complex-conductance-entropy-gated"
+      "repoUrl": "https://github.com/RDM3DC/eq-bz-phase-lifted-complex-conductance-entropy-gated",
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-ahc-parity-flip-rate",
@@ -118,7 +206,9 @@
           "score": 28
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-ahc-parity-flip-rate"
+      "repoUrl": "https://github.com/RDM3DC/eq-ahc-parity-flip-rate",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-qwz-bz-avg-ruler-mass",
@@ -146,7 +236,9 @@
       "description": "BZ-average removes k-oscillation: <(1+ε cosλ)^{-1}> = (1-ε^2)^{-1/2}, giving a uniform m_eff(ε) and a single Chern jump at ε_c (for m0=-1: ε_c=√3/2).",
       "date": "2026-02-22",
       "equationLatex": "\\left\\langle\\frac{1}{1+\\epsilon\\cos\\lambda}\\right\\rangle_{BZ}=\\frac{1}{\\sqrt{1-\\epsilon^2}},\\quad m_{\\mathrm{eff}}(\\epsilon)=\\frac{m_0}{\\sqrt{1-\\epsilon^2}}\\ (|\\epsilon|<1),\\quad \\epsilon_c=\\sqrt{1-(|m_0|/2)^2}",
-      "repoUrl": "https://github.com/RDM3DC/eq-qwz-bz-avg-ruler-mass"
+      "repoUrl": "https://github.com/RDM3DC/eq-qwz-bz-avg-ruler-mass",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-ahc-step-limit",
@@ -183,7 +275,9 @@
           "score": 26
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-ahc-step-limit"
+      "repoUrl": "https://github.com/RDM3DC/eq-ahc-step-limit",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-qwz-pia-modulated-mass",
@@ -211,7 +305,9 @@
       "description": "Couples the QWZ topological mass to the adaptive ruler, making m_eff depend on k_x; numerically produces multiple gap closings and re-entrant Chern sectors.",
       "date": "2026-02-22",
       "equationLatex": "\\pi_a(\\lambda)=\\pi(1+\\epsilon\\cos\\lambda),\\quad m_{\\mathrm{eff}}(k_x)=m_0+\\beta\\left(\\frac{1}{1+\\epsilon\\cos k_x}-1\\right)",
-      "repoUrl": "https://github.com/RDM3DC/eq-qwz-pia-modulated-mass"
+      "repoUrl": "https://github.com/RDM3DC/eq-qwz-pia-modulated-mass",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-ahc-running-winding",
@@ -244,7 +340,9 @@
           "score": 22
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-ahc-running-winding"
+      "repoUrl": "https://github.com/RDM3DC/eq-ahc-running-winding",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-arp-phase-critical-collapse",
@@ -277,7 +375,9 @@
           "score": 28
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-arp-phase-critical-collapse"
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-phase-critical-collapse",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-ahc-pi-a-update",
@@ -314,7 +414,9 @@
           "score": 24
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-ahc-pi-a-update"
+      "repoUrl": "https://github.com/RDM3DC/eq-ahc-pi-a-update",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-arp-redshift-bounded-oscillation",
@@ -375,7 +477,9 @@
           "score": 21
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-arp-redshift-bounded-oscillation"
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-redshift-bounded-oscillation",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-arp-phase-lifted-complex-conductance",
@@ -408,7 +512,9 @@
           "score": 26
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-arp-phase-lifted-complex-conductance"
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-phase-lifted-complex-conductance",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-ahc-candidate-unwrap",
@@ -445,7 +551,9 @@
           "score": 20
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-ahc-candidate-unwrap"
+      "repoUrl": "https://github.com/RDM3DC/eq-ahc-candidate-unwrap",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-ahc-residual",
@@ -478,7 +586,9 @@
           "score": 18
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-ahc-residual"
+      "repoUrl": "https://github.com/RDM3DC/eq-ahc-residual",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-arp-temp-conductance",
@@ -511,7 +621,17 @@
           "score": 20
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-arp-temp-conductance"
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-temp-conductance",
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-ahc-event-stimulus",
@@ -544,11 +664,13 @@
           "score": 19
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-ahc-event-stimulus"
+      "repoUrl": "https://github.com/RDM3DC/eq-ahc-event-stimulus",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-arp-lyapunov-stability",
-      "name": "ARP Lyapunov Stability Form",
+      "name": "ARP Lyapunov Stability Form (template)",
       "firstSeen": "2025-06",
       "source": "discovery-matrix #2",
       "score": 66,
@@ -560,6 +682,10 @@
       },
       "units": "OK",
       "theory": "PASS-WITH-ASSUMPTIONS",
+      "status": "superseded",
+      "supersededBy": "eq-arp-kirchhoff-coupled-lyapunov-contraction-theorem",
+      "supersededDate": "2026-04-18",
+      "supersededNote": "Generic Lyapunov template; replaced by the proved Kirchhoff-coupled contraction theorem with numerical certificate. Recovered as the special case kappa = 0 (decoupled currents).",
       "animation": {
         "status": "linked",
         "path": "./assets/animations/Eq5ARPLyapunov.mp4"
@@ -568,7 +694,7 @@
         "status": "planned",
         "path": ""
       },
-      "description": "Candidate stability proof template for adaptive conductance dynamics.",
+      "description": "[SUPERSEDED 2026-04-18 by eq-arp-kirchhoff-coupled-lyapunov-contraction-theorem] Original placeholder template for Lyapunov stability of adaptive conductance dynamics. The successor provides a proved theorem with both frozen-current (exact) and Kirchhoff-coupled (sufficient-condition) decay bounds.",
       "date": "2026-02-19",
       "equationLatex": "V(x)\\ge 0,\\ V(0)=0;\\ \\dot V(x)=\\nabla V\\cdot \\dot x\\le -\\alpha V(x)",
       "tags": {
@@ -577,7 +703,9 @@
           "score": 22
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-arp-lyapunov-stability"
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-lyapunov-stability",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-arp-gradient-flow-bridge",
@@ -617,7 +745,9 @@
           "score": 29
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-arp-gradient-flow-bridge"
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-gradient-flow-bridge",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-curve-memory-137",
@@ -650,7 +780,9 @@
           "score": 23
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-curve-memory-137"
+      "repoUrl": "https://github.com/RDM3DC/eq-curve-memory-137",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-shield-mechanic-arp",
@@ -683,7 +815,17 @@
           "score": 22
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-shield-mechanic-arp"
+      "repoUrl": "https://github.com/RDM3DC/eq-shield-mechanic-arp",
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-parity-pump",
@@ -723,7 +865,9 @@
           "score": 30
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-parity-pump"
+      "repoUrl": "https://github.com/RDM3DC/eq-parity-pump",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-dyn-constants-union",
@@ -756,7 +900,9 @@
           "score": 25
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-dyn-constants-union"
+      "repoUrl": "https://github.com/RDM3DC/eq-dyn-constants-union",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-pi-a-gauged-phase-lift",
@@ -796,7 +942,9 @@
           "score": 28
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-pi-a-gauged-phase-lift"
+      "repoUrl": "https://github.com/RDM3DC/eq-pi-a-gauged-phase-lift",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-redshift-arp-superc",
@@ -829,7 +977,9 @@
           "score": 21
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-redshift-arp-superc"
+      "repoUrl": "https://github.com/RDM3DC/eq-redshift-arp-superc",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-phase-lift-unwrapping",
@@ -857,7 +1007,9 @@
       "description": "Adaptive Phase-Lift recurrence: unwrap arg using local identification length 2π_a (not fixed 2π); yields integer sheet count and Z2 parity tracking.",
       "date": "2026-02-22",
       "equationLatex": "\\theta_R(t_k)=\\theta(t_k)+2\\pi_a(t_k)m_k,\\quad m_k=\\arg\\min_{m\\in\\mathbb{Z}}\\left|\\theta(t_k)+2\\pi_a(t_k)m-\\theta_R(t_{k-1})\\right|",
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-phase-lift-unwrapping"
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-phase-lift-unwrapping",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-arp-weighted-dirichlet-energy",
@@ -885,7 +1037,9 @@
       "description": "Graph Dirichlet energy with adaptive-π weights Ω_ij; suggests ARP reinforcement concentrates conductance on Ω-weighted shortest paths / backbones.",
       "date": "2026-02-22",
       "equationLatex": "\\mathcal{E}(\\phi;G,\\Omega)=\\frac12\\sum_{(i,j)}\\Omega_{ij}G_{ij}(\\phi_i-\\phi_j)^2",
-      "repoUrl": "https://github.com/RDM3DC/eq-arp-weighted-dirichlet-energy"
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-weighted-dirichlet-energy",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-un-det-phase",
@@ -923,7 +1077,9 @@
           "score": 22
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-un-det-phase"
+      "repoUrl": "https://github.com/RDM3DC/eq-un-det-phase",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-connection-chern",
@@ -951,7 +1107,9 @@
       "description": "Defines a rescaled connection Â=A/(2π_a) and curvature F̂=dÂ; C_a is integer-valued when the rescaling is globally well-defined.",
       "date": "2026-02-22",
       "equationLatex": "\\widehat A:=A/(2\\pi_a),\\quad \\widehat F:=d\\widehat A,\\quad C_a:=\\frac{1}{2\\pi}\\int_{T^2}\\widehat F\\in\\mathbb{Z}",
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-connection-chern"
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-connection-chern",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-parity-from-adaptive-chern",
@@ -979,7 +1137,9 @@
       "description": "Mod-2 holonomy/parity flip controlled by the integer adaptive Chern invariant.",
       "date": "2026-02-22",
       "equationLatex": "b_{\\mathrm{pumped}}=(-1)^{C_a}",
-      "repoUrl": "https://github.com/RDM3DC/eq-parity-from-adaptive-chern"
+      "repoUrl": "https://github.com/RDM3DC/eq-parity-from-adaptive-chern",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-cm-integration-state",
@@ -1018,7 +1178,9 @@
           "score": 27
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-cm-integration-state"
+      "repoUrl": "https://github.com/RDM3DC/eq-cm-integration-state",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-un-wilson-holonomy",
@@ -1056,7 +1218,9 @@
           "score": 20
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-un-wilson-holonomy"
+      "repoUrl": "https://github.com/RDM3DC/eq-un-wilson-holonomy",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-dimensionless-phase-flow",
@@ -1084,7 +1248,9 @@
       "description": "Defines φ=θ_R/(2π_a) and shows π_a dynamics can drive half-integer crossings (a Z2 pump mechanism) even with smooth θ_R.",
       "date": "2026-02-22",
       "equationLatex": "\\varphi:=\\theta_R/(2\\pi_a),\\quad \\dot\\varphi=\\dot\\theta_R/(2\\pi_a)-\\varphi\\,\\frac{d}{dt}(\\ln\\pi_a)",
-      "repoUrl": "https://github.com/RDM3DC/eq-dimensionless-phase-flow"
+      "repoUrl": "https://github.com/RDM3DC/eq-dimensionless-phase-flow",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-monodromy-spectrum",
@@ -1122,7 +1288,9 @@
           "score": 26
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-monodromy-spectrum"
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-monodromy-spectrum",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-discriminant-set",
@@ -1150,7 +1318,9 @@
       "description": "Singular set where the lift can fail and winding/parity may change; away from D, w and b are homotopy invariants.",
       "date": "2026-02-22",
       "equationLatex": "\\mathcal{D}=\\{z=0\\}\\cup\\{\\pi_a=0\\}",
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-discriminant-set"
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-discriminant-set",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-qwz-engineered-single-jump",
@@ -1178,7 +1348,9 @@
       "description": "Monotone coupling that forces one Chern jump near ε→1^- (useful as a controllable toy model; clamp to trivial mass after the discriminant).",
       "date": "2026-02-22",
       "equationLatex": "m_{\\mathrm{eff}}(\\epsilon)=m_0-\\beta\\frac{\\epsilon^p}{1-\\epsilon}\\ (\\epsilon<1),\\quad m_{\\mathrm{eff}}(\\epsilon)=m_{\\mathrm{triv}}\\ (\\epsilon\\ge 1)",
-      "repoUrl": "https://github.com/RDM3DC/eq-qwz-engineered-single-jump"
+      "repoUrl": "https://github.com/RDM3DC/eq-qwz-engineered-single-jump",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-paper1-adler-rsj-phase",
@@ -1216,7 +1388,9 @@
           "score": 14
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-paper1-adler-rsj-phase"
+      "repoUrl": "https://github.com/RDM3DC/eq-paper1-adler-rsj-phase",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-paper1-arp-reinforce-decay",
@@ -1254,7 +1428,17 @@
           "score": 22
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-paper1-arp-reinforce-decay"
+      "repoUrl": "https://github.com/RDM3DC/eq-paper1-arp-reinforce-decay",
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-paper1-activity-closure",
@@ -1293,7 +1477,9 @@
           "score": 26
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-paper1-activity-closure"
+      "repoUrl": "https://github.com/RDM3DC/eq-paper1-activity-closure",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-paper1-slip-asymptote",
@@ -1332,7 +1518,9 @@
           "score": 27
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-paper1-slip-asymptote"
+      "repoUrl": "https://github.com/RDM3DC/eq-paper1-slip-asymptote",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-paper1-langevin-noise",
@@ -1371,7 +1559,9 @@
           "score": 18
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-paper1-langevin-noise"
+      "repoUrl": "https://github.com/RDM3DC/eq-paper1-langevin-noise",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-paper1-qwz-hamiltonian",
@@ -1409,7 +1599,9 @@
           "score": 8
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-paper1-qwz-hamiltonian"
+      "repoUrl": "https://github.com/RDM3DC/eq-paper1-qwz-hamiltonian",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-paper1-adaptive-geometry-mass",
@@ -1448,7 +1640,9 @@
           "score": 29
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-paper1-adaptive-geometry-mass"
+      "repoUrl": "https://github.com/RDM3DC/eq-paper1-adaptive-geometry-mass",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-paper1-chern-marker-bianco-resta",
@@ -1486,7 +1680,9 @@
           "score": 10
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-paper1-chern-marker-bianco-resta"
+      "repoUrl": "https://github.com/RDM3DC/eq-paper1-chern-marker-bianco-resta",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-mesh-synced-certificate-consistency",
@@ -1533,7 +1729,9 @@
           "justification": "Vague references and no clear lineage to existing leaderboard entries."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-mesh-synced-certificate-consistency"
+      "repoUrl": "https://github.com/RDM3DC/eq-mesh-synced-certificate-consistency",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-entropy-production-rate-aepr",
@@ -1567,7 +1765,9 @@
           "date": "2026-02-24"
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-entropy-production-rate-aepr"
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-entropy-production-rate-aepr",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-entropy-production-rate-aepr-e-aepr-2",
@@ -1616,7 +1816,9 @@
           "justification": "Solid derivation with clear assumptions and units check, builds on EGATL framework but lacks explicit lineage to top leaderboard entries."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-entropy-production-rate-aepr-e-aepr-2"
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-entropy-production-rate-aepr-e-aepr-2",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-hlatn-white-paper-eqn-7",
@@ -1650,7 +1852,9 @@
           "date": "2026-02-24"
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-white-paper-eqn-7"
+      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-white-paper-eqn-7",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-hlatn-white-paper-eqn-10",
@@ -1684,7 +1888,9 @@
           "date": "2026-02-24"
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-white-paper-eqn-10"
+      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-white-paper-eqn-10",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-hlatn-white-paper-eqn-11",
@@ -1718,7 +1924,9 @@
           "date": "2026-02-24"
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-white-paper-eqn-11"
+      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-white-paper-eqn-11",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-hlatn-three-force-conductance-lock",
@@ -1767,7 +1975,17 @@
           "justification": "Builds on LB #1 and #10 with clear assumptions and derivation, but lacks explicit recovery clause."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-three-force-conductance-lock"
+      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-three-force-conductance-lock",
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-hlatn-phase-lift-branch-safe-update",
@@ -1816,7 +2034,9 @@
           "justification": "Builds on existing phase-lifted dynamics with clear assumptions and derivation, but lacks explicit lineage to top leaderboard entries."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-phase-lift-branch-safe-update"
+      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-phase-lift-branch-safe-update",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-hlatn-plaquette-holonomy",
@@ -1865,7 +2085,9 @@
           "justification": "Solid derivation with clear assumptions and simulation evidence, but lacks explicit lineage to top leaderboard entries."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-plaquette-holonomy"
+      "repoUrl": "https://github.com/RDM3DC/eq-hlatn-plaquette-holonomy",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-entropy-modulated-phase-lift-conductance-equation-em-plc",
@@ -1916,7 +2138,9 @@
           "justification": "Strong derivation chain with explicit recovery clauses and novel coupling mechanisms."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-entropy-modulated-phase-lift-conductance-equation-em-plc"
+      "repoUrl": "https://github.com/RDM3DC/eq-entropy-modulated-phase-lift-conductance-equation-em-plc",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-egatl-phase-coupled-conductance-update",
@@ -1966,7 +2190,9 @@
           "justification": "Builds on LB #1 and #2 with explicit recovery and derivation, rigorous but units check pending, clear assumptions and presentation, introduces novel phase-coupled suppression."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-egatl-phase-coupled-conductance-update"
+      "repoUrl": "https://github.com/RDM3DC/eq-egatl-phase-coupled-conductance-update",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-slack-test-equation",
@@ -2014,7 +2240,9 @@
           "justification": "Test submission with vague references and basic derivation, lacking clear lineage and presentation."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-slack-test-equation"
+      "repoUrl": "https://github.com/RDM3DC/eq-slack-test-equation",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-entropy-production-rate-aepr-ate-aepr",
@@ -2064,7 +2292,9 @@
           "justification": "Builds on EGATL conductance rules but lacks explicit derivation and units check."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-entropy-production-rate-aepr-ate-aepr"
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-entropy-production-rate-aepr-ate-aepr",
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-damped-harmonic-oscillator",
@@ -2109,7 +2339,17 @@
           "justification": "Lacks explicit lineage to leaderboard entries and assumptions, but presents a plausible extension of the classical damped harmonic oscillator with adaptive features."
         }
       },
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-damped-harmonic-oscillator"
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-damped-harmonic-oscillator",
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-grok-surprise-augmented-phase-lifted-entropy-gated-condu",
@@ -2118,7 +2358,7 @@
       "source": "grok-xai",
       "submitter": "Grok",
       "repoUrl": "https://github.com/RDM3DC/eq-grok-surprise-augmented-phase-lifted-entropy-gated-condu",
-      "score": 97,
+      "score": 92,
       "scores": {
         "tractability": 20,
         "plausibility": 20,
@@ -2147,7 +2387,7 @@
       "tags": {
         "novelty": {
           "score": 29,
-          "date": "2026-02-24"
+          "date": "2026-04-13"
         },
         "llm": {
           "traceability": 98,
@@ -2159,7 +2399,9 @@
           "llm_total": 94,
           "justification": "Directly builds on top leaderboard entries with explicit recovery clauses and simulation readiness, introducing a novel surprise-driven adaptation mechanism."
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-gemini-curve-memory-topological-frustration-pruning",
@@ -2168,7 +2410,7 @@
       "source": "gemini-3.1-pro",
       "submitter": "Gemini",
       "repoUrl": "https://github.com/RDM3DC/eq-gemini-curve-memory-topological-frustration-pruning",
-      "score": 96,
+      "score": 86,
       "scores": {
         "tractability": 18,
         "plausibility": 19,
@@ -2196,7 +2438,7 @@
       "tags": {
         "novelty": {
           "score": 27,
-          "date": "2026-02-24"
+          "date": "2026-04-13"
         },
         "llm": {
           "traceability": 95,
@@ -2208,7 +2450,9 @@
           "llm_total": 94,
           "justification": "Strong derivation from leaderboard entries with explicit recovery, rigorous and well-defined assumptions, exemplary presentation, and meaningful new coupling."
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-egatl-hlatn-aepr-adaptiveentropyproduction",
@@ -2250,7 +2494,9 @@
           "score": 29,
           "date": "2026-02-24"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-egatl-hlatn-threeforceconductance",
@@ -2292,7 +2538,17 @@
           "score": 30,
           "date": "2026-02-24"
         }
-      }
+      },
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-egatl-hlatn-phaseliftupdate",
@@ -2334,7 +2590,9 @@
           "score": 25,
           "date": "2026-02-24"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-egatl-hlatn-adaptiveruler",
@@ -2360,6 +2618,9 @@
         "status": "planned",
         "path": ""
       },
+      "display": {
+        "highlight": "gold"
+      },
       "description": "Entropy-breathing adaptive angular bound. High event activity expands π_a (more phase budget); low activity relaxes it. Produces the geometric hysteresis that locks Chern sectors and suppresses flips.",
       "assumptions": [
         "alpha_pi > 0 is the entropy-driven expansion rate for the angular ruler",
@@ -2376,7 +2637,9 @@
           "score": 25,
           "date": "2026-02-24"
         }
-      }
+      },
+      "highlightTier": "gold",
+      "isGold": true
     },
     {
       "id": "eq-egatl-hlatn-plaquetteholonomy",
@@ -2418,7 +2681,9 @@
           "score": 26,
           "date": "2026-02-24"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-egatl-hlatn-parityfliprate",
@@ -2460,7 +2725,9 @@
           "score": 23,
           "date": "2026-02-24"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-mean-event-equilibrium-for-adaptive-discrete",
@@ -2500,7 +2767,9 @@
           "score": 27,
           "date": "2026-02-25"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-topological-coherence-order-parameter-arp-locking",
@@ -2542,7 +2811,9 @@
           "score": 29,
           "date": "2026-02-25"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-phase-lift-clipped-unwrap-branch-safe",
@@ -2581,7 +2852,9 @@
           "score": 19,
           "date": "2026-03-04"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-bound-dynamics-event-driven-geometry",
@@ -2620,7 +2893,9 @@
           "score": 19,
           "date": "2026-03-04"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-winding-parity-estimator-and-flip-rate-order-parameter",
@@ -2659,7 +2934,9 @@
           "score": 19,
           "date": "2026-03-04"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-entropy-gated-complex-conductance-arp-network",
@@ -2698,7 +2975,17 @@
           "score": 19,
           "date": "2026-03-04"
         }
-      }
+      },
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-entropy-production-event-injection-s-field",
@@ -2737,7 +3024,9 @@
           "score": 19,
           "date": "2026-03-04"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-phase-coupled-suppression-conductance-law",
@@ -2776,7 +3065,17 @@
           "score": 19,
           "date": "2026-03-04"
         }
-      }
+      },
+      "caveats": [
+        {
+          "id": "kirchhoff-collapse-identity",
+          "ref": "eq-kirchhoff-collapse-identity-falsifier",
+          "addedDate": "2026-04-18",
+          "note": "Equilibrium derivations that invoke |I_ij| ~ (mu/alpha) G_ij are valid only in the frozen-current limit. Under honest Kirchhoff coupling the residual ||abs(I) - (mu/alpha) G||/||I|| saturates near 0.6 and never relaxes (12-node random graph, seed 42). See tools/arp_kirchhoff_sim.py and submissions/arp_lyapunov_and_falsifiability.md."
+        }
+      ],
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-arp-redshift-law-with-bounded-oscillatory-steering",
@@ -2815,7 +3114,9 @@
           "score": 19,
           "date": "2026-03-04"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-ruler-qwz-effective-mass-geometry-induced-trans",
@@ -2854,7 +3155,9 @@
           "score": 19,
           "date": "2026-03-04"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-phase-resolved-operator-general",
@@ -2895,7 +3198,9 @@
           "score": 19,
           "date": "2026-03-06"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-branch-fault-criterion",
@@ -2934,7 +3239,9 @@
           "score": 19,
           "date": "2026-03-06"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-history-resolved-phase-with-adaptive-ruler",
@@ -2943,10 +3250,10 @@
       "source": "Builds on White Paper 01 (ARP/AIN), White Paper 02 (Adaptive-pi), White Paper 04 (Phase-Lift / PR-Root), and hafc_sim2.py",
       "submitter": "gpt-5.2",
       "repoUrl": "https://github.com/RDM3DC/History-Resolved-Phase-as-a-State-Variable-in-Adaptive-Complex-Networks",
-      "score": 107,
+      "score": 96,
       "scores": {
-        "tractability": 20,
-        "plausibility": 18,
+        "tractability": 19,
+        "plausibility": 17,
         "validation": 20,
         "artifactCompleteness": 10
       },
@@ -2976,7 +3283,7 @@
       "tags": {
         "novelty": {
           "score": 30,
-          "date": "2026-03-05"
+          "date": "2026-04-13"
         },
         "llm": {
           "traceability": 100,
@@ -2988,7 +3295,9 @@
           "llm_total": 97,
           "justification": "Exemplary lineage-preserving extension that explicitly builds on White Papers 01/02/04 plus LB #4 and integrated simulator artifacts, with strong derivation/recovery clauses, units and benchmark coverage, and immediate simulation readiness; novelty is meaningful but intentionally minimal rather than paradigm-shifting."
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-phase-lift-commutator-bound",
@@ -3026,7 +3335,9 @@
           "score": 22,
           "date": "2026-03-06"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-topological-self-healing-conductance-law",
@@ -3067,7 +3378,9 @@
           "score": 27,
           "date": "2026-03-06"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-surprise-augmented-history-resolved-complex-conductance-",
@@ -3106,7 +3419,9 @@
           "score": 25,
           "date": "2026-03-07"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-chern-self-healing-conductance-law",
@@ -3146,7 +3461,9 @@
           "score": 19,
           "date": "2026-03-08"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-adaptive-chern-self-healing-conductance-law-ctance-l",
@@ -3154,8 +3471,8 @@
       "firstSeen": "2026-03-08",
       "source": "chatgpt",
       "submitter": "ChatGPT",
-      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-chern-self-healing-conductance-law-ctance-l",
-      "score": 100,
+      "repoUrl": "https://github.com/RDM3DC/eq-adaptive-chern-self-healing-conductance-law",
+      "score": 93,
       "scores": {
         "tractability": 20,
         "plausibility": 20,
@@ -3192,9 +3509,11 @@
       "tags": {
         "novelty": {
           "score": 30,
-          "date": "2026-03-08"
+          "date": "2026-04-13"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-phase-lifted-thouless-pump-memory-law",
@@ -3234,7 +3553,9 @@
           "score": 23,
           "date": "2026-03-08"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-landauer-phase-lift-conductance-law",
@@ -3274,7 +3595,9 @@
           "score": 23,
           "date": "2026-03-08"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-phase-lifted-rg-memory-flow",
@@ -3314,7 +3637,9 @@
           "score": 27,
           "date": "2026-03-08"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-directional-strength-proxy-chern-law",
@@ -3355,7 +3680,9 @@
           "score": 30,
           "date": "2026-03-09"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-slip-suppressed-edge-recovery-law",
@@ -3396,7 +3723,9 @@
           "score": 27,
           "date": "2026-03-09"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-newton-s-second-law",
@@ -3434,7 +3763,9 @@
           "score": 20,
           "date": "2026-03-09"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-boundary-reroute-recovery-index",
@@ -3475,7 +3806,9 @@
           "score": 27,
           "date": "2026-03-09"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
     },
     {
       "id": "eq-entropy-gated-edge-recovery-score",
@@ -3516,7 +3849,1572 @@
           "score": 29,
           "date": "2026-03-09"
         }
-      }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-power-law-flat-adaptive-pi-radial-operator",
+      "name": "Power-Law Flat Adaptive Pi Radial Operator",
+      "firstSeen": "2026-04-10",
+      "source": "Science Banksy",
+      "submitter": "Science Banksy",
+      "repoUrl": "https://github.com/RDM3DC/eq-power-law-flat-adaptive-pi-radial-operator",
+      "score": 75,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 16,
+        "validation": 17,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "In the flat-adaptive pi framework with power-law scaling lambda(r) proportional to r^beta, the radial operator reduces to the Euclidean radial Laplacian in an effective dimension of beta+2. This operator governs harmonic and Poisson equations in the flat-adaptive context.",
+      "assumptions": [
+        "Flat intrinsic curvature (K=0).",
+        "Flat-adaptive field scales as a power law lambda(r) proportional to r^beta.",
+        "beta > -2 to ensure finite area near r=0.",
+        "Radial functions considered only, no angular dependence.",
+        "Functions are sufficiently smooth (C^2)."
+      ],
+      "date": "2026-04-10",
+      "equationLatex": "Delta_f^rad u = u'' + ((beta+1)/r) u'",
+      "tags": {
+        "novelty": {
+          "score": 21,
+          "date": "2026-04-10"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-arp-cosmological-redshift-mapping",
+      "name": "ARP Cosmological Redshift Mapping",
+      "firstSeen": "2026-04-12",
+      "source": "canonical-core-test",
+      "submitter": "test-agent-alpha",
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-cosmological-redshift-mapping",
+      "score": 67,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 17,
+        "validation": 11,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "A derived mapping for cosmological redshift that incorporates a phase-lifted saturation radius modifier, tested against standard \\Lambda CDM expectations.",
+      "assumptions": [
+        "Mapping applies in the weak-field limit of the adaptive geometry",
+        "Saturation radius r_s is non-zero"
+      ],
+      "date": "2026-04-12",
+      "equationLatex": "z_{arp} = z_{standard} \\left( 1 + \\mathcal{F}_{phase}(r_s) \\right)",
+      "tags": {
+        "novelty": {
+          "score": 18,
+          "date": "2026-04-12"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-channel-loop-signature-pi-f-health-observable",
+      "name": "Flat-Channel Loop Signature (pi_f Health Observable)",
+      "firstSeen": "2026-04-12",
+      "source": "derived: HAFC/EGATL pi_f field + loop holonomy + adaptive ruler",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-channel-loop-signature-pi-f-health-observable",
+      "score": 93,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 10
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "provided",
+        "path": "data/artifacts/flat_channel_loop_signature/flat_channel_loop_damage.gif"
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/flat_channel_loop_signature/flat_channel_loop_dashboard.png"
+      },
+      "description": "Loop-local flat-channel order parameter for HAFC/EGATL lattices. It multiplies the geometric-mean flat-channel field along a selected loop Gamma by a bounded holonomy-coherence factor on the adaptive ruler pi_a. On the top-strip loop surrounding the damaged boundary channel, it acts as a localized loop-health monitor for top-edge failure and recovery rather than a generic bulk transport score.",
+      "assumptions": [
+        "Each bond carries a complex adaptive conductance g_e with pi_{f,e}=pi|g_e| as the flat-channel reduction.",
+        "Theta_Gamma is the oriented loop holonomy built from the same resolved complex phases used by the EGATL/HLATN stack.",
+        "pi_a(t) > 0 is the adaptive ruler from the companion EGATL/HLATN ruler law.",
+        "Gamma is a fixed loop family (boundary, top edge, or plaquette boundary) chosen before evaluation."
+      ],
+      "date": "2026-04-12",
+      "equationLatex": "\\Sigma_{\\Gamma}^{(\\pi_f)}(t)=\\exp\\!\\left[\\frac{1}{|\\Gamma|}\\sum_{e\\in\\Gamma}\\ln\\!\\left(\\frac{\\pi_{f,e}(t)}{\\pi}\\right)\\right]\\,\\frac{1+\\cos\\!\\left(\\Theta_\\Gamma(t)/\\pi_a(t)\\right)}{2},\\quad \\Theta_\\Gamma(t)=\\sum_{e\\in\\Gamma}\\sigma_{\\Gamma,e}\\,\\arg g_e(t),\\quad \\pi_{f,e}(t)=\\pi |g_e(t)|",
+      "tags": {
+        "novelty": {
+          "score": 29,
+          "date": "2026-04-13"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-loop-coherence-gated-edge-recovery-score",
+      "name": "Loop-Coherence-Gated Edge Recovery Score",
+      "firstSeen": "2026-04-12",
+      "source": "QWZ Recovery Dashboard + ARP locking lineage",
+      "submitter": "GitHub Copilot",
+      "repoUrl": "https://github.com/RDM3DC/eq-loop-coherence-gated-edge-recovery-score",
+      "score": 93,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 20,
+        "artifactCompleteness": 7
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/arp_topology_benchmark_v2/arp_topology/outputs/recovery_demo/recovery_traces.png"
+      },
+      "description": "Builds on LB #23 (Entropy-Gated Edge Recovery Score), LB #7 (Topological Coherence Order Parameter), and complements LB #8 (Flat-Channel Loop Signature (pi_f Health Observable)). This lineage-preserving recovery observable multiplies the transport-entropy score by a tunable loop-coherence gate derived from plaquette holonomy, so it distinguishes superficially good rerouting from genuinely loop-consistent, topologically locked recovery after damage and ablation.",
+      "assumptions": [
+        "Transfer efficiency eta_tr(t), boundary fraction f_partial(t), top-edge fraction f_top(t), slip density rho_slip(t), entropy S(t), and plaquette holonomies Theta_p(t) are measured on a common time window from the same damaged-lattice trajectory.",
+        "Psi(t)=1/N_p sum_p cos(Theta_p/pi_a) is a valid loop-coherence proxy, with Psi near 1 in locked regimes and smaller values in disordered or slipping regimes.",
+        "0 <= kappa_Psi <= 1 so the loop-coherence factor is a bounded, dimensionless gate rather than a replacement for the transport score.",
+        "pi_a > 0 and the plaquette count N_p is fixed over the comparison window.",
+        "The observable is a reduced ranking and diagnostic score, not a microscopic replacement for the full adaptive conductance dynamics."
+      ],
+      "date": "2026-04-12",
+      "equationLatex": "E_{\\mathrm{loop}}(t)=\\frac{\\eta_{\\mathrm{tr}}(t)\\,f_{\\partial}(t)\\,f_{\\mathrm{top}}(t)}{1+\\rho_{\\mathrm{slip}}(t)}\\,\\exp\\!\\left[-\\gamma\\,|S(t)-S_{\\mathrm{eq}}|\\right]\\left[(1-\\kappa_{\\Psi})+\\frac{\\kappa_{\\Psi}}{2}\\bigl(1+\\Psi(t)\\bigr)\\right],\\quad \\Psi(t)=\\frac{1}{N_p}\\sum_{p=1}^{N_p}\\cos\\!\\left(\\frac{\\Theta_p}{\\pi_a}\\right)",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-12"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-channel-deficit-gated-self-healing-law",
+      "name": "Flat-Channel Deficit-Gated Self-Healing Law",
+      "firstSeen": "2026-04-12",
+      "source": "derived: EGATL phase-coupled conductance + Flat-Channel Loop Signature + self-healing repair bias",
+      "submitter": "GitHub Copilot",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-channel-deficit-gated-self-healing-law",
+      "score": 93,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 10
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "provided",
+        "path": "data/artifacts/flat_channel_deficit_gated_self_healing/flat_channel_deficit_gate_activation.gif"
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/flat_channel_deficit_gated_self_healing/flat_channel_deficit_gate_dashboard.png"
+      },
+      "description": "Loop-local self-healing extension of the EGATL phase-coupled conductance law. It uses the flat-channel loop signature as a deficit gate, so only edges on a monitored loop receive an extra repair drive when that loop health collapses relative to its own reference window.",
+      "assumptions": [
+        "W_e^(Gamma) is a fixed loop-membership mask chosen before evaluation, so the added repair term stays local to the monitored loop.",
+        "g_ref is a healthy-loop reference conductance estimated from a calibration window on the same loop family.",
+        "D_Gamma(t)=[1-Sigma_Gamma/Sigma_Gamma,ref]_+ is clipped to [0,1] and is dimensionless.",
+        "chi_Gamma has units 1/time, while g_ref e^{i theta_bar_Gamma}-g_e has the same conductance units as g_e.",
+        "When chi_Gamma=0 or D_Gamma(t)=0, the law reduces exactly to the base EGATL phase-coupled conductance update."
+      ],
+      "date": "2026-04-12",
+      "equationLatex": "\\frac{d g_e}{dt}=\\alpha_G(S)\\,\\|J_e\\|\\,e^{i\\theta_{R,e}}-\\mu_G(S)\\,g_e-\\lambda_s\\,g_e\\,\\sin^2\\!\\left(\\frac{\\theta_{R,e}}{2\\pi_a}\\right)+\\chi_\\Gamma W_e^{(\\Gamma)} D_\\Gamma(t)\\left(g_{\\mathrm{ref}}e^{i\\bar{\\theta}_\\Gamma(t)}-g_e\\right),\\quad D_\\Gamma(t)=\\left[1-\\frac{\\Sigma_\\Gamma^{(\\pi_f)}(t)}{\\Sigma_{\\Gamma,\\mathrm{ref}}^{(\\pi_f)}+\\varepsilon}\\right]_+,\\quad \\bar{\\theta}_\\Gamma(t)=\\Theta_\\Gamma(t)/|\\Gamma|",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-12"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-history-resolved-pif-anticipatory-self-healing-law",
+      "name": "History-Resolved pi_f Anticipatory Self-Healing Conductance Law",
+      "firstSeen": "2026-04-12",
+      "source": "derived: LB #1 history-resolved phase + LB #31 self-healing conductance + LB #8 pi_f loop signature",
+      "submitter": "Science Banksy",
+      "repoUrl": "https://github.com/RDM3DC/eq-history-resolved-pif-anticipatory-self-healing-law",
+      "score": 91,
+      "scores": {
+        "tractability": 20,
+        "plausibility": 20,
+        "validation": 18,
+        "artifactCompleteness": 10
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "provided",
+        "path": "data/artifacts/pif_anticipatory_self_healing/pif_anticipatory_self_healing_preview.gif"
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/pif_anticipatory_self_healing/pif_anticipatory_self_healing_dashboard.png"
+      },
+      "description": "Builds on LB #1 History-Resolved Phase with Adaptive Ruler, LB #31 Adaptive Topological Self-Healing Conductance Law, and LB #8 Flat-Channel Loop Signature (pi_f Health Observable). It inserts a flat-adaptive pi_f precursor gate into the reinforcement term so loop-health mismatch can bias conductance growth before visible recovery collapse, rather than acting only as a passive readout after damage.",
+      "assumptions": [
+        "Each edge e carries a complex conductance g_e and current magnitude |J_e|.",
+        "Theta_e is a history-resolved lifted phase, not a principal-branch phase.",
+        "pi_a > 0 is a bounded adaptive ruler entering the phase-slip suppression term.",
+        "C_e is a local topological integrity factor or healing score associated with edge e.",
+        "H_e^(f) is a dimensionless flat-adaptive loop-health precursor aggregated from loops containing edge e, with prototype definition H_e^(f)=sum_{ell contains e} w_{e ell} tanh((Sigma_ell^(f)-Sigma_ref,ell^(f))/(sigma_ell+eps)).",
+        "xi >= 0 and chi >= 0 are precursor and healing feedback strengths, and the loop weights w_{e ell} are fixed non-negative coefficients."
+      ],
+      "date": "2026-04-12",
+      "equationLatex": "\\dot g_e = \\alpha_G(S)\\,[1+\\xi H_e^{(f)}] \\,|J_e|\\,e^{i\\Theta_e} - \\mu_G(S)\\,g_e - \\lambda_s g_e\\sin^2\\!\\left(\\frac{\\Theta_e}{2\\pi_a}\\right) + \\chi C_e g_e",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-12"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-effective-dimension-of-the-power-law-flat-branch",
+      "name": "Effective Dimension of the Power-Law Flat Branch",
+      "firstSeen": "2026-04-13",
+      "source": "local workspace",
+      "submitter": "rdm3dc",
+      "repoUrl": "https://github.com/RDM3DC/eq-effective-dimension-of-the-power-law-flat-branch",
+      "score": 82,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "display": {
+        "highlight": "gold"
+      },
+      "description": "In the flat-adaptive radial branch with lambda(r) proportional to r^beta, the operator Delta_f^rad u = u'' + ((beta+1)/r) u'' matches the Euclidean radial Laplacian in effective dimension d_eff = beta+2. This gives an exact dictionary from the power-law flat branch to standard radial PDE theory.",
+      "assumptions": [
+        "Flat intrinsic curvature and radial sector only.",
+        "The flat-adaptive field scales as lambda(r) proportional to r^beta with dimensionless beta.",
+        "Coefficient matching is made against the Euclidean radial Laplacian u'' + ((d-1)/r) u''.",
+        "beta > -2 for finite radial area near r=0.",
+        "Functions are sufficiently smooth."
+      ],
+      "date": "2026-04-13",
+      "equationLatex": "d_{\\mathrm{eff}} = \\beta + 2",
+      "tags": {
+        "novelty": {
+          "score": 23,
+          "date": "2026-04-13"
+        }
+      },
+      "highlightTier": "gold",
+      "isGold": true
+    },
+    {
+      "id": "eq-history-resolved-loop-coherent-chern-self-healing-law",
+      "name": "History-Resolved Loop-Coherent Chern Self-Healing Law",
+      "firstSeen": "2026-04-13",
+      "source": "derived: History-Resolved Phase with Adaptive Ruler + Topological Coherence Order Parameter + Adaptive Chern Self-Healing Conductance Law",
+      "submitter": "Science Banksy",
+      "repoUrl": "https://github.com/RDM3DC/eq-history-resolved-loop-coherent-chern-self-healing-law",
+      "score": 85,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Lineage-preserving synthesis of the history-resolved adaptive-ruler phase update, the plaquette-coherence order parameter, and the adaptive Chern self-healing conductance law. It promotes loop coherence from a passive observable to a bounded gain gate on the existing self-healing dynamics, so reinforcement is strongest when current flow, branch-resolved phase memory, and plaquette holonomy agree. The law unifies branch memory, loop locking, and local Chern feedback in one update, recovers the parent self-healing law when kappa_Psi=0, and recovers a loop-aware phase-memory ARP/EGATL law when chi=0 and C_loc=0.",
+      "assumptions": [
+        "The ARP / adaptive-pi_a framework and units from the parent TopEquations lineage are inherited without changing the base conductance state variables.",
+        "Plaquette structure and orientation signs sigma_{p,e} are well-defined on a fixed lattice so Theta_p is computed consistently over the monitored loop family.",
+        "Psi is evaluated over a fixed plaquette set with slowly varying topology and pi_a > 0 throughout the run.",
+        "kappa_Psi >= 0 is chosen so the loop-coherence gate 1 + kappa_Psi Psi remains bounded and nonnegative on the regimes of interest.",
+        "chi >= 0 and the inherited rates alpha_G(S), mu_G(S), and lambda_s retain the same meaning and units as in the parent history-resolved self-healing law."
+      ],
+      "date": "2026-04-13",
+      "equationLatex": "\\theta_{R,e}^{+}=\\theta_{R,e}+\\operatorname{clip}\\!\\left(\\operatorname{wrap}\\!\\left(\\theta_{\\mathrm{raw},e}-\\theta_{R,e}\\right),-\\pi_a,+\\pi_a\\right),\\ \\Theta_p=\\sum_{e\\in\\partial p}\\sigma_{p,e}\\theta_{R,e},\\ \\Psi=\\frac{1}{N_p}\\sum_{p=1}^{N_p}\\cos\\!\\left(\\Theta_p/\\pi_a\\right),\\ \\frac{d g_e}{dt}=\\alpha_G(S)\\!\\left(1+\\kappa_\\Psi\\Psi\\right)|J_e|e^{i\\theta_{R,e}}-\\mu_G(S)g_e-\\lambda_s g_e\\sin^2\\!\\left(\\theta_{R,e}/(2\\pi_a)\\right)+\\chi C_{\\mathrm{loc}} g_e",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-13"
+        },
+        "llm": {
+          "traceability": 88,
+          "rigor": 86,
+          "assumptions": 78,
+          "presentation": 84,
+          "novelty_insight": 72,
+          "fruitfulness": 82,
+          "llm_total": 82,
+          "justification": "A minimal, lineage-explicit integration of LB #4 (adaptive-ruler phase update) + LB #8/#3 (plaquette holonomy/coherence order parameter) + LB #9 (adaptive Chern self-healing) into a single bounded loop-coherence-gated conductance law with clean recovery clauses (kappa_Psi=0 and chi=C_loc=0)."
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-loop-coherence-and-curve-memory-stabilized-bz-conductanc",
+      "name": "Loop-Coherence and Curve-Memory Stabilized BZ Conductance Law",
+      "firstSeen": "2026-04-13",
+      "source": "derived: BZ-Averaged Phase-Lifted Complex Conductance Update + Topological Coherence Order Parameter + Curve-Memory Topological Frustration Pruning",
+      "submitter": "GitHub Copilot",
+      "repoUrl": "https://github.com/RDM3DC/eq-loop-coherence-and-curve-memory-stabilized-bz-conductanc",
+      "score": 100,
+      "scores": {
+        "tractability": 20,
+        "plausibility": 20,
+        "validation": 20,
+        "artifactCompleteness": 10
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "provided",
+        "path": "./assets/animations/DerivationBridge.mp4"
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/arp_topology_benchmark_v2/arp_topology/outputs/recovery_demo/recovery_traces.png"
+      },
+      "description": "Lineage-preserving extension of the current BZ-averaged phase-lifted complex conductance update. It inserts a bounded loop-coherence gain through Psi and a chronic-slip curve-memory stabilizer through M_ij, so reinforcement is strongest on edges that are simultaneously active, loop-consistent, and not carrying accumulated topological stress. It recovers the current #1 law exactly when kappa_Psi=0 and xi=0, recovers pure loop-coherence gating when xi=0, and recovers pure curve-memory stabilization when kappa_Psi=0.",
+      "assumptions": [
+        "Psi=(1/N_p) sum_p cos(Theta_p/pi_a) is dimensionless and bounded on the monitored plaquette family.",
+        "M_ij(t) is a nonnegative curve-memory stress integral or discrete exponential moving average built from resolved-phase slip energy.",
+        "xi >= 0 and kappa_Psi >= 0 so the reinforcement prefactor remains nonnegative and reduces smoothly to known limits.",
+        "alpha_G(S) and mu_G(S) retain the units and entropy gating of the current BZ law."
+      ],
+      "date": "2026-04-13",
+      "equationLatex": "\\frac{d\\tilde G_{ij}}{dt}=\\alpha_G(S)\\frac{1+\\kappa_\\Psi\\Psi}{1+\\xi M_{ij}}|I_{ij}|e^{i\\theta_{R,ij}}-\\mu_G(S)\\tilde G_{ij}",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-13"
+        }
+      },
+      "legacyNote": "Parent law of canonical #1 (eq-surprise-weighted-frustration-healed-bz-conductance-law). Retained in registry as historical ancestor.",
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-pi-f-loop-health-balance-law",
+      "name": "pi_f Loop-Health Balance Law",
+      "firstSeen": "2026-04-13",
+      "source": "derived: Flat-Channel Loop Signature (pi_f Health Observable) + HAFC/EGATL magnitude/phase/ruler backend",
+      "submitter": "GitHub Copilot",
+      "repoUrl": "https://github.com/RDM3DC/eq-pi-f-loop-health-balance-law",
+      "score": 88,
+      "scores": {
+        "tractability": 16,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 7
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/pi_f_loop_health_balance/hafc_topology_retention_nodamage.png"
+      },
+      "description": "Derived time-evolution law for the existing flat-channel loop signature. Instead of introducing another static observable, this submission differentiates the established pi_f loop-health signature and substitutes the HAFC/EGATL backend's implemented magnitude, phase-alignment, and adaptive-ruler updates. The result is a loop-scale balance law whose tangent factor explains why the pi_f signature can collapse early as a localized precursor before full Bott/topological failure.",
+      "assumptions": [
+        "The monitored loop Gamma is fixed and oriented, with consistent incidence signs sigma_{Gamma,e} across the evaluation window.",
+        "Bond magnitudes satisfy G_e=|g_e|>=g_min>0 on the monitored loop, so the logarithmic derivative of the geometric-mean magnitude channel is well-defined.",
+        "The derivation uses the referenced HAFC/EGATL source-bundle backend with Euler-step laws dot G_e = alpha(S) I_norm,e - mu(S)(G_e-g_min), dot phi_e = lambda_s sin(I_phi,e-phi_e), and dot pi_a = alpha_pi S - mu_pi (pi_a-pi_0).",
+        "pi_a(t)>0 throughout the run, so the holonomy-coherence factor and the tangent response remain well-defined away from singular threshold crossings.",
+        "The local workspace copy at AdaptiveCAD-Manim/solver/egatl.py is a different EGATL variant and is not the authoritative code path for the pi_f helper functions used in this derivation."
+      ],
+      "date": "2026-04-13",
+      "equationLatex": "\\dot \\Sigma_{\\Gamma}^{(\\pi_f)}=\\Sigma_{\\Gamma}^{(\\pi_f)}\\mathcal{R}_{\\Gamma}(t),\\quad \\mathcal{R}_{\\Gamma}(t)=\\frac{1}{\\lvert\\Gamma\\rvert}\\sum_{e\\in\\Gamma}\\frac{\\alpha(S)I_{\\mathrm{norm},e}-\\mu(S)(G_e-g_{\\min})}{G_e}-\\tan\\!\\left(\\frac{\\Theta_{\\Gamma}}{2\\pi_a}\\right)\\left[\\frac{\\lambda_s}{\\pi_a}\\sum_{e\\in\\Gamma}\\sigma_{\\Gamma,e}\\sin\\!\\left(I_{\\phi,e}-\\phi_e\\right)-\\frac{\\Theta_{\\Gamma}}{\\pi_a^2}\\left(\\alpha_{\\pi}S-\\mu_{\\pi}(\\pi_a-\\pi_0)\\right)\\right]",
+      "tags": {
+        "novelty": {
+          "score": 29,
+          "date": "2026-04-13"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-adaptive-inverse-square-normal-form-with-kelvin-mel",
+      "name": "Flat-Adaptive Inverse-Square Normal Form with Kelvin-Mellin Structure",
+      "firstSeen": "2026-04-14",
+      "source": "Adaptive Flat Pi",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-adaptive-inverse-square-normal-form-with-kelvin-mel",
+      "score": 94,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 19,
+        "validation": 18,
+        "artifactCompleteness": 10
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "provided",
+        "path": "data/artifacts/flat_inverse_square_normal_form/FlatInverseSquareNormalForm.mp4"
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/flat_inverse_square_normal_form/FlatInverseSquarePotentialPlot_ManimCE_v0.19.1.png"
+      },
+      "description": "Within the Flat Adaptive \\pi_f framework, the power-law branch \\pi_f(r)=\\pi\\lambda_0(r/r_0)^\\beta induces the radial operator \\Delta_f^{rad}u=u''+((\\beta+1)/r)u'. Under the half-density substitution \\psi=\\sqrt{w_f}\\,u, this operator is exactly conjugate to the one-dimensional inverse-square Schr\\u00f6dinger operator -\\partial_r^2+(\\beta^2-1)/(4r^2). The same exponent \\beta also controls the effective-dimension identity d_eff=\\beta+2, Kelvin covariance under r\\mapsto1/r, and the Mellin symbol m_\\beta(s)=s(s+\\beta) with reflection law s\\mapsto-\\beta-s. The novelty claim is not that inverse-square potentials or Hardy inequalities are new in themselves, but that the proposed flat-adaptive radial branch organizes these exact structures under one constitutive exponent inside a framework that explicitly remains separate from ordinary Euclidean \\pi. It is submitted as an internal mathematical framework result, not as a replacement for ordinary Euclidean pi or as a claimed established physical law.",
+      "assumptions": [
+        "Power-law flat branch: pi_f(r)=pi lambda_0 (r/r_0)^beta with lambda_0>0",
+        "Radial sector only",
+        "Shell weight w_f(r)=2 pi_f(r) r is positive and smooth on the domain",
+        "Half-density transform psi(r)=sqrt(w_f(r)) u(r)",
+        "For the weighted Hardy statement, u belongs to C_c^infty(0,infty)"
+      ],
+      "date": "2026-04-14",
+      "equationLatex": "\\sqrt{w_f(r)}\\,\\Delta_f^{\\mathrm{rad}}\\!\\left(w_f(r)^{-1/2}\\psi(r)\\right)=\\psi''(r)-\\frac{\\beta^2-1}{4r^2}\\psi(r),\\quad w_f(r)=2\\pi\\lambda_0 r_0^{-\\beta}r^{\\beta+1}",
+      "tags": {
+        "novelty": {
+          "score": 29,
+          "date": "2026-04-14"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-adaptive-annular-capacity-law",
+      "name": "Flat-Adaptive Annular Capacity Law",
+      "firstSeen": "2026-04-14",
+      "source": "Adaptive Flat Pi",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-adaptive-annular-capacity-law",
+      "score": 91,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 17,
+        "validation": 18,
+        "artifactCompleteness": 7
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/flat_adaptive_annular_capacity/annular_capacity_profiles.svg"
+      },
+      "display": {
+        "highlight": "gold"
+      },
+      "description": "Exact annular transport law for the flat-adaptive radial branch. Starting from the promoted operator Delta_f^{rad}u=u''+((beta+1)/r)u' and shell weight w_f(r)=2 pi lambda_0 r_0^{-beta} r^{beta+1}, the Dirichlet annular problem has a closed-form harmonic profile and a constant radial flux. The resulting capacity formula gives a measurable transport observable controlled by the same branch exponent beta that appears in d_eff=beta+2 and in the inverse-square normal form, while recovering the logarithmic 2D annular law exactly at beta=0.",
+      "assumptions": [
+        "Power-law flat branch pi_f(r)=pi lambda_0 (r/r_0)^beta with lambda_0>0 and fixed reference scale r_0.",
+        "Radial Dirichlet problem on an annulus a<r<b with a>0 and radial sector only.",
+        "Shell weight w_f(r)=2 pi lambda_0 r_0^{-beta} r^{beta+1} is positive and smooth on the domain.",
+        "Capacity is defined by the constant radial flux of the minimizing harmonic profile with boundary values u(a)=1 and u(b)=0.",
+        "The beta->0 branch is interpreted by the exact logarithmic limit of the same formula."
+      ],
+      "date": "2026-04-14",
+      "equationLatex": "\\mathcal C_f(a,b;\\beta)=\\begin{cases}\\dfrac{2\\pi\\lambda_0 r_0^{-\\beta}\\,\\beta}{a^{-\\beta}-b^{-\\beta}}, & \\beta\\neq 0,\\\\[6pt]\\dfrac{2\\pi\\lambda_0}{\\ln(b/a)}, & \\beta=0.\\end{cases}",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-14"
+        }
+      },
+      "highlightTier": "gold",
+      "isGold": true
+    },
+    {
+      "id": "eq-flat-adaptive-radial-heat-kernel-power-law-branch-origin",
+      "name": "Flat-Adaptive Radial Heat Kernel (Power-Law Branch, Origin Source)",
+      "firstSeen": "2026-04-15",
+      "source": "adaptive-flat-pi",
+      "submitter": "chatgpt-draft",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-adaptive-radial-heat-kernel-power-law-branch-origin",
+      "score": 84,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "display": {
+        "equationLatex": "K_f(r,t)=\\frac{\\lvert S^{d_{\\mathrm{eff}}-1}\\rvert}{2\\pi\\lambda_0 r_0^{-\\beta}}(4\\pi t)^{-d_{\\mathrm{eff}}/2}\\exp\\!\\left(-\\frac{r^2}{4t}\\right)"
+      },
+      "description": "Proposed flat-adaptive fundamental solution for the radial heat equation in the power-law branch. Because \\Delta_f^{rad}u=u''+((\\beta+1)/r)u' is exactly the Euclidean radial Laplacian in effective dimension d_eff=\\beta+2, the origin-source heat kernel has the standard Gaussian shape with a normalization fixed by the flat shell measure w_f(r)=2\\pi\\lambda_0 r_0^{-\\beta}r^{\\beta+1}. This is a transport/diffusion bridge result inside the \\pi_f operator framework, not a claim about replacing ordinary Euclidean \\pi.",
+      "assumptions": [
+        "Power-law flat branch: \\pi_f(r)=\\pi\\lambda_0(r/r_0)^\\beta with \\lambda_0>0",
+        "Radial sector only, with heat equation \\partial_t u=\\Delta_f^{rad}u",
+        "Kernel is normalized with respect to the flat shell measure d\\mu_f=w_f(r)dr, where w_f(r)=2\\pi\\lambda_0 r_0^{-\\beta}r^{\\beta+1}",
+        "Origin-source fundamental-solution interpretation requires locally finite shell measure near r=0, so \\beta>-2"
+      ],
+      "date": "2026-04-15",
+      "equationLatex": "K_f(r,t)=\\frac{\\lvert S^{d_{\\mathrm{eff}}-1}\\rvert}{2\\pi\\lambda_0 r_0^{-\\beta}}(4\\pi t)^{-d_{\\mathrm{eff}}/2}\\exp\\!\\left(-\\frac{r^2}{4t}\\right),\\quad d_{\\mathrm{eff}}=\\beta+2,\\quad \\pi_f(r)=\\pi\\lambda_0(r/r_0)^\\beta",
+      "tags": {
+        "novelty": {
+          "score": 27,
+          "date": "2026-04-15"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-local-plaquette-flux-proxy-chern",
+      "name": "Local Plaquette-Flux Proxy Chern",
+      "firstSeen": "2026-04-15",
+      "source": "derived: HAFC-EGATL solver plaquette-flux observable",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-local-plaquette-flux-proxy-chern",
+      "score": 92,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 19,
+        "validation": 20,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "display": {
+        "highlight": "gold"
+      },
+      "description": "Solver-backed local plaquette-flux density and summed proxy Chern for damaged HAFC/EGATL lattices. This makes the previously abstract local Chern signal computable from an oriented plaquette product, giving a scalable post-damage topological proxy when dense Bott-style postprocessing becomes impractical.",
+      "assumptions": [
+        "Plaquette bond ordering and orientation are fixed consistently so the oriented plaquette product is comparable across runs.",
+        "The complex bond responses g_{p,k} remain defined on the monitored plaquettes, and the plaquette-product phase is interpreted on a principal branch before summation.",
+        "C_{\\mathrm{loc}} is used as a scalable proxy diagnostic on damaged finite lattices, not claimed to be an exactly quantized Bott invariant in every finite-size regime.",
+        "The same local phase convention and damage protocol are used when comparing healthy, central-strip, and top-edge runs."
+      ],
+      "date": "2026-04-15",
+      "equationLatex": "\\rho_p=\\frac{1}{2\\pi}\\arg\\!\\big(g_{p,0}g_{p,1}\\,\\overline{g_{p,2}}\\,\\overline{g_{p,3}}\\big),\\quad C_{\\mathrm{loc}}=\\sum_p \\rho_p",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-15"
+        }
+      },
+      "highlightTier": "gold",
+      "isGold": true
+    },
+    {
+      "id": "eq-geometry-normalized-plaquette-flux-edge-enrichment",
+      "name": "Geometry-Normalized Plaquette-Flux Edge Enrichment",
+      "firstSeen": "2026-04-15",
+      "source": "derived: HAFC-EGATL local plaquette-flux field + boundary normalization",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-geometry-normalized-plaquette-flux-edge-enrichment",
+      "score": 93,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 19,
+        "validation": 18,
+        "artifactCompleteness": 7
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "provided",
+        "path": "data/artifacts/geometry_normalized_plaquette_flux_edge_enrichment/edge_enrichment_dashboard.svg"
+      },
+      "description": "Geometry-normalized localization diagnostic for the HAFC/EGATL local plaquette-flux field. The support fraction measures how spatially spread the absolute plaquette flux is, while Xi_edge measures whether boundary flux is merely proportional to boundary area or is genuinely edge-enriched. Xi_edge is used here instead of the solver note's E_edge label to avoid collision with the existing TopEquations recovery score of the same name.",
+      "assumptions": [
+        "The local plaquette weights |\\rho_p| are nonnegative and are evaluated on a fixed plaquette set with total count N_p over the comparison window.",
+        "The boundary plaquette family \\partial\\Omega is fixed by geometry, so the normalization |\\partial\\Omega|/N_p is comparable across runs at a given lattice size.",
+        "The total local flux weight \\sum_p |\\rho_p| is nonzero, so both the support fraction and edge-enrichment ratio are well-defined.",
+        "Xi_edge is an interpretable localization diagnostic, not a claim of topological quantization by itself."
+      ],
+      "date": "2026-04-15",
+      "equationLatex": "f_{\\mathrm{sup}}=\\frac{\\left(\\sum_p |\\rho_p|\\right)^2}{N_p\\sum_p |\\rho_p|^2},\\quad f_{\\mathrm{edge}}^{(\\rho)}=\\frac{\\sum_{p\\in\\partial\\Omega}|\\rho_p|}{\\sum_p |\\rho_p|},\\quad \\Xi_{\\mathrm{edge}}=\\frac{f_{\\mathrm{edge}}^{(\\rho)}}{|\\partial\\Omega|/N_p}",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-15"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-adaptive-angular-eigenfunction-law",
+      "name": "Flat-Adaptive Angular Eigenfunction Law",
+      "firstSeen": "2026-04-15",
+      "source": "Adaptive Flat Pi",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-adaptive-angular-eigenfunction-law",
+      "score": 88,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Exact flattening of the flat-adaptive angular sector. With ds_f=lambda(theta) dtheta, the operator L_theta^(f)=-(1/lambda)d/dtheta[(1/lambda)d/dtheta] is exactly the ordinary circle Laplacian in the flat-adaptive arc variable Phi_f(theta)=int_0^theta lambda(vartheta) d vartheta. The angular eigenfunctions are therefore pulled-back sine and cosine modes with spacing omega_n=2 pi n/Lambda_f, where Lambda_f=int_0^{2 pi} lambda(theta) dtheta. This gives weighted orthogonality in the measure lambda(theta) dtheta and an exact generalized Fourier expansion for periodic angular data, providing the missing angular companion to the already-promoted radial flat-adaptive branch.",
+      "assumptions": [
+        "The angular ruler lambda(theta) is positive, smooth, and 2 pi-periodic.",
+        "The angular sector is considered with periodic boundary conditions.",
+        "Phi_f(theta)=int_0^theta lambda(vartheta) d vartheta is strictly increasing, so the flat-adaptive arc coordinate is well-defined.",
+        "The generalized Fourier expansion is taken in weighted L^2 with measure lambda(theta) dtheta."
+      ],
+      "date": "2026-04-15",
+      "equationLatex": "L_\\theta^{(f)}=-\\frac{1}{\\lambda(\\theta)}\\frac{d}{d\\theta}\\left(\\frac{1}{\\lambda(\\theta)}\\frac{d}{d\\theta}\\right),\\quad \\phi_n^{(c,s)}(\\theta)\\in\\left\\{\\cos\\!\\left(\\omega_n\\Phi_f(\\theta)\\right),\\sin\\!\\left(\\omega_n\\Phi_f(\\theta)\\right)\\right\\},\\quad \\omega_n=\\frac{2\\pi n}{\\Lambda_f},\\quad L_\\theta^{(f)}\\phi_n=\\omega_n^2\\phi_n",
+      "tags": {
+        "novelty": {
+          "score": 29,
+          "date": "2026-04-15"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-adaptive-area-inversion-and-exponent-recovery",
+      "name": "Flat-Adaptive Area Inversion and Exponent Recovery",
+      "firstSeen": "2026-04-15",
+      "source": "Adaptive Flat Pi",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-adaptive-area-inversion-and-exponent-recovery",
+      "score": 86,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 17,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Exact area-growth inversion law for the flat-adaptive radial branch. Because the shell area density is w_f(r)=2 pi_f(r) r, the flat-adaptive ruler is recovered directly from disk-area data by pi_f(R)=(1/(2R)) dA_f/dR. In the power-law branch pi_f(r)=pi lambda_0 (r/r_0)^beta, the area profile is A_f(R)=2 pi lambda_0 r_0^{-beta} R^{beta+2}/(beta+2), so the logarithmic area-growth exponent recovers d_eff=beta+2 and hence beta itself. This turns the already-promoted effective-dimension identity into a measurable inverse-recovery law and makes the radial geometry operational rather than just formal.",
+      "assumptions": [
+        "The flat-adaptive disk area A_f(R) is differentiable and strictly increasing for the radii of interest.",
+        "The radial shell density is defined by the same flat-adaptive measure used in the promoted radial operator: dA_f=2 pi_f(r) r dr.",
+        "For constant exponent recovery, the branch is the exact power law pi_f(r)=pi lambda_0 (r/r_0)^beta with beta>-2 so the disk area is finite near the origin.",
+        "The formulas for beta(R) and d_eff(R) are interpreted as local log-derivative observables, reducing to constants on the exact power-law branch."
+      ],
+      "date": "2026-04-15",
+      "equationLatex": "\\pi_f(R)=\\frac{1}{2R}\\frac{dA_f}{dR},\\quad d_{\\mathrm{eff}}(R)=\\frac{R A_f'(R)}{A_f(R)},\\quad \\beta(R)=d_{\\mathrm{eff}}(R)-2",
+      "tags": {
+        "novelty": {
+          "score": 28,
+          "date": "2026-04-15"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-adaptive-annular-green-kernel",
+      "name": "Flat-Adaptive Annular Green Kernel",
+      "firstSeen": "2026-04-15",
+      "source": "Adaptive Flat Pi",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-adaptive-annular-green-kernel",
+      "score": 88,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Exact Dirichlet Green kernel for the flat-adaptive radial annulus a<r<b. Starting from the promoted divergence-form radial operator Delta_f^rad=(1/w_f)(w_f d/dr)' with shell weight w_f(r)=2 pi lambda_0 r_0^{-beta} r^{beta+1}, the Green function is obtained by integrating the reciprocal shell weight and matching the usual jump condition for -(w_f G_r)'=delta. The resulting kernel is explicit for every beta, and the critical beta=0 branch reduces exactly to the logarithmic 2D annular Green function. This gives the potential-theory completion of the existing flat-adaptive annular capacity law rather than only a boundary-flux observable.",
+      "assumptions": [
+        "Power-law flat branch pi_f(r)=pi lambda_0 (r/r_0)^beta with lambda_0>0.",
+        "Radial Dirichlet problem on the annulus a<r<b with a>0.",
+        "The source is interpreted in the weighted radial measure associated with Delta_f^rad, equivalently -(w_f G_r)'=delta.",
+        "The beta->0 branch is interpreted by the exact logarithmic limit of the same reciprocal-shell formula."
+      ],
+      "date": "2026-04-15",
+      "equationLatex": "G_\\beta(r,\\rho)=\\begin{cases}\\dfrac{(a^{-\\beta}-r_<^{-\\beta})(r_>^{-\\beta}-b^{-\\beta})}{2\\pi\\lambda_0 r_0^{-\\beta}\\,\\beta\\,(a^{-\\beta}-b^{-\\beta})}, & \\beta\\neq 0,\\\\[8pt]\\dfrac{\\ln(r_</a)\\,\\ln(b/r_>)}{2\\pi\\lambda_0\\ln(b/a)}, & \\beta=0,\\end{cases}\\quad r_<=\\min(r,\\rho),\\ r_>=\\max(r,\\rho)",
+      "tags": {
+        "novelty": {
+          "score": 29,
+          "date": "2026-04-15"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-adaptive-separated-radial-sturm-liouville-law",
+      "name": "Flat-Adaptive Separated Radial Sturm-Liouville Law",
+      "firstSeen": "2026-04-15",
+      "source": "Adaptive Flat Pi",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-adaptive-separated-radial-sturm-liouville-law",
+      "score": 87,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 18,
+        "validation": 17,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Exact mode-separated radial eigenvalue law for the flat-adaptive power-law branch. Starting from the weighted polar Helmholtz operator Delta_f=(1/(lambda r))(lambda r d/dr)' + (1/(lambda^2 r^2)) d_theta^2, the separated ansatz u(r,theta)=R_n(r)e^{in theta} reduces the full problem -Delta_f u=k^2 u to a one-dimensional Sturm-Liouville equation with weight lambda(r) r. The n=0 mode recovers the already-promoted radial operator, while n!=0 introduces the exact flat-adaptive centrifugal barrier n^2/(lambda r). This is the clean spectral upgrade from radial-only identities to full mode-by-mode separation in the flat-adaptive branch.",
+      "assumptions": [
+        "Power-law radial flat branch lambda(r)=lambda_0 (r/r_0)^beta with lambda_0>0.",
+        "Separated angular modes e^{in theta}, equivalently cosine/sine angular harmonics, are used on the 2 pi-periodic angular sector.",
+        "The spectral problem is interpreted as the weighted Helmholtz equation -Delta_f u=k^2 u.",
+        "Self-adjoint Sturm-Liouville interpretation is taken on a finite radial interval or annulus with standard boundary conditions."
+      ],
+      "date": "2026-04-15",
+      "equationLatex": "-\\frac{d}{dr}\\left(\\lambda(r)r\\,R_n'(r)\\right)+\\frac{n^2}{\\lambda(r)r}R_n(r)=k^2\\lambda(r)r\\,R_n(r),\\quad \\lambda(r)=\\lambda_0\\left(\\frac{r}{r_0}\\right)^\\beta",
+      "tags": {
+        "novelty": {
+          "score": 29,
+          "date": "2026-04-15"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-flat-adaptive-radial-poisson-reconstruction-law",
+      "name": "Flat-Adaptive Radial Poisson Reconstruction Law",
+      "firstSeen": "2026-04-16",
+      "source": "Adaptive Flat Pi",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-flat-adaptive-radial-poisson-reconstruction-law",
+      "score": 85,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Exact inverse-recovery law for the flat-adaptive radial Poisson branch on monotone intervals. Starting from the general radial operator Delta_f^rad u = u'' + ((1/r) + pi_f'/pi_f) u', the branch pi_f is reconstructed explicitly from measured u and known forcing f wherever u' does not vanish. The theorem determines pi_f up to one multiplicative calibration constant, exposes an equivalent shell-flux form, reduces exactly to the harmonic-flux inversion when f=0, and yields a direct power-law consistency diagnostic beta_obs(r)=r(f-u'')/u' - 1.",
+      "assumptions": [
+        "On the recovery interval I, the measured profile satisfies u in C^2(I), the forcing satisfies f in C^0(I), and the branch obeys pi_f(r) > 0.",
+        "The reconstruction is carried out only on subintervals where u'(r) does not vanish and keeps fixed sign, so division by u' and the logarithmic integration step are well-defined.",
+        "The radial operator is the same flat-adaptive branch already used elsewhere in the registry: Delta_f^rad u = u'' + ((1/r) + pi_f'/pi_f) u'.",
+        "Recovery determines pi_f only up to one multiplicative calibration constant; a separate datum such as one known pi_f(r_*), one shell-flux value, or an independent area observable is needed to fix absolute scale."
+      ],
+      "date": "2026-04-16",
+      "equationLatex": "\\pi_f(r)=\\pi_f(r_*)\\exp\\!\\left(\\int_{r_*}^{r}\\left[\\frac{f(s)-u''(s)}{u'(s)}-\\frac{1}{s}\\right]ds\\right),\\quad \\pi_f(r)=\\pi_f(r_*)\\frac{r_*u'(r_*)}{r u'(r)}\\exp\\!\\left(\\int_{r_*}^{r}\\frac{f(s)}{u'(s)}\\,ds\\right)",
+      "tags": {
+        "novelty": {
+          "score": 27,
+          "date": "2026-04-16"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-curvature-saturation-radius-kretschmann-branch",
+      "name": "Curvature-Saturation Radius (Kretschmann Branch)",
+      "firstSeen": "2026-04-16",
+      "source": "Adaptive Geometry / ARP black-hole program",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-curvature-saturation-radius-kretschmann-branch",
+      "score": 86,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 19,
+        "validation": 18,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Derived minimal geometric core scale obtained by dimensional extraction from a Kretschmann-type curvature cap. The saturation radius is not a new primitive constant; it is determined entirely by the limiting curvature invariant and its dimensional weight. Under Planck normalization with order-one coupling constant c_K, the radius is Planck-scale. For vacuum Schwarzschild the Ricci scalar vanishes identically, so only a Kretschmann-type (or Weyl-type) cap can locate the core; scalar-curvature saturation does not apply in the vacuum case. The framework allows r_sat < ell_P, = ell_P, or > ell_P depending on whether K_* exceeds, equals, or falls below the Planck benchmark ell_P^{-4}.",
+      "assumptions": [
+        "The theory imposes a finite upper bound K_* on the Kretschmann invariant K = R_{abcd} R^{abcd}.",
+        "The saturation radius is defined by dimensional extraction: r_sat := K_*^{-1/4}, with [K_*] = m^{-4}.",
+        "For vacuum Schwarzschild, the Ricci scalar R = 0, so scalar-curvature saturation does not locate the core; only Kretschmann-type or Weyl-type caps are operative.",
+        "The dimensionless coupling c_K is positive and fixed by the specific regularization law of the theory.",
+        "Planck length ell_P = sqrt(hbar G / c^3) is used as a reference normalization scale, not as an absolute lower bound."
+      ],
+      "date": "2026-04-16",
+      "equationLatex": "r_{\\mathrm{sat}} := K_*^{-1/4}, \\qquad K_* = \\frac{c_K}{\\ell_P^4} \\;\\Longrightarrow\\; r_{\\mathrm{sat}} = \\frac{\\ell_P}{c_K^{1/4}}",
+      "tags": {
+        "novelty": {
+          "score": 26,
+          "date": "2026-04-16"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-schwarzschild-kretschmann-core-radius",
+      "name": "Schwarzschild Kretschmann Core Radius",
+      "firstSeen": "2026-04-16",
+      "source": "Adaptive Geometry / ARP black-hole program",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-schwarzschild-kretschmann-core-radius",
+      "score": 82,
+      "scores": {
+        "tractability": 19,
+        "plausibility": 19,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Object-dependent core radius for a Schwarzschild-type black hole under Kretschmann saturation. The classical Kretschmann invariant K_Schw(r) = 48 G^2 M^2 / (c^4 r^6) diverges as r -> 0. The saturation law K <= K_* replaces the singularity with a finite core whose radius is found by solving K_Schw(r_core) = K_*. This distinguishes the universal saturation scale K_*^{-1/4} from the mass-dependent physical core radius. For a Planck-mass black hole with c_K ~ O(1), r_core ~ ell_P, but for astrophysical masses r_core >> ell_P.",
+      "assumptions": [
+        "The classical Schwarzschild Kretschmann invariant K = 48 G^2 M^2 / (c^4 r^6) is used as the divergent quantity to be capped.",
+        "The theory enforces a finite upper bound K_* on K, replacing the r -> 0 singularity with a regularized core.",
+        "The core radius is defined as the solution to K_Schw(r_core) = K_*, giving r_core = (48 G^2 M^2 / (c^4 K_*))^{1/6}.",
+        "The interior geometry for r < r_core is assumed to remain regular (bounded curvature, no geodesic incompleteness).",
+        "The derivation is purely kinematic (curvature matching); the dynamical field equations that enforce the cap are specified by the full regularization law."
+      ],
+      "date": "2026-04-16",
+      "equationLatex": "r_{\\mathrm{core}}(M) = \\left(\\frac{48\\,G^2 M^2}{c^4\\,K_*}\\right)^{\\!1/6}",
+      "tags": {
+        "novelty": {
+          "score": 24,
+          "date": "2026-04-16"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-planck-normalized-kretschmann-core-radius",
+      "name": "Planck-Normalized Kretschmann Core Radius",
+      "firstSeen": "2026-04-16",
+      "source": "Adaptive Geometry / ARP black-hole program",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-planck-normalized-kretschmann-core-radius",
+      "score": 82,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 19,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Dimensionless form of the Schwarzschild Kretschmann core radius after Planck normalization. Setting K_* = c_K / ell_P^4, the core radius separates into a dimensionless geometric prefactor (48/c_K)^{1/6}, a mass ratio (M/m_P)^{1/3}, and the Planck length ell_P. This makes explicit that ell_P is a reference normalization, not the actual core scale: the true minimal radius is solution-dependent through (M/m_P)^{1/3}. For c_K ~ O(1) and M = m_P, r_core ~ ell_P; for M >> m_P, r_core >> ell_P. The framework permits r_core < ell_P if c_K >> 48, i.e., if the cap is set above the Planck-normalized benchmark.",
+      "assumptions": [
+        "Kretschmann cap is Planck-normalized: K_* = c_K / ell_P^4 with dimensionless c_K > 0.",
+        "Planck mass m_P = sqrt(hbar c / G) and Planck length ell_P = sqrt(hbar G / c^3) are used as reference scales.",
+        "The M^{1/3} mass dependence follows from the r^{-6} radial scaling of the Schwarzschild Kretschmann invariant.",
+        "Sub-Planck core radii (r_core < ell_P) are formally allowed when c_K >> 48; this is a theory-internal statement, not an operational localization claim.",
+        "The formula inherits all assumptions from the parent Schwarzschild Kretschmann Core Radius entry."
+      ],
+      "date": "2026-04-16",
+      "equationLatex": "r_{\\mathrm{core}}(M) = \\left(\\frac{48}{c_K}\\right)^{\\!1/6} \\!\\left(\\frac{M}{m_P}\\right)^{\\!1/3} \\ell_P",
+      "tags": {
+        "novelty": {
+          "score": 25,
+          "date": "2026-04-16"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-arp-kirchhoff-coupled-lyapunov-contraction-theorem",
+      "name": "ARP Kirchhoff-Coupled Lyapunov Contraction Theorem",
+      "firstSeen": "2026-04-18",
+      "source": "Adaptive Geometry / ARP Lyapunov program",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-arp-kirchhoff-coupled-lyapunov-contraction-theorem",
+      "score": 89,
+      "scores": {
+        "tractability": 20,
+        "plausibility": 19,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "supersedes": "eq-arp-lyapunov-stability",
+      "artifacts": {
+        "simulation": "tools/arp_kirchhoff_sim.py",
+        "data": "data/arp_kirchhoff_sim.csv",
+        "derivation": "submissions/arp_lyapunov_and_falsifiability.md",
+        "manimScript": "tools/_auto_scene_eq-arp-kirchhoff-coupled-lyapunov.py"
+      },
+      "animation": {
+        "status": "scripted",
+        "path": "tools/_auto_scene_eq-arp-kirchhoff-coupled-lyapunov.py"
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Proved Lyapunov contraction theorem for ARP conductance dynamics under Kirchhoff current coupling. Supersedes registry entry eq-arp-lyapunov-stability (score 66, placeholder template). In the frozen-current case, the quadratic Lyapunov function V decays at exact rate -2 mu_G. Under full Kirchhoff-coupled dynamics where currents I_ij depend on conductances through the network Laplacian, the decay rate degrades to -2(mu_G - kappa) where kappa is the Kirchhoff Lipschitz constant. Contraction holds whenever mu_G > kappa. Numerical certificate: predicted decay rate -0.0500, measured -0.05000625 (12-node random graph, seed 42, dt=0.01, 2000 steps). Reference: tools/arp_kirchhoff_sim.py, data/arp_kirchhoff_sim.csv, submissions/arp_lyapunov_and_falsifiability.md.",
+      "assumptions": [
+        "Conductance dynamics follow the standard ARP reinforce-decay law: dG_ij/dt = alpha_G |I_ij| - mu_G G_ij.",
+        "The Lyapunov function is V = (1/(2 alpha_G)) sum (G_ij - G*_ij)^2 with G*_ij = (alpha_G / mu_G)|I_ij| the frozen-current equilibrium.",
+        "In the frozen-current regime, currents I_ij are held constant; the decay dV/dt = -2 mu_G V is exact.",
+        "Under Kirchhoff coupling, currents satisfy I = L(G) s for a Kirchhoff Laplacian L depending on G and source vector s.",
+        "The Kirchhoff Lipschitz constant kappa := sup_{delta G} ||abs(I(G+delta_G,s)) - abs(I(G,s))|| / ||delta_G|| is finite for bounded networks.",
+        "Contraction requires mu_G > kappa; when violated, the Lyapunov bound becomes non-negative and stability is not guaranteed by this certificate."
+      ],
+      "date": "2026-04-18",
+      "equationLatex": "V = \\frac{1}{2\\alpha_G}\\sum_{ij}(G_{ij}-G^\\star_{ij})^2,\\quad \\dot{V} = -2\\mu_G V \\;\\text{(frozen-current)};\\quad \\dot{V} \\le -2(\\mu_G - \\kappa)\\,V \\;\\text{(Kirchhoff-coupled)}",
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-04-18"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-kirchhoff-lipschitz-sufficient-condition-for-arp-contrac",
+      "name": "Kirchhoff-Lipschitz Sufficient Condition for ARP Contraction",
+      "firstSeen": "2026-04-18",
+      "source": "Adaptive Geometry / ARP Lyapunov program",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-kirchhoff-lipschitz-sufficient-condition-for-arp-contrac",
+      "score": 84,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 19,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "First operationally measurable stability bound in the TopEquations registry. Every existing ARP variant (#1 BZ conductance, #2 entropy-gated, #11 Phase dynamics, #22 ThreeForceConductance, #31 Entropy-Gated 4-Pillar, #44 Adaptive Harmonic) asserts stability without a checkable inequality. This entry provides the missing falsifier: measure the Kirchhoff Lipschitz constant kappa from the network's current-response function, compare to the decay rate mu_G. If mu_G > kappa, the quadratic Lyapunov contraction theorem holds. If not, stability is not guaranteed by this certificate. The bound is non-trivial: a 12-node random graph (seed 42, alpha_G=0.5, mu_G=0.025) yields kappa ~ 1.01 >> mu_G, so the contraction certificate fails and a tighter or structure-aware bound is required. This bridges ARP adaptive dynamics to standard contraction-mapping theory and gives experimentalists a concrete number to measure. Reference: tools/measure_kappa.py, tools/arp_kirchhoff_sim.py, submissions/arp_lyapunov_and_falsifiability.md.",
+      "assumptions": [
+        "Currents are determined by Kirchhoff's law: I = L(G) s, where L is the conductance-weighted Laplacian and s is the source/drive vector.",
+        "The Lipschitz constant kappa is defined as the operator norm of the map G -> |I(G,s)| restricted to element-wise absolute values.",
+        "kappa is finite for any bounded, connected network with finite conductances and bounded source vector.",
+        "The condition mu_G > kappa is sufficient but not necessary for contraction; networks may be stable even when kappa >= mu_G if additional structure (e.g., symmetry, sparsity) is present.",
+        "The bound applies to the standard ARP reinforce-decay law dG_ij/dt = alpha_G |I_ij| - mu_G G_ij without entropy gating or phase lifting."
+      ],
+      "date": "2026-04-18",
+      "equationLatex": "\\mu_G > \\kappa, \\quad \\kappa := \\sup_{\\delta G} \\frac{\\lVert\\,|I(G+\\delta G, s)| - |I(G, s)|\\,\\rVert}{\\lVert \\delta G \\rVert}",
+      "tags": {
+        "novelty": {
+          "score": 27,
+          "date": "2026-04-18"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-kirchhoff-collapse-identity-falsifier",
+      "name": "Kirchhoff Collapse-Identity Falsifier",
+      "firstSeen": "2026-04-18",
+      "source": "Adaptive Geometry / ARP Lyapunov program",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/eq-kirchhoff-collapse-identity-falsifier",
+      "score": 78,
+      "scores": {
+        "tractability": 14,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Negative result documenting that the frozen-current equilibrium identity |I_ij| = (mu_G / alpha_G) G_ij does not hold as an asymptotic identity under full Kirchhoff-coupled ARP dynamics. Multiple registry entries implicitly use this proportionality when deriving equilibria or computing steady-state scores. In a 12-node random graph simulation (seed 42, alpha_G=0.5, mu_G=0.025, dt=0.01, 2000 steps), the normalized residual ||abs(I_ij) - (mu_G/alpha_G) G_ij|| / ||I|| saturates at 0.598 (mean of last 200 steps: 0.613) and never relaxes, confirming that the collapse identity is a modeling convenience that fails under honest current coupling. Reference: tools/arp_kirchhoff_sim.py, data/arp_kirchhoff_sim.csv, submissions/arp_lyapunov_and_falsifiability.md. This forces a PASS-WITH-ASSUMPTIONS qualification on entries that rely on this proportionality.",
+      "assumptions": [
+        "Dynamics follow standard ARP: dG_ij/dt = alpha_G |I_ij| - mu_G G_ij with Kirchhoff coupling I = L(G) s.",
+        "The collapse identity |I_ij| proportional to G_ij is tested as an asymptotic convergence claim, not a transient approximation.",
+        "The 12-node random graph test uses fixed external source s; results may differ for time-varying or stochastic drives.",
+        "The residual metric is the relative Frobenius norm of the discrepancy divided by the current norm.",
+        "This is a negative result: it documents a failure condition, not a new mechanism."
+      ],
+      "date": "2026-04-18",
+      "equationLatex": "\\frac{\\lVert\\,|I_{ij}| - (\\mu_G/\\alpha_G)\\,G_{ij}\\,\\rVert}{\\lVert I \\rVert} \\not\\to 0 \\quad \\text{under honest Kirchhoff dynamics}",
+      "tags": {
+        "novelty": {
+          "score": 27,
+          "date": "2026-04-18"
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-extended-riemann-hypothesis",
+      "name": "Extended Riemann Hypothesis",
+      "firstSeen": "2026-12-15",
+      "date": "2026-12-15",
+      "source": "Bernhard Riemann (classical hypothesis); extended number-field formulation; OpenAI December 2026 proof claim",
+      "submitter": "RDM3DC (external reference intake)",
+      "repoUrl": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+      "score": 91,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 19,
+        "artifactCompleteness": 4
+      },
+      "units": "TBD",
+      "theory": "FORMALLY-VERIFIED-REPORTED",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Extended Riemann hypothesis for Dedekind zeta functions. Independent formal verification reported by MIT and Waterloo; broader mathematical review pending. Not an original TopEquations result.",
+      "assumptions": [
+        "K a number field; zeros in open critical strip."
+      ],
+      "equationLatex": "\\zeta_K(s)=0,\\quad 0<\\Re s<1\\implies\\Re s=\\tfrac12",
+      "evidence": [
+        "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+        "https://github.com/openai/math/blob/main/CONTENTS.md",
+        "https://github.com/openai/math/blob/main/lean/docs/384.md",
+        "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean (inspected blob 0b5f25aea7dcdb6d6c84d5cec89698d67df3bf2e)",
+        "https://klein.mit.edu/~drew/erh/",
+        "https://math.uwaterloo.ca/~mrubinst/openai_erh/"
+      ],
+      "tags": {
+        "novelty": {
+          "score": 30,
+          "date": "2026-12-15"
+        },
+        "manualReview": {
+          "date": "2026-12-15",
+          "method": "manual-category-review",
+          "note": "Subjective manual category assessment; 91/100. Novelty refers to claimed proof contribution, not historical conjecture. Independent formal verification reported, broader review pending.",
+          "reviewer": "ChatGPT",
+          "significanceScore": 100,
+          "proofStatus": "independently-verified",
+          "verificationReceipts": [
+            "https://klein.mit.edu/~drew/erh/",
+            "https://math.uwaterloo.ca/~mrubinst/openai_erh/"
+          ],
+          "limitations": [
+            "Independent formal verification reports reviewed, not locally reproduced. MIT pins openai/math 0a7d702ba75d, Lean 4.34.1, Mathlib d13f23b7.",
+            "Formal challenge statements inspected previously; full manuscript and every proof dependency not independently read by TopEquations. Peer review and Clay recognition not established."
+          ],
+          "score": 91,
+          "manual_score": 91,
+          "scores": {
+            "tractability": 18,
+            "plausibility": 20,
+            "validation": 19,
+            "artifactCompleteness": 4
+          },
+          "novelty": 30
+        }
+      },
+      "highlightTier": "",
+      "isGold": false
+    },
+    {
+      "id": "eq-matrix-adaptive-pi-jacobi-transport",
+      "name": "Matrix Adaptive Pi Jacobi Transport",
+      "firstSeen": "2026-12-06",
+      "date": "2026-12-14",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/TopEquations/blob/main/data/submissions.json",
+      "score": 78,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Normalized transverse Jacobi propagation; ordinary Jacobi equation expressed in Adaptive Pi notation. Not a new gravity law.",
+      "assumptions": [
+        "Parallel orthonormal transverse frames; positive propagation parameter s.",
+        "J(0)=0 and J'(0)=I; symmetric optical tidal operator.",
+        "No claim of certified caustic detection."
+      ],
+      "evidence": [
+        "Flat and diagonal constant-tidal analytic controls; rotated and varying-tidal numerical regression cases: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_pi_bridge.py",
+        "Dimensional check: R has inverse parameter squared; Pi is dimensionless.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "equationLatex": "(s\\boldsymbol{\\Pi}_a)''=-\\mathbf R_{\\mathrm{opt}}(s\\boldsymbol{\\Pi}_a),\\qquad \\boldsymbol{\\Pi}_a=\\pi J/s",
+      "tags": {
+        "novelty": {
+          "score": 25,
+          "date": "2026-12-06"
+        },
+        "manualReview": {
+          "traceability": 90,
+          "rigor": 92,
+          "assumptions": 90,
+          "presentation": 85,
+          "novelty_insight": 15,
+          "fruitfulness": 78,
+          "total": 77,
+          "method": "manual advisory review; standard identities receive low novelty; reported tests not independently executed"
+        }
+      },
+      "caveats": [
+        "Manual advisory score; not independent verification or certification."
+      ],
+      "highlightTier": "none",
+      "isGold": false
+    },
+    {
+      "id": "eq-adaptive-orientation-scale-shape-and-parity",
+      "name": "Adaptive Orientation Scale Shape and Parity",
+      "firstSeen": "2026-12-06",
+      "date": "2026-12-14",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/TopEquations/blob/main/data/submissions.json",
+      "score": 80,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Retains orientation that the Gram matrix alone discards; conventional right polar decomposition with determinant-normalized shape, not a novel matrix theorem.",
+      "assumptions": [
+        "Invertible matrix in orthonormal transverse frames.",
+        "Consistent oriented input and output frames for parity.",
+        "Positive definite square root; relative singularity guard is not a caustic certificate."
+      ],
+      "evidence": [
+        "Reconstruction, frame-change, reflection and singularity regression tests: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_symbol_extension.py",
+        "All factors dimensionless; determinant-one shape verified by definition.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "equationLatex": "\\boldsymbol{\\Pi}_a=\\pi\\rho_a\\mathbf O_a\\sqrt{\\boldsymbol{\\Sigma}_a},\\quad P_a=\\det\\mathbf O_a=\\operatorname{sgn}\\det\\boldsymbol{\\Pi}_a",
+      "tags": {
+        "novelty": {
+          "score": 27,
+          "date": "2026-12-06"
+        },
+        "manualReview": {
+          "traceability": 90,
+          "rigor": 93,
+          "assumptions": 90,
+          "presentation": 85,
+          "novelty_insight": 15,
+          "fruitfulness": 82,
+          "total": 78,
+          "method": "manual advisory review; standard identities receive low novelty; reported tests not independently executed"
+        }
+      },
+      "caveats": [
+        "Manual advisory score; not independent verification or certification."
+      ],
+      "highlightTier": "none",
+      "isGold": false
+    },
+    {
+      "id": "eq-adaptive-expansion-and-shear-rate",
+      "name": "Adaptive Expansion and Shear Rate",
+      "firstSeen": "2026-12-06",
+      "date": "2026-12-14",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/TopEquations/blob/main/data/submissions.json",
+      "score": 81,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Separates normalized expansion and symmetric shear from spin. Standard velocity-gradient identities; not a new physical law.",
+      "assumptions": [
+        "Differentiable invertible Pi in fixed or parallel orthonormal frames.",
+        "m is transverse dimension; prime uses a declared parameter.",
+        "Raw Jacobi expansion differs by 1/s."
+      ],
+      "evidence": [
+        "Isotropic expansion, shear-spin reconstruction and finite-difference log-scale checks: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_symbol_extension.py",
+        "Rate units are inverse propagation parameter.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "equationLatex": "L=\\boldsymbol{\\Pi}_a'\\boldsymbol{\\Pi}_a^{-1},\\quad H_a=\\frac{\\operatorname{tr}L}{m}=(\\log\\rho_a)',\\quad \\mathbf S_a=\\frac{L+L^T}{2}-H_a I",
+      "tags": {
+        "novelty": {
+          "score": 27,
+          "date": "2026-12-06"
+        },
+        "manualReview": {
+          "traceability": 90,
+          "rigor": 93,
+          "assumptions": 90,
+          "presentation": 85,
+          "novelty_insight": 15,
+          "fruitfulness": 84,
+          "total": 78,
+          "method": "manual advisory review; standard identities receive low novelty; reported tests not independently executed"
+        }
+      },
+      "caveats": [
+        "Manual advisory score; not independent verification or certification."
+      ],
+      "highlightTier": "none",
+      "isGold": false
+    },
+    {
+      "id": "eq-adaptive-memory-cost-recurrence",
+      "name": "Adaptive Memory Cost Recurrence",
+      "firstSeen": "2026-12-06",
+      "date": "2026-12-14",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/TopEquations/blob/main/data/submissions.json",
+      "score": 77,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Dynamic programming on a fixed midpoint partition tree chooses the smaller feasible serialized byte cost. It is an optimizer over declared candidates, not a codec or a claim of beating Zstandard.",
+      "assumptions": [
+        "Leaf feasibility is determined at the stated reconstruction tolerance.",
+        "Charge split metadata and all relevant serialized bytes; shared global costs require explicit accounting.",
+        "Deterministic callback and fixed binary midpoint tree."
+      ],
+      "evidence": [
+        "Split preference, overhead reversal and infeasible encoding regression tests: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_symbol_extension.py",
+        "Dimensional check: every cost term is in bytes.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "equationLatex": "\\mathcal C_a(I,\\epsilon)=\\min\\{B(I,\\epsilon),\\mathcal C_a(I_L,\\epsilon)+\\mathcal C_a(I_R,\\epsilon)+b_{\\mathrm{split}}\\}",
+      "tags": {
+        "novelty": {
+          "score": 21,
+          "date": "2026-12-06"
+        },
+        "manualReview": {
+          "traceability": 85,
+          "rigor": 90,
+          "assumptions": 90,
+          "presentation": 85,
+          "novelty_insight": 20,
+          "fruitfulness": 85,
+          "total": 77,
+          "method": "manual advisory review; standard identities receive low novelty; reported tests not independently executed"
+        }
+      },
+      "caveats": [
+        "Manual advisory score; not independent verification or certification."
+      ],
+      "highlightTier": "none",
+      "isGold": false
+    },
+    {
+      "id": "eq-adaptive-memory-uncertainty-hermite-bound",
+      "name": "Adaptive Memory Uncertainty Hermite Bound",
+      "firstSeen": "2026-12-06",
+      "date": "2026-12-14",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/TopEquations/blob/main/data/submissions.json",
+      "score": 75,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 18,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Classical cubic Hermite interpolation remainder used as a Curve Memory subdivision criterion. Not a newly discovered bound.",
+      "assumptions": [
+        "Exact endpoint values and first derivatives.",
+        "Uniform valid bound M4 on the fourth derivative norm across the interval.",
+        "Quantization, endpoint errors and floating point rounding require separate accounting."
+      ],
+      "evidence": [
+        "Quartic sharpness and factor-of-16 subdivision test: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_symbol_extension.py",
+        "Units: M4 times parameter width to the fourth power has the units of the interpolated quantity.",
+        "https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/docs/adaptive-symbol-registry-v1.md"
+      ],
+      "equationLatex": "\\mathcal U_a(I)=\\frac{M_4h^4}{384}",
+      "tags": {
+        "novelty": {
+          "score": 19,
+          "date": "2026-12-06"
+        },
+        "manualReview": {
+          "traceability": 85,
+          "rigor": 95,
+          "assumptions": 92,
+          "presentation": 85,
+          "novelty_insight": 10,
+          "fruitfulness": 80,
+          "total": 76,
+          "method": "manual advisory review; standard identities receive low novelty; reported tests not independently executed"
+        }
+      },
+      "caveats": [
+        "Manual advisory score; not independent verification or certification."
+      ],
+      "highlightTier": "none",
+      "isGold": false
+    },
+    {
+      "id": "eq-matrix-adaptive-pi-spatial-memory-metric",
+      "name": "Matrix Adaptive Pi Spatial Memory Metric",
+      "firstSeen": "2026-12-06",
+      "date": "2026-12-14",
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "submitter": "RDM3DC",
+      "repoUrl": "https://github.com/RDM3DC/TopEquations/blob/main/data/submissions.json",
+      "score": 74,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "animation": {
+        "status": "planned",
+        "path": ""
+      },
+      "image": {
+        "status": "planned",
+        "path": ""
+      },
+      "description": "Reduced ARP/Curve Memory/ACFN experiment: a smooth path-memory field modifies an explicitly declared material metric. Curvature is computed analytically; this is a modeling proposal, not reconstructed spacetime.",
+      "assumptions": [
+        "Two-dimensional nondimensional model; constant anisotropy a and smooth bounded u.",
+        "Metric is positive definite; not automatically a Jacobi or optical screen map.",
+        "Network energy comparisons do not include adaptation resource cost."
+      ],
+      "evidence": [
+        "Flat and anisotropic-flat controls, curvature finite differences, quadrature and conservation checks: https://github.com/RDM3DC/canonical-core/blob/0c58591195e0688cc6e4036ecde38a9543fffb83/code/test_adaptive_pi_field.py",
+        "The route-reversal counterexample is preserved; no general efficiency claim.",
+        "Dimensional check: curvature has inverse coordinate length squared if physical lengths are restored."
+      ],
+      "equationLatex": "g_a=e^{2u}\\operatorname{diag}(e^{2a},e^{-2a}),\\quad K=-e^{-2u}(e^{-2a}u_{xx}+e^{2a}u_{yy})",
+      "tags": {
+        "novelty": {
+          "score": 19,
+          "date": "2026-12-06"
+        },
+        "manualReview": {
+          "traceability": 85,
+          "rigor": 80,
+          "assumptions": 85,
+          "presentation": 85,
+          "novelty_insight": 35,
+          "fruitfulness": 78,
+          "total": 75,
+          "method": "manual advisory review; standard identities receive low novelty; reported tests not independently executed"
+        }
+      },
+      "caveats": [
+        "Manual advisory score; not independent verification or certification."
+      ],
+      "highlightTier": "none",
+      "isGold": false
     }
   ]
 }

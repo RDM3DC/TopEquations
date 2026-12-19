@@ -1,23 +1,23 @@
 {
-  "name": "Entropy-Gated Edge Recovery Score",
-  "equation": "E_{\\mathrm{edge}}(t)=\\frac{\\eta_{\\mathrm{tr}}(t)\\,f_{\\partial}(t)\\,f_{\\mathrm{top}}(t)}{1+\\rho_{\\mathrm{slip}}(t)}\\,\\exp\\!\\left[-\\gamma\\,|S(t)-S_{\\mathrm{eq}}|\\right]",
-  "description": "Entropy-gated recovery score for damaged adaptive topological transport. The score rises when transfer efficiency, boundary localization, and top-edge rerouting are all strong, is suppressed by slip density, and is further reduced when the system entropy deviates from its equilibrium recovery band. It is intended as a compact observable for comparing recovery quality across damage and ablation protocols.",
-  "source": "QWZ Recovery Dashboard",
-  "submitter": "RDM3DC",
+  "name": "History-Resolved Loop-Coherent Chern Self-Healing Law",
+  "equation": "\\theta_{R,e}^{+}=\\theta_{R,e}+\\operatorname{clip}\\!\\left(\\operatorname{wrap}\\!\\left(\\theta_{\\mathrm{raw},e}-\\theta_{R,e}\\right),-\\pi_a,+\\pi_a\\right),\\ \\Theta_p=\\sum_{e\\in\\partial p}\\sigma_{p,e}\\theta_{R,e},\\ \\Psi=\\frac{1}{N_p}\\sum_{p=1}^{N_p}\\cos\\!\\left(\\Theta_p/\\pi_a\\right),\\ \\frac{d g_e}{dt}=\\alpha_G(S)\\!\\left(1+\\kappa_\\Psi\\Psi\\right)|J_e|e^{i\\theta_{R,e}}-\\mu_G(S)g_e-\\lambda_s g_e\\sin^2\\!\\left(\\theta_{R,e}/(2\\pi_a)\\right)+\\chi C_{\\mathrm{loc}} g_e",
+  "description": "Lineage-preserving synthesis of the history-resolved adaptive-ruler phase update, the plaquette-coherence order parameter, and the adaptive Chern self-healing conductance law. It promotes loop coherence from a passive observable to a bounded gain gate on the existing self-healing dynamics, so reinforcement is strongest when current flow, branch-resolved phase memory, and plaquette holonomy agree. The law unifies branch memory, loop locking, and local Chern feedback in one update, recovers the parent self-healing law when kappa_Psi=0, and recovers a loop-aware phase-memory ARP/EGATL law when chi=0 and C_loc=0.",
+  "source": "derived: History-Resolved Phase with Adaptive Ruler + Topological Coherence Order Parameter + Adaptive Chern Self-Healing Conductance Law",
+  "submitter": "Science Banksy",
   "units": "OK",
   "theory": "PASS-WITH-ASSUMPTIONS",
   "assumptions": [
-    "Transfer efficiency eta_tr(t), boundary fraction f_partial(t), top-edge fraction f_top(t), slip density rho_slip(t), and entropy S(t) are measured over a common time window.",
-    "Effective recovery requires simultaneous transport restoration and edge rerouting after damage.",
-    "Slip density degrades recovery quality by disrupting coherent edge-guided transport.",
-    "Entropy deviation |S(t)-S_eq| acts as a penalty for operating away from the recovery-favorable regime.",
-    "The coefficient gamma is a positive sensitivity constant controlling how strongly entropy mismatch suppresses the recovery score."
+    "The ARP / adaptive-pi_a framework and units from the parent TopEquations lineage are inherited without changing the base conductance state variables.",
+    "Plaquette structure and orientation signs sigma_{p,e} are well-defined on a fixed lattice so Theta_p is computed consistently over the monitored loop family.",
+    "Psi is evaluated over a fixed plaquette set with slowly varying topology and pi_a > 0 throughout the run.",
+    "kappa_Psi >= 0 is chosen so the loop-coherence gate 1 + kappa_Psi Psi remains bounded and nonnegative on the regimes of interest.",
+    "chi >= 0 and the inherited rates alpha_G(S), mu_G(S), and lambda_s retain the same meaning and units as in the parent history-resolved self-healing law."
   ],
   "evidence": [
-    "Built from observables already tracked in the recovery dashboards, including transfer efficiency, boundary fraction, top-edge fraction, slip density, and entropy.",
-    "Reduces to a purely transport-edge score when S(t)=S_eq, isolating the entropy gate as the added mechanism.",
-    "Drops when slip density rises even if edge localization remains high, matching the qualitative loss of useful recovery.",
-    "Penalizes over-driven or off-band states where transport may persist but entropy indicates the lattice is outside the stable healing regime.",
-    "Falsifiable by comparing runs with similar edge rerouting but different entropy trajectories and testing whether the lower-entropy-mismatch runs yield better sustained recovery."
+    "Builds directly on History-Resolved Phase with Adaptive Ruler, Topological Coherence Order Parameter (ARP Locking), and Adaptive Chern Self-Healing Conductance Law: Eq. (1) is the parent branch-safe state update, Eq. (2) is the plaquette-coherence observable, and Eq. (3) inserts that observable as a bounded gate on the inherited self-healing conductance law.",
+    "Recovers the existing Chern self-healing conductance law exactly when kappa_Psi = 0.",
+    "Recovers a loop-aware phase-memory ARP/EGATL conductance law when chi = 0 and C_loc = 0, while preserving the adaptive-ruler suppression backbone.",
+    "Dimension check: Psi, kappa_Psi, theta_{R,e}/pi_a, and C_loc are dimensionless, so alpha_G(S)(1+kappa_Psi Psi)|J_e|, mu_G(S)g_e, lambda_s g_e sin^2(theta_{R,e}/2pi_a), and chi C_loc g_e all retain conductance-per-time units.",
+    "Executable validation target: on matched damage/recovery runs, higher-Psi trajectories should correlate with stronger boundary fraction, transfer efficiency, and post-damage healing stability at fixed chi and comparable injury protocol."
   ]
 }
