@@ -214,7 +214,8 @@ def test_site_build_smoke_and_leaderboard_consistency(tmp_path: Path) -> None:
     assert [entry["id"] for entry in published_leaderboard["entries"]] == ["eq-high", "eq-threshold"]
     assert leaderboard_html.count("<section class='card'") == 2
     assert "Machine-Readable Access" in leaderboard_html
-    assert "./data/leaderboard.json" in leaderboard_html
+    assert "./data/registry.json" in leaderboard_html
+    assert "data/leaderboard.json" in leaderboard_html
     assert "<table class='tbl'>" in leaderboard_html
     assert "High Score Equation" in leaderboard_html
     assert "Threshold Equation" in leaderboard_html
