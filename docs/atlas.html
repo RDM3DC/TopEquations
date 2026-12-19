@@ -60,11 +60,22 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 .buttons12 button{margin:2px}
 @media(max-width:760px){.wrap12{grid-template-columns:100%}}
 .research8 table{width:100%;border-collapse:collapse}.research8 td,.research8 th{padding:8px;border-bottom:1px solid #34475b;text-align:right}.research8 td:first-child,.research8 th:first-child{text-align:left}
+#goalDetail15 div{border-top:1px solid #39506a;padding-top:10px}#goalDetail15 small{display:block}#goalDetail15 button{text-align:left}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
-<p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<p><a href="#goals15">Research goals</a> · <a href="#board">Mathematical rankings</a></p>
+<details open id="goals15" class="research8">
+<summary>Goal leaderboard · 12 ambitions and 22 connections</summary>
+<p>Choose a goal to see its next test, related mathematics and links to other projects. Priority follows our current interests. The number on the right counts visible connections. Neither measure estimates the chance of success.</p>
+<div class="hypControls">
+<select id="order15" aria-label="Rank goals"><option>Research priority</option><option>Most connections</option></select>
+<select id="type15" aria-label="Filter connections"><option>All connections</option><option>Shared tests</option><option>Shared tools</option><option>Hypotheses</option></select>
+</div>
+<p>Tests and tools are proposed work. Hypotheses are speculative. Evidence for one goal does not establish another.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px"><section id="goalList15"></section><article id="goalDetail15" aria-live="polite"></article></div>
+</details>
 <details open class="research8">
 <summary>Pressure-release Lab · What did Hg1223 retain?</summary>
 <p>Five experiments from one study. Each compares a transition onset under pressure on cooling with the onset after release to ambient pressure. Experiments 1 and 2 reused sample S1. These are not five independent replications.</p>
@@ -1725,5 +1736,95 @@ function launch14(){
   update()
 }
 if(typeof window!=='undefined')launch14()
+// Goal, evidence, proposed test, relevant Atlas entries. Order is editorial.
+const goals15=[
+ ['Room-temperature superconductivity (RTS)','Benchmark','Demonstrate zero resistance and magnetic screening at 300 K at ambient pressure with independent replication. First, predict the retained onset of an unseen sample before opening its measurements.',['Mean absolute error','Variance']],
+ ['Antigravity','Speculative','Define a falsifiable change in gravitational acceleration. First, test a blinded analysis on simulated null signals with magnetic, thermal, vibration and drift artifacts. Levitation alone cannot establish gravity control.',['Gradient','Covariance']],
+ ['Gravity2 · predictive gravity','Research','Freeze a gravity model and compare held-out galaxy rotation curves with conventional baselines using the same data and fitting budget.',['Laplacian','Least squares fit']],
+ ['Gravity mapping with RTK','Research','Predict the gravity change from two surveyed terrain surfaces, then compare with independent gravimeter observations and environmental corrections. RTK supplies terrain geometry.',['Gradient','Directional grade']],
+ ['Preserve high-temperature phases','Benchmark','Predict how much transition temperature is retained after pressure release. Test on independent samples with matched storage and measurement schedules.',['Mean absolute error','Covariance']],
+ ['Matrix Adaptive Pi · distinct prediction','Simulation','Find an observable that separates the matrix model from a matched nonlinear coordinate model. Current controls reproduce the tested dynamics.',['Matrix','Trace','Eigenvalue']],
+ ['Geometric memory','Simulation','Predict the response to a new sequence of closed loops and compare against ordinary relaxation with equal state dimension.',['Arc length','Fixed point']],
+ ['Adaptive network geometry','Simulation','Predict route selection on a new topology before simulation. Compare against fixed weights and conventional reinforcement.',['Graph path','Graph Laplacian']],
+ ['Automated theorem discovery','Prototype','Produce a conjecture, search for counterexamples, check prior literature and verify a surviving proof independently.',['Simple graph','Graph path']],
+ ['Compact AI memory','Research','Beat a fixed storage baseline on unseen tasks while holding retrieval accuracy and latency within prespecified limits.',['Matrix','Norm']],
+ ['AdaptiveCAD · geometry compression','Research','Compare reconstruction error, file size and access speed on unseen parts against standard representations.',['Arc length','Norm']],
+ ['Fusion plasma stability','Research','Predict instability onset on unseen discharge records at a fixed false alarm rate and warning time. A viewer alone cannot validate prediction.',['Eigenvalue','Variance']]
+]
+// Links are undirected research questions, never evidence transfer.
+const links15=[
+ [0,4,'Test','Does pressure-release retention predict a higher ambient transition on an independent sample?'],
+ [0,1,'Hypothesis','Can a levitation signal be fully explained by magnetic forces? No established link to gravity control.'],
+ [0,11,'Tool','Compare conductor requirements for magnet systems. Fusion does not require room-temperature superconductivity.'],
+ [0,8,'Tool','Search for constraints on material models and check them on unseen compounds.'],
+ [1,2,'Hypothesis','Does a specified gravity model predict any controllable change beyond ordinary source mass?'],
+ [1,3,'Test','Use known terrain changes as a positive control for gravity measurements and test false positives on null data.'],
+ [1,5,'Hypothesis','A matrix state would need a measurable coupling to gravity before it could support this goal.'],
+ [2,3,'Test','Generate a common terrain prediction for Newtonian gravity and Gravity2 before comparing field readings.'],
+ [2,5,'Hypothesis','Test whether matrix memory changes an observable after matching the conventional model.'],
+ [2,7,'Hypothesis','Check if a routing analogy predicts a physical observable. Graph curvature alone supplies none.'],
+ [3,10,'Tool','Measure the change in predicted terrain gravity after compressing the surface.'],
+ [4,6,'Hypothesis','Test a memory law against ordinary decay on matched time series. No common mechanism is established.'],
+ [4,8,'Tool','Test candidate retention bounds on unseen pressure histories.'],
+ [5,6,'Test','Use equal-perimeter loops and directional probes to compare state dimensions.'],
+ [5,8,'Tool','Automate the search for equivalent coordinate representations.'],
+ [5,11,'Hypothesis','Compare matrix-state features against conventional plasma diagnostics on held-out shots.'],
+ [6,7,'Test','Measure whether route memory adds predictive value after controlling for exponential decay.'],
+ [6,9,'Tool','Compare decay and retrieval under reordered inputs.'],
+ [6,10,'Tool','Use closed-curve reconstruction to measure information lost by compression.'],
+ [7,8,'Test','Attempt a formal proof of the network reinforcement bound and test its assumptions.'],
+ [7,9,'Tool','Compare adaptive routing with fixed retrieval paths under a shared latency budget.'],
+ [9,10,'Tool','Benchmark bytes, random access and reconstruction fidelity on the same encoded geometry.']
+]
+function neighbors15(id,filter=0){
+  return links15.filter(([a,b,t])=>(a===id||b===id)&&(!filter||t===['','Test','Tool','Hypothesis'][filter]))
+    .map(([a,b,t,why])=>[a===id?b:a,t,why])
+}
+function launchGoals15(){
+  const get=id=>document.getElementById(id)
+  const board=get('goalList15'),detail=get('goalDetail15'),order=get('order15'),type=get('type15')
+  let selected=0
+  function update(){
+    const list=goals15.map(([name],id)=>({id,name,count:neighbors15(id,type.selectedIndex).length}))
+    if(order.selectedIndex)list.sort((a,b)=>b.count-a.count||a.id-b.id)
+    board.replaceChildren()
+    list.forEach(({id,name,count},index)=>{
+      const btn=add(board,'button','')
+      add(btn,'i','#'+(1+(order.selectedIndex?list.findIndex(r=>r.count===count):index)))
+      add(btn,'span',name)
+      add(btn,'b',count)
+      btn.setAttribute('aria-pressed',selected===id)
+      btn.onclick=()=>choose(id)
+    })
+    detail.replaceChildren()
+    const [name,stage,task,topics]=goals15[selected]
+    add(detail,'small',stage+' · open goal')
+    add(detail,'h2',name)
+    add(detail,'p',task)
+    for(const topic of topics)add(detail,'button','Math · '+topic).onclick=()=>{
+      field.value=query.value=''
+      kind.value='All'
+      render(topic)
+      panel.scrollIntoView({block:'start'})
+    }
+    const adjacent=neighbors15(selected,type.selectedIndex)
+    add(detail,'h3','Connections · '+adjacent.length)
+    if(!adjacent.length)add(detail,'p','No links of this type. Select All connections.')
+    for(const [id,t,why] of adjacent){
+      const block=add(detail,'div','')
+      add(block,'small',t)
+      add(block,'button',goals15[id][0]+' ↗').onclick=()=>choose(id)
+      add(block,'p',why)
+    }
+  }
+  function choose(id){
+    selected=id
+    update()
+    detail.scrollIntoView({block:'start'})
+  }
+  order.onchange=type.onchange=update
+  update()
+}
+if(typeof window!=='undefined')launchGoals15()
 </script>
 </html>
