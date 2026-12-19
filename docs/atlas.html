@@ -53,11 +53,55 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 #productGraph{width:min(100%,300px);height:auto;margin:auto}
 #productNote{flex:1 1 280px;min-width:0;overflow-wrap:anywhere}
 #trace8{display:block;width:min(100%,740px);background:#091622;border-radius:10px}
+
+.wrap12{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
+.wrap12 progress{width:100%;accent-color:#7ce3ca}
+.wrap12 label{max-width:100%;gap:10px}.wrap12 input{min-width:0}
+.buttons12 button{margin:2px}
+@media(max-width:760px){.wrap12{grid-template-columns:100%}}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details open class="research8">
+<summary>Network Lab · How long does a route survive?</summary>
+<p>One unit of signal travels from S to T along 924 possible paths. Every route takes twelve steps, moving right or down. Used edges get easier to traverse. Stop the drive, then send one probe without reinforcing the network.</p>
+<div class="buttons12"><button id="drive12">Drive</button> <button id="pause12">Rest 20 rounds</button> <button id="sym12">Exact symmetry</button> <button id="flip12">Reflect seed</button> <button id="next12">New seed</button></div>
+<div class="wrap12">
+<div>
+<canvas id="net12" width="580" height="580" style="width:100%;background:#091622;border-radius:12px" aria-label="Seven by seven signal network from upper left to lower right. Line thickness shows probe flow."></canvas>
+<p id="key12"></p>
+</div>
+<div>
+<label>Routing bias β <input id="bias12" type="range" min="0" max="8" step=".25" value="4"></label>
+<label>Retention r <input id="retain12" type="range" min=".5" max="1" step=".01" value=".85"></label>
+<label>Driven rounds <input id="steps12" type="range" min="0" max="160" value="80"></label>
+<label>Idle rounds <input id="idle12" type="range" min="0" max="100" value="0"></label>
+<label>Seed <input id="noise12" type="range" min="0" max="100" value="42"></label>
+<p id="params12"></p>
+<p id="peak12" aria-live="polite"></p>
+<div id="shares12"></div>
+<p id="retained12"></p>
+<select id="layer12" aria-label="Network view"><option>Probe flow</option><option>Stored memory</option><option>Angle defects ↘</option><option>Angle defects ↙</option></select>
+<p id="defects12"></p>
+</div></div>
+<details><summary>How to read the controls</summary>
+<p>Each bar shows the most probable individual route in that condition. Frozen holds initial edge memories fixed. One-way memory learns from the same frozen traffic each round. Feedback recomputes traffic after each update. Both learning models decay during rest. The final probe reads the network without changing it.</p>
+<p>Seed 0 starts every edge at zero and preserves reflection and reversal symmetry by averaging equivalent edges after each update. Other seeds start each edge between 0 and 0.01. A mirror swaps grid axes. Even unbiased traffic uses some edges more often because more routes pass through them.</p>
+<p>For a reproducible comparison, try Drive, then Rest 20 rounds. At β = 4, r = 0.85 and 80 driven rounds, seeds 1–100 selected 34 distinct winning routes. A fixed pair of endpoints supplies a direction. The model tests route selection under drive.</p>
+</details>
+<details><summary>Why reinforcement settles and memory fades</summary>
+<p>For edge memories m, each path P receives probability proportional to exp(β Σₑ∈P mₑ). Let F be the resulting vector of edge shares. During drive m′ = rm + (1 − r)F. During rest m′ = rm. Thus after j idle rounds the memory is exactly rʲ times the last driven state. For r &lt; 1 the probe eventually returns to uniform routing. For any finite rest with r positive, all route log weights scale by the same positive factor. Their mathematical ordering stays fixed even as their probabilities converge. The display groups weights within a relative tolerance of 10⁻¹² as ties. At r = 1 no learning occurs.</p>
+<p>For β &gt; 0 define L = log(Σₚ exp(β Σₑ∈P mₑ))/β. Its gradient is F and its Hessian is β times the covariance matrix of the path edge indicators, hence positive semidefinite. Set V = L − ‖m‖²/2. The supporting plane inequality for L gives</p>
+<p><b>V(m′) − V(m) ≥ (1 − r²) ‖F − m‖² / 2.</b></p>
+<p>The memory stays in a bounded box. Under constant drive and r &lt; 1 the squared residuals have finite sum, so F − m approaches zero. This permits multiple limiting routes and does not guarantee a single winning path. With β = 0, F is constant and the update is ordinary exponential smoothing.</p>
+</details>
+<details><summary>What curvature measures here</summary>
+<p>Assign length 1 − 0.18m to each edge. Because every route has twelve edges, the routing rule favors shorter paths in this metric. Split each square into two triangles using a diagonal whose squared length equals half the sum of the four squared sides. Use the cosine rule to sum incident angles at each of the 25 interior vertices. The defect is 360° minus that sum. RMS is the root mean square across these vertices.</p>
+<p>Uniform edge lengths give zero interior defect. Compare both diagonal choices to see how the inferred curvature depends on the triangulation. Diagonals are measurement aids only. The route model can be written entirely in edge weights, so the measured curvature supplies no independent gravitational prediction.</p>
+</details>
+</details>
 <details open class="research8">
 <summary>Feedback Lab · When does a small preference persist?</summary>
 <p>Two perpendicular paths share one unit of signal. A stronger path receives more signal, and the difference reinforces its direction for the next round. The paths can turn together as the stored geometry evolves.</p>
@@ -1297,5 +1341,166 @@ function launchFeedback11(){
   update()
 }
 if(typeof window!=='undefined')launchFeedback11()
+// Directed routing on a square mesh. Metric calculations use undirected lengths.
+function grid12(){
+  const edges=[],out=Array.from({length:49},()=>[]),routes=[]
+  for(let i=0;i<49;i++)for(const step of [1,7]){
+    if(step===1?i%7===6:i>=42)continue
+    out[i].push(edges.length)
+    edges.push([i,i+step])
+  }
+  function visit(i,path){
+    if(i===48)routes.push(path)
+    else for(const k of out[i])visit(edges[k][1],[...path,k])
+  }
+  visit(0,[])
+  const index=new Map(edges.map(([i,j],k)=>[i*49+j,k]))
+  const mirror=i=>7*(i%7)+Math.floor(i/7)
+  const reflection=edges.map(([i,j])=>index.get(mirror(i)*49+mirror(j)))
+  const reversal=edges.map(([i,j])=>index.get((48-j)*49+48-i))
+  return {edges,out,routes,index,reflection,reversal}
+}
+const mesh12=grid12()
+function seed12(seed){
+  let x=seed
+  return mesh12.edges.map(()=>{
+    x=(Math.imul(1664525,x)+1013904223)>>>0
+    return seed===0?0:.01*x/4294967296
+  })
+}
+function route12(m,beta){
+  // Backward partition sums followed by forward probability propagation.
+  const {edges,out,routes}=mesh12
+  const w=m.map(v=>Math.exp(beta*v)),z=Array(49).fill(0),mass=Array(49).fill(0),flow=Array(84).fill(0)
+  z[48]=1
+  for(let i=47;i>=0;i--)for(const k of out[i])z[i]+=w[k]*z[edges[k][1]]
+  mass[0]=1
+  for(let i=0;i<48;i++)for(const k of out[i]){
+    const j=edges[k][1]
+    flow[k]=mass[i]*w[k]*z[j]/z[i]
+    mass[j]+=flow[k]
+  }
+  let best=-1,path=null,ties=0
+  for(const candidate of routes){
+    let weight=1
+    for(const k of candidate)weight*=w[k]
+    if(weight>best*(1+1e-12)){best=weight;path=candidate;ties=1}
+    else if(Math.abs(weight-best)<=best*1e-12)ties++
+  }
+  return {flow,path,ties,share:best/z[0],arrival:mass[48],partition:z[0]}
+}
+function curvature12(m,flip=false){
+  const side=(i,j)=>1-.18*m[mesh12.index.get(Math.min(i,j)*49+Math.max(i,j))]
+  const angles=Array(49).fill(0)
+  function triangle(a,b,c,ab,bc,ca){
+    function angle(x,y,z){return Math.acos(Math.max(-1,Math.min(1,(x*x+y*y-z*z)/(2*x*y))))}
+    angles[a]+=angle(ab,ca,bc)
+    angles[b]+=angle(ab,bc,ca)
+    angles[c]+=angle(bc,ca,ab)
+  }
+  for(let i=0;i<42;i++)if(i%7!==6){
+    const [a,b,c,d]=flip?[i+1,i+8,i+7,i]:[i,i+1,i+8,i+7]
+    const ab=side(a,b),bc=side(b,c),cd=side(c,d),da=side(d,a)
+    const diag=Math.sqrt((ab*ab+bc*bc+cd*cd+da*da)/2)
+    triangle(a,b,c,ab,bc,diag)
+    triangle(a,c,d,diag,cd,da)
+  }
+  const interior=i=>i>=7&&i<42&&i%7!==0&&i%7!==6
+  const defect=angles.map((v,i)=>(interior(i)?2:1)*Math.PI-v)
+  const values=defect.map((v,i)=>interior(i)?v:0)
+  return {values,rms:Math.sqrt(values.reduce((sum,v)=>sum+v*v,0)/25),total:defect.reduce((a,b)=>a+b,0)}
+}
+function network12(beta,r,seed,rounds,idle,mirror=false){
+  const start=seed12(seed),initial=mirror?mesh12.reflection.map(k=>start[k]):start
+  const frozen=route12(initial,beta)
+  let m=initial.slice(),driven=frozen
+  for(let i=0;i<rounds;i++){
+    m=m.map((v,k)=>r*v+(1-r)*driven.flow[k])
+    if(seed===0){
+      // Preserve exact square symmetries against amplification of roundoff.
+      const {reflection:f,reversal:v}=mesh12
+      m=m.map((x,k)=>((x+m[f[k]])+(m[v[k]]+m[f[v[k]]]))/4)
+    }
+    driven=route12(m,beta)
+  }
+  const retained=r**idle
+  const rest=m.map(v=>v*retained)
+  const probe=idle?route12(rest,beta):driven
+  const open=initial.map((v,k)=>retained*(r**rounds*v+(1-r**rounds)*frozen.flow[k]))
+  return {m,rest,retained,frozen,driven,probe,oneWay:route12(open,beta),
+    curved:curvature12(rest),alternate:curvature12(rest,true),oneWayCurve:curvature12(open)}
+}
+function launchNetwork12(){
+  const el=id=>document.getElementById(id)
+  const inputs=['bias12','retain12','steps12','idle12','noise12'].map(el)
+  const layer=el('layer12')
+  let mirror=false
+  const pct=n=>(100*n).toFixed(3)+'%'
+  const deg=n=>(180*n/Math.PI).toFixed(3)+'°'
+  function refresh(){
+    const [beta,r,rounds,idle,seed]=inputs.map(x=>Number(x.value))
+    const data=network12(beta,r,seed,rounds,idle,mirror)
+    const {probe,curved,alternate}=data
+    const mode=layer.selectedIndex
+    el('params12').textContent='β '+beta+' · r '+r+' · '+rounds+' driven · '+idle+' idle · seed '+seed+(mirror?' reflected':'')
+    el('peak12').textContent='Strongest probe route · '+pct(probe.share)+(probe.ties>1?' · '+probe.ties+' tied':'')+' · uniform '+pct(1/924)
+    const bars=el('shares12')
+    bars.replaceChildren()
+    for(const [label,row] of [['Frozen',data.frozen],['One-way after rest',data.oneWay],['Feedback before rest',data.driven],['Feedback after rest',probe]]){
+      add(bars,'div',label+' · '+pct(row.share))
+      const bar=add(bars,'progress','')
+      bar.max=1
+      bar.value=row.share
+      bar.setAttribute('aria-label',label)
+    }
+    el('retained12').textContent='Memory multiplier after rest · '+pct(data.retained)
+    el('defects12').textContent='Interior RMS defect · ↘ '+deg(curved.rms)+' · ↙ '+deg(alternate.rms)+' · one-way ↘ '+deg(data.oneWayCurve.rms)
+    el('key12').textContent=mode>1?'Interior defects · orange positive, blue negative. Larger dots mean larger absolute angles.':mode===1?'Thicker teal edges hold more memory.':'Thickness shows edge flow. '+(probe.ties>1?'Tied routes share the lead.':'Gold marks the most probable complete route.')
+    const ctx=el('net12').getContext('2d')
+    if(!ctx)return
+    const loc=i=>[44+82*(i%7),44+82*Math.floor(i/7)]
+    ctx.clearRect(0,0,580,580)
+    ctx.lineCap='round'
+    function line(i,j,color,width){
+      ctx.strokeStyle=color
+      ctx.lineWidth=width
+      ctx.beginPath()
+      ctx.moveTo(...loc(i));ctx.lineTo(...loc(j));ctx.stroke()
+    }
+    if(mode>1)for(let i=0;i<42;i++)if(i%7!==6)line(i+(mode===3?1:0),i+(mode===3?7:8),'#28394d',1)
+    mesh12.edges.forEach(([i,j],k)=>{
+      const amount=mode===1?data.rest[k]:probe.flow[k]
+      const best=mode===0&&probe.ties===1&&probe.path.includes(k)
+      line(i,j,mode>1?'#445572':best?'#ffbf66':amount<.001?'#314357':'#62d9be',mode>1?2:2+13*Math.sqrt(amount))
+    })
+    for(let i=0;i<49;i++){
+      const [x,y]=loc(i),d=(mode===3?alternate:curved).values[i]
+      const endpoint=i===0||i===48
+      ctx.fillStyle=endpoint?'#ffffff':mode<2||Math.abs(d)<1e-9?'#9cafc6':d>0?'#ffa560':'#77b7ff'
+      ctx.beginPath()
+      ctx.arc(x,y,endpoint?19:mode<2?5:4+Math.min(23,42*Math.abs(d)),0,Math.PI*2)
+      ctx.fill()
+      if(endpoint){
+        ctx.fillStyle='#091622';ctx.font='bold 23px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+        ctx.fillText(i?'T':'S',x,y)
+      }
+    }
+  }
+  function preset(seed,idle){
+    mirror=false
+    inputs.forEach((x,i)=>x.value=[4,.85,80,idle,seed][i])
+    layer.selectedIndex=0
+    refresh()
+  }
+  el('drive12').onclick=()=>preset(42,0)
+  el('pause12').onclick=()=>{inputs[3].value=20;refresh()}
+  el('sym12').onclick=()=>preset(0,0)
+  el('flip12').onclick=()=>{mirror=!mirror;refresh()}
+  el('next12').onclick=()=>{inputs[4].value=Number(inputs[4].value)%100+1;refresh()}
+  inputs.forEach(e=>e.oninput=refresh)
+  layer.onchange=refresh
+  refresh()
+}
+if(typeof window!=='undefined')launchNetwork12()
 </script>
 </html>
