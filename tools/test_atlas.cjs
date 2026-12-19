@@ -287,6 +287,40 @@ assert(controls.get('rank9').textContent.startsWith('One'))
 controls.get('reset9').onclick()
 assert(controls.get('rank9').textContent.startsWith('Exactly'))
 
+let maxErr10=0, checked10=0
+for(let a=0;a<=30;a++)for(let b=0;b<=30;b++)for(let angle=0;angle<=360;angle++){
+  const p=a/20,q=b/20,t=((a+3*b+angle)%31)/20
+  const z=trial10(p,q,angle,t)
+  maxErr10=Math.max(maxErr10,z.error)
+  assert(Math.abs(z.ab.height-z.ba.height)<1e-12)
+  assert(Math.abs(Math.hypot(...z.gaps)-Math.sinh(t)*z.chord)<1e-12)
+  for(const w of [z.ab,z.ba]){
+    const [i,j,k]=w.h
+    assert(i>0&&Math.abs(i*k-j*j-1)<1e-11)
+  }
+  if(!a||!b||angle%180===0)assert(z.chord<1e-12)
+  else assert(z.chord>1e-12)
+  checked10++
+}
+assert(maxErr10<1e-12)
+for(let a=0;a<=30;a++)for(let t=0;t<=30;t++)for(const angle of [0,30,60,90,120,150,180,270]){
+  const z=linear10(a/20,angle,t/20)
+  assert(Math.abs(z.actual-z.fitted*(1+Math.cos(angle*Math.PI/180)))<1e-12)
+}
+assert(linear10(1,180,.5).fitted>.6)
+assert(Math.abs(trial10(1,1,90,.5).gaps[0]+.3325781410866768)<1e-12)
+console.log('Matrix trials',checked10,'max discrepancy',maxErr10)
+document.getElementById('map10').getContext=()=>canvasContext
+for(const [id,value] of Object.entries({strengthA10:1,strengthB10:1,direction10:90,probe10:.5}))document.getElementById(id).value=value
+launchMatrix10()
+for(const id of ['parallel10','reverse10','cross10']){
+  controls.get(id).onclick()
+  assert.equal(controls.get('verdict10').textContent.includes('same state'),id!=='cross10')
+}
+controls.get('probe10').value=0
+controls.get('probe10').oninput()
+assert(controls.get('verdict10').textContent.includes('Turn up'))
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)
