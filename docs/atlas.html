@@ -59,6 +59,35 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
 <details class="research8" open>
+<summary>Matrix memory · Can we tell which pulse came first?</summary>
+<p>Start at the identity matrix. Apply A then B, or B then A. A points along the horizontal axis. The angle controls B in the two-coordinate plot. The principal axis of its matrix turns by half this angle.</p>
+<label>Strength A <input type="range" min="0" max="1.5" step="0.05" value="1" id="strengthA10"></label>
+<label>Strength B <input type="range" min="0" max="1.5" step="0.05" value="1" id="strengthB10"></label>
+<label>Direction <input type="range" min="0" max="360" step="1" value="90" id="direction10"></label>
+<label>Probe strength <input type="range" min="0" max="1.5" step="0.05" value="0.5" id="probe10"></label>
+<p id="params10"></p>
+<button id="parallel10">Parallel</button> <button id="cross10">Quarter turn</button> <button id="reverse10">Opposite</button>
+<canvas id="map10" width="720" height="400" style="display:block;width:min(100%,720px);margin:14px auto;background:#091622" aria-label="Teal AB and orange BA state vectors on an equal half-trace circle"></canvas>
+<p id="verdict10" aria-live="polite"></p>
+<p id="same10"></p><b id="distance10"></b>
+<p id="probeRead10"></p><p id="match10"></p>
+<p>Each probe starts from a fresh copy of the final state. The circle marks equal half-trace in the projected x,y plane. The plot rescales automatically. State distance uses the hyperbolic metric with f = 1.</p>
+<details open><summary>Can a fixed linear filter mimic the order gap?</summary>
+<p>Separate control with both strengths set to A. Fit a vector filter z′ = ρz + kn and linear probe readout to the 90° gap. Then change the angle. Compare the length of the two-probe difference vector.</p>
+<b id="linearResult10"></b>
+<p>For this filter the order gap is a constant times ‖n₂ − n₁‖. Direct multiplication for equal pulses gives an extra factor (1 + cos θ) in the matrix gap after calibration. Try Opposite. At positive A and probe strength the filter predicts a gap where the matrix has none. The nonlinear two-coordinate control still matches.</p></details>
+<details><summary>Why the first reading hides order</summary>
+<p>Use symmetric positive definite H of determinant one. Write H = [[h+x,y],[y,h−x]], so h = √(1+x²+y²). Each pulse sends H to S H Sᵀ with S = cosh(t/2)I + sinh(t/2)[[cos θ,sin θ],[sin θ,−cos θ]]. This discrete experiment uses the <a href="https://github.com/RDM3DC/Groks-Matrix-PI_a">QG08 state coordinates</a> and introduces its own pulse rule.</p>
+<p>For unit direction n and vector z = (x,y), direct multiplication gives h′ = h cosh t + (n·z) sinh t and z′ = z + [(cosh t − 1)(n·z) + h sinh t]n. Reconstruct h from z before every step. This ordinary two-number update exactly reproduces the matrix for any pulse sequence.</p>
+<p>Starting from identity, either order has h = cosh A cosh B + cos θ sinh A sinh B. Equal h and determinant imply equal eigenvalues. Each additional probe reads one projection of the difference, scaled by sinh of its strength. At equal h the hyperbolic separation is 2 asinh(‖Δz‖/2).</p>
+</details>
+<details><summary>Can one continuous memory coordinate suffice?</summary>
+<p>Consider a separate family with one fixed positive pulse strength A and every possible first direction. Allow a later choice of either axis probe at strength t &gt; 0. A continuous scalar encoder takes equal values at some opposite directions because the difference changes sign over a half-turn. With only that scalar retained, a deterministic decoder gives the same answer for both histories for each probe.</p>
+<p>Opposite vectors differ by 2 sinh(A) in length of their difference. At least one axis sees a component of magnitude ≥ 2 sinh(A)/√2. Hence at least one prediction misses by ≥ sinh(A) sinh(t)/√2. Two continuous real coordinates suffice exactly.</p>
+<b id="floor10"></b>
+<p>This lower bound concerns all possible directions, not the displayed two orders. It assumes no stored history outside the scalar. It does not exclude encoding a finite menu with one number. The experiment gives no distinct gravitational prediction.</p>
+</details></details>
+<details class="research8" open>
 <summary>Memory Lab · Can one number remember the walk?</summary>
 <p>Both triangles have perimeter 1, turn through 360° and return to their starting position and heading. Each corner supplies a pulse equal to its exterior turn divided by 180°. The clock advances once per corner regardless of side length.</p>
 <canvas id="plot9" width="680" height="275" style="width:min(680px,100%);background:#0c1522" aria-label="Two closed triangle walks with the starting vertices marked"></canvas>
@@ -1065,5 +1094,91 @@ function launchDimension(){
 }
 if(typeof window!=='undefined')launchDimension()
 if(typeof window!=='undefined')launchResearch()
+// Equal strengths. Calibrate the order difference at a right angle.
+function linear10(p,angle,t){
+  const theta=angle*Math.PI/180
+  const factor=Math.sinh(t)*Math.sinh(p)*(Math.cosh(p)-1)
+  const fitted=2*Math.abs(Math.sin(theta/2))*factor
+  return {fitted,actual:Math.hypot(...trial10(p,p,angle,t).gaps)}
+}
+// QG08 state space with f=1. These discrete inputs are an Atlas experiment.
+function pulse10(h,t,theta){
+  const c=Math.cosh(t/2),d=Math.sinh(t/2)
+  const a=c+d*Math.cos(theta),b=d*Math.sin(theta),e=c-d*Math.cos(theta)
+  const [x,y,z]=h
+  // Symmetric congruence S H S^T, stored as H11,H12,H22.
+  return [a*a*x+2*a*b*y+b*b*z,a*b*x+(a*e+b*b)*y+b*e*z,b*b*x+2*b*e*y+e*e*z]
+}
+function boost10([x,y],t,theta){
+  const a=Math.cos(theta),b=Math.sin(theta)
+  const shift=(Math.cosh(t)-1)*(a*x+b*y)+Math.sinh(t)*Math.hypot(1,x,y)
+  return [x+a*shift,y+b*shift]
+}
+function read10([a,b,c]){return [(a+c)/2,(a-c)/2,b]}
+function trial10(p,q,degrees,probe){
+  const angle=degrees*Math.PI/180
+  const A=[p,0],B=[q,angle]
+  function run(first,second){
+    const h=pulse10(pulse10([1,0,1],...first),...second)
+    const xy=boost10(boost10([0,0],...first),...second)
+    const [height,x,y]=read10(h)
+    const readings=[0,Math.PI/2].map(t=>read10(pulse10(h,probe,t))[0])
+    const errors=[height-Math.hypot(1,...xy),x-xy[0],y-xy[1],
+      ...readings.map((value,i)=>value-Math.hypot(1,...boost10(xy,probe,i*Math.PI/2)))]
+    return {h,xy,height,x,y,readings,error:Math.max(...errors.map(Math.abs))}
+  }
+  const ab=run(A,B),ba=run(B,A)
+  const chord=Math.hypot(ab.x-ba.x,ab.y-ba.y)
+  const gaps=ab.readings.map((v,i)=>v-ba.readings[i])
+  return {ab,ba,chord,gaps,distance:2*Math.asinh(chord/2),error:Math.max(ab.error,ba.error),
+    scalarFloor:Math.abs(Math.sinh(p)*Math.sinh(probe))/Math.SQRT2}
+}
+function launchMatrix10(){
+  const el=id=>document.getElementById(id)
+  const inputs=['strengthA10','strengthB10','direction10','probe10'].map(el)
+  const show=x=>Math.abs(x)<1e-12?'0':x.toFixed(6)
+  function render10(){
+    const [p,q,angle,t]=inputs.map(e=>Number(e.value))
+    const r=trial10(p,q,angle,t)
+    el('params10').textContent='A '+p+' · B '+q+' · direction '+angle+'° · probe '+t
+    el('same10').textContent='Half-trace after AB '+show(r.ab.height)+' · BA '+show(r.ba.height)
+    el('distance10').textContent='State distance '+show(r.distance)
+    el('probeRead10').textContent='AB minus BA after horizontal probe '+show(r.gaps[0])+' · vertical probe '+show(r.gaps[1])
+    el('match10').textContent='Largest absolute discrepancy from two-coordinate control '+r.error.toExponential(2)
+    el('floor10').textContent='Worst-case scalar error bound for the full direction circle ≥ '+show(r.scalarFloor)
+    el('verdict10').textContent=r.chord<1e-12?'Both orders reach the same state.':t===0?'Different states. Turn up the probe to distinguish them.':'The half-traces agree. The pair of directional probes distinguishes the two states.'
+    const control=linear10(p,angle,t)
+    el('linearResult10').textContent='Equal-pulse matrix '+show(control.actual)+' · calibrated linear filter '+show(control.fitted)
+    const ctx=el('map10').getContext('2d')
+    if(!ctx)return
+    ctx.clearRect(0,0,720,400)
+    const scale=146/Math.max(.5,Math.hypot(r.ab.x,r.ab.y))
+    const point=(x,y)=>[360+scale*x,200-scale*y]
+    ctx.lineWidth=2
+    ctx.strokeStyle='#425775'
+    ctx.beginPath()
+    ctx.moveTo(20,200);ctx.lineTo(700,200)
+    ctx.moveTo(360,15);ctx.lineTo(360,385)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.arc(360,200,scale*Math.hypot(r.ab.x,r.ab.y),0,Math.PI*2)
+    ctx.stroke()
+    for(const [state,color,label,offset] of [[r.ab,'#7ce3ca','AB',-18],[r.ba,'#ffb168','BA',31]]){
+      const [x,y]=point(state.x,state.y)
+      ctx.strokeStyle=ctx.fillStyle=color
+      ctx.lineWidth=4
+      ctx.beginPath();ctx.moveTo(360,200);ctx.lineTo(x,y);ctx.stroke()
+      ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fill()
+      ctx.font='bold 22px system-ui'
+      ctx.fillText(label,x+10,y+offset)
+    }
+  }
+  inputs.forEach(e=>e.oninput=render10)
+  for(const [key,angle] of [['parallel10',0],['cross10',90],['reverse10',180]]){
+    el(key).onclick=()=>{inputs[2].value=angle;render10()}
+  }
+  render10()
+}
+if(typeof window!=='undefined')launchMatrix10()
 </script>
 </html>
