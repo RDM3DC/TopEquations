@@ -1,0 +1,52 @@
+{
+  "schema": "RDM3DC.flagship-v1.0.sensitivity.mac-receipt.v1",
+  "date_local": "2026-12-08",
+  "protocol": "research/flagship_matrix_pi/FLAGSHIP_V10_SENSITIVITY_PROTOCOL.md",
+  "script": "research/flagship_matrix_pi/sensitivity_v10.py",
+  "command": "OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/sensitivity_v10.py > work/v10_sensitivity_results.json 2> work/v10_sensitivity_time.txt",
+  "runtime_seconds": 104.42,
+  "max_rss_bytes": 444710912,
+  "swap_count": 0,
+  "python": "CPython 3.12.16 arm64",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "blas_threads": 1,
+  "case_count": 5,
+  "variants_per_case": 21,
+  "trajectory_count": 105,
+  "baseline_replay_exact": true,
+  "summary": {
+    "eligible_trajectories": 105,
+    "recovered_trajectories": 36,
+    "stability_passed": 105,
+    "alpha_shape_0.4_recoveries": "0/5",
+    "alpha_shape_1.2_recoveries": "2/5",
+    "conductance_step_cap_0.025_recoveries": "0/5",
+    "conductance_step_cap_0.10_recoveries": "0/5",
+    "all_other_tested_nonbaseline_levels_recoveries": "2/5 at each level",
+    "max_budget_error_siemens": 2.842170943040401e-14,
+    "minimum_real_conductance_siemens": 0.6953328891691678,
+    "max_kcl_residual_ampere": 1.9567680809018384e-15,
+    "max_power_balance_error_watt": 8.881784197001252e-16,
+    "max_hermiticity_residual": 0.0,
+    "max_shape_norm": 0.35000000000000003,
+    "max_shape_step": 0.05230893555696896,
+    "max_hopping_phase_radians": 0.16253567169598845
+  },
+  "validation": {
+    "focused_research_tests": {
+      "passed": 149,
+      "failed": 0,
+      "elapsed_seconds": 9.0
+    },
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "projection_note": "Budget/floor projection remains every step; cadence frequencies vary as the reciprocal of dt.",
+  "sha256": {
+    "results_json": "2e401cf367b20f8653dfe3ed9c2f73c9e7b4900d685fd6f68471328179ec62ab",
+    "timing_text": "9bb622742fd56e46de7722b76b924dad3e51c55a66a80547a1f9728e9dcb8b2c"
+  }
+}
