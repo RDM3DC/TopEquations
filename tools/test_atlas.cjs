@@ -198,6 +198,59 @@ controls.get('boundLimit').value='5'
 controls.get('runBounds').onclick()
 assert.equal(controls.get('claimPicker').children.length,22)
 
+const allProducts=productSearch(profiles(6).concat(seven.map(([mask,count])=>({n:7,mask,count,values:graphStats(7,mask).values}))))
+assert.equal(allProducts.length,1008)
+assert.equal(allProducts.filter(q=>q.d<0).length,252)
+assert.deepEqual([5,6,7].map(n=>allProducts.filter(q=>q.first?.n===n).length),[911,57,4])
+for(const q of allProducts){
+  const gap=v=>v[q.a]*v[q.b]-v[q.c]*(q.d<0?1:v[q.d])
+  assert.equal(gap(q.tight.values),q.k)
+  if(q.first)assert(gap(graphStats(q.first.n,q.first.mask).values)>q.k)
+}
+function checkExample(graph){
+  const {n,links}=graph,adj=Array(n).fill(0)
+  for(const [u,v] of links){adj[u]|=1<<v;adj[v]|=1<<u}
+  const size=m=>m.toString(2).split('1').length-1
+  let cliqueSize=0,domination=n
+  for(let m=1;m<1<<n;m++){
+    let covered=m,ok=true
+    for(let i=0;i<n;i++)if(m&(1<<i)){
+      covered|=adj[i]
+      if((adj[i]&m)!==(m^(1<<i)))ok=false
+    }
+    if(ok)cliqueSize=Math.max(cliqueSize,size(m))
+    if(covered===(1<<n)-1)domination=Math.min(domination,size(m))
+  }
+  return [Math.min(...adj.map(size)),cliqueSize,domination]
+}
+assert.deepEqual(checkExample(examples.edges),[1,2,4])
+assert.deepEqual(checkExample(examples.joined).slice(0,2),[12,6])
+assert.deepEqual(checkExample(examples.cyclic),[4,2,4])
+let peak=0
+for(let a=15;a<=165;a+=5)for(let m=0;m<=19;m++)for(let h=0;h<=20;h++){
+  const t=loopTrial(a,m/20,h/20)
+  for(const walk of [t.ab,t.ba]){
+    assert(Math.hypot(walk.x,walk.y)<1e-12)
+    assert(Math.abs(walk.heading-4*Math.PI)<1e-12)
+  }
+  peak=Math.max(peak,t.residual)
+  assert(Math.abs(t.gap-t.predicted)<1e-12)
+  if(a===90||!m||!h)assert(Math.abs(t.gap)<1e-12)
+}
+assert(peak<1e-12)
+console.log('Maximum residual',peak)
+for(const id of ['productGraph','trace8'])document.getElementById(id).getContext=()=>canvasContext
+for(const [key,value] of Object.entries({turn8:60,mu8:.25,gain8:.5,productStatus:'Larger counterexample'}))document.getElementById(key).value=value
+launchResearch()
+for(const [state,num] of [['Larger counterexample',6],['General proof',30],['Finite counterexample',972]]){
+  const status=controls.get('productStatus')
+  status.value=state
+  status.onchange()
+  const menu=controls.get('productChoice')
+  assert.equal(menu.children.length,num)
+  for(let i=0;i<num;i++){menu.selectedIndex=i;menu.onchange()}
+}
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)
