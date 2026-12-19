@@ -76,6 +76,77 @@ assert(Math.abs(grades(3,4,Math.atan2(3,4)*180/Math.PI)[1]-5)<1e-10)
 follow.onclick()
 assert.equal(panel.children[1].textContent,'Gradient')
 console.log([...impact].map(([n,a])=>[n,a.length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
+assert.equal(stars.length,500)
+assert.equal(new Set(stars.map(s=>s.name)).size,500)
+for(const s of stars)assert(project(s.xyz,1,2).every(Number.isFinite))
+assert(proposals.length>0)
+for(const {target,n,v} of proposals){
+  assert(!routes.get(n).has(target)&&!routes.get(target).has(n)&&n!==target)
+  assert(v.length>=2&&v.every(p=>inputsOf.get(p).includes(n)))
+}
+for(const [name,d] of experiments){
+  assert(!scores.has(name)&&d.every(n=>scores.has(n)))
+  assert(matches(name,d).length)
+}
+assert.equal(compareInputs([],[]).ratio,null)
+assert.equal(compareInputs(['x','y'],['y','z']).ratio,1/3)
+let trials=0,hits=0,eligible=0,strictHits=0,baselineHits=0
+for(const [name,d] of inputsOf){
+  if(d.length<2)continue
+  for(const held of d){
+    const guesses=suggest(name,d.filter(x=>x!==held))
+    const baseline=guesses.slice().sort(([a,x],[b,y])=>y.length-x.length||a.localeCompare(b,'en'))
+    if(baseline.slice(0,3).some(([n])=>n===held))baselineHits++
+    const filtered=guesses.filter(([n,v])=>{
+      const {exact,local}=evidence(name,n,v)
+      if(!exact||exact!==words.get(n).size||!local)return false
+      return !d.some(parent=>parent!==held&&routes.get(n).has(parent))
+    })
+    if(filtered.slice(0,3).some(([n])=>n===held))strictHits++
+    trials++
+    if(guesses.length)eligible++
+    if(guesses.slice(0,3).some(([n])=>n===held))hits++
+  }
+}
+assert.equal(trials,905)
+assert(hits>baselineHits)
+assert(strictHits>0&&strictHits<=hits)
+console.log({strictHits,baselineHits,trials,hits,eligible,pairs:proposals.length,bridges:bridges.slice(0,4),first:proposals.slice(0,3).map(p=>[p.n,p.target,p.v.length])})
+const controls=new Map()
+const canvasContext=new Proxy({measureText:()=>({width:80})},{get:(obj,k)=>obj[k]||(()=>{})})
+document.getElementById=id=>{
+  if(!controls.has(id))controls.set(id,element())
+  return controls.get(id)
+}
+document.createElement=()=>({...element(),style:{}})
+const sky=document.getElementById('space')
+sky.getContext=()=>canvasContext
+sky.getBoundingClientRect=()=>({left:0,top:0,width:900,height:720})
+sky.setPointerCapture=()=>{}
+globalThis.window={matchMedia:()=>({matches:true})}
+const requestAnimationFrame=()=>{}
+launchLab()
+assert.equal(controls.get('focus').children.length,500)
+for(const k of ['spin','plus','minus','home'])controls.get(k).onclick()
+sky.onpointerdown({clientX:32,clientY:40})
+sky.onpointermove({clientX:80,clientY:20})
+sky.onpointerup({clientX:80,clientY:20})
+for(const i of [0,1,2,3]){
+  controls.get('mode').selectedIndex=i
+  controls.get('mode').onchange()
+  assert(controls.get('findings').children.length>1)
+}
+for(const i of [0,1,2]){
+  const menu=controls.get('findings').children[0]
+  menu.selectedIndex=i
+  menu.onchange()
+  assert.equal(controls.get('findings').children[2].textContent,experiments[i][2])
+}
+controls.get('focus').value='Gradient'
+controls.get('focus').onchange()
+controls.get('caption').children[1].onclick()
+assert.equal(panel.children[1].textContent,'Gradient')
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)
