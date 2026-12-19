@@ -1,0 +1,71 @@
+{
+  "blas_threads": 1,
+  "cell_recoveries": [
+    {
+      "alpha_shape": 0.8,
+      "conductance_step_cap": 0.05,
+      "eligible_count": 8,
+      "recovery_count": 5
+    },
+    {
+      "alpha_shape": 0.4,
+      "conductance_step_cap": 0.05,
+      "eligible_count": 8,
+      "recovery_count": 1
+    },
+    {
+      "alpha_shape": 0.8,
+      "conductance_step_cap": 0.1,
+      "eligible_count": 8,
+      "recovery_count": 1
+    },
+    {
+      "alpha_shape": 0.4,
+      "conductance_step_cap": 0.1,
+      "eligible_count": 8,
+      "recovery_count": 5
+    }
+  ],
+  "cells_per_case": 4,
+  "command": "OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/interaction_v10_fresh.py > work/v10_fresh_interaction_results.json 2> work/v10_fresh_interaction_time.txt",
+  "date_local": "2026-12-08",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "eligibility_consistent_across_cells": true,
+  "eligible_per_cell": 8,
+  "fresh_case_count": 10,
+  "joint_not_single_recovery_count": 4,
+  "max_rss_bytes": 331235328,
+  "protocol": "research/flagship_matrix_pi/FLAGSHIP_V10_FRESH_INTERACTION_PROTOCOL.md",
+  "python": "CPython 3.12.16 arm64",
+  "runtime_seconds": 26.75,
+  "schema": "RDM3DC.flagship-v1.0.fresh-interaction.mac-receipt.v1",
+  "script": "research/flagship_matrix_pi/interaction_v10_fresh.py",
+  "sha256": {
+    "results_json": "eb41d8670c694d3b6b06619110dc2095397111fc6215413e416ed2c349da6c46",
+    "timing_text": "35adf23366b27953761b59388b9ec4aa5b7ea6dacc6559a28dbb1c17e83de1af"
+  },
+  "stable_trajectories": 40,
+  "summary": {
+    "max_budget_error": 1.4210854715202004e-14,
+    "max_conductance_transfer": 0.10000000000000042,
+    "max_hermiticity_residual": 0.0,
+    "max_kirchhoff_residual": 9.575673587391975e-16,
+    "max_power_balance_error": 4.440892098500626e-16,
+    "max_shape_step": 0.027301521293502072,
+    "minimum_real_conductance": 0.7919102263495127
+  },
+  "swap_count": 0,
+  "trajectory_count": 40,
+  "validation": {
+    "focused_research_tests": {
+      "elapsed_seconds": 9.54,
+      "failed": 0,
+      "passed": 156
+    },
+    "git_diff_check": "passed",
+    "ruff": "passed"
+  }
+}

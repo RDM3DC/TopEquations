@@ -359,7 +359,13 @@ def main() -> None:
         e["review"] = review
 
         if status != "promoted":
-            e["status"] = "ready" if final_score >= args.mark_ready_threshold else "needs-review"
+            external = str(e.get("submissionId", "")).startswith("sub-2026-12-15-external-") or e.get("externalReviewRequired") is True
+            verified = prior_review.get("proofStatus") == "independently-verified" and bool(prior_review.get("verificationReceipts"))
+            if external:
+                for key in ("proofStatus", "verificationReceipts", "significanceScore", "reviewer", "limitations"):
+                    if key in prior_review:
+                        review[key] = prior_review[key]
+            e["status"] = "ready" if final_score >= args.mark_ready_threshold and (not external or verified) else "needs-review"
         if status == "promoted" and args.sync_equations:
             if _sync_equation_score(e, metrics):
                 eq_sync += 1

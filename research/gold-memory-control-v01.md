@@ -1,0 +1,5 @@
+# Synthetic memory controller v0.1 — 2026-12-15
+Executed NumPy experiment: seeds 100–199, two disturbance regimes, three controllers, 600 trajectories. Same disturbance, phase projection, rate cap and timestep. EMA is a simplified memory proxy, not actual Curve Memory or ARP integration. Full-state disturbance observation, no measurement noise. No tuning or preregistration. Integrated squared phase error / squared control effort:
+persistent fixed 1.58679143 / 6.12777827; instant .03818514 / 10.36631978; memory .15638947 / 10.09500045.
+white fixed .0468923377 / .187277270; instant .00111237537 / 11.7270228; memory .0170369835 / .719945903.
+Memory wins 0/100 on phase error in each regime vs instant. Minimum sampled cosine .8688086863 persistent, .9895995722 white. Projection enforces phase bounds by construction, not autonomous passivity proof; projection may imply extra unaccounted actuation. Equal rate cap is not equal realized effort. No superiority claim. Next compare error-effort Pareto fronts, count projection interventions, noisy/delayed observations, conventional filters, actual Curve Memory implementation and independent replay. No score changes.

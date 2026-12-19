@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-15",
+  "reviewer": "ChatGPT",
+  "sourceBlob": "5a9407bb114c19c684ef4f571df717f55dde1bfc",
+  "limitations": "Manual analytic and statement review; no fresh numerical or independent replication tests. Significance estimates subjective. Historical scores and labels unchanged.",
+  "reviews": [
+    {
+      "id": "eq-flat-adaptive-annular-capacity-law",
+      "significance": "50 (provisional specialist contribution)",
+      "rigor": "Direct derivation checked: C = 1 / integral(1/w); logarithmic limit",
+      "empirical": "Unassessed",
+      "engineering": "Analytic transport observable; comparative benefit unassessed",
+      "note": "Conventional weighted radial Dirichlet capacity; not evidence of new geometry."
+    },
+    {
+      "id": "eq-effective-dimension-of-the-power-law-flat-branch",
+      "significance": "35 (provisional)",
+      "rigor": "Operator correspondence checked; registry typo: drift multiplies u′, not u″",
+      "empirical": "N/A for identity",
+      "engineering": "Analytic radial PDE reduction; comparative benefit unassessed",
+      "note": "Effective radial dimension, not topological dimension."
+    },
+    {
+      "id": "eq-egatl-hlatn-adaptiveruler",
+      "significance": "25 (provisional)",
+      "rigor": "Linear relaxation identity checked; positivity requires positive baseline, nonnegative forcing and positive initial value",
+      "empirical": "Unassessed",
+      "engineering": "Proposed adaptive controller",
+      "note": "Chern locking does not follow from scalar ODE alone."
+    },
+    {
+      "id": "eq-local-plaquette-flux-proxy-chern",
+      "significance": "35 (provisional)",
+      "rigor": "Oriented phase diagnostic checked for nonzero bonds; principal branch limitations",
+      "empirical": "Synthetic diagnostic evidence reported; independent replay unassessed",
+      "engineering": "Bounded diagnostic; comparative scalability unassessed",
+      "note": "Not generally a quantized Chern invariant."
+    },
+    {
+      "id": "eq-surprise-weighted-frustration-healed-bz-conductance-law",
+      "significance": "40 (provisional)",
+      "rigor": "Gap found: positive damping alone cannot guarantee Re(1/G) ≥ 0",
+      "empirical": "Synthetic research; physical validation unassessed",
+      "engineering": "Proposed memory controller; incremental benefit unestablished",
+      "note": "Counterexample G(0)=1, forcing −1, damping 1 gives G(t)=2 exp(−t)−1, crosses zero and becomes negative."
+    }
+  ]
+}
