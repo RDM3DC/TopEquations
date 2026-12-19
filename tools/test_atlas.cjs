@@ -5,7 +5,7 @@ function element(){
  return {selectedIndex:0,querySelector(){},value:'',children:[],append(e){this.children.push(e)},replaceChildren(){this.children=[]},setAttribute(){},scrollIntoView(){}}
 }
 const document={createElement:element,getElementById:element}
-eval(require('node:fs').readFileSync('docs/atlas-data.js','utf8')+'\n'+html.split('<script>')[1].split('</script>')[0]+ `
+Function('assert','document','element',require('node:fs').readFileSync('docs/atlas-data.js','utf8')+'\n'+html.split('<script>')[1].split('</script>')[0]+ `
 assert.equal(new Set(rows.map(r=>r[0])).size,rows.length)
 for(const [name,,deps] of rows){
  assert(deps.every(d=>rows.some(r=>r[0]===d)))
@@ -321,6 +321,43 @@ controls.get('probe10').value=0
 controls.get('probe10').oninput()
 assert(controls.get('verdict10').textContent.includes('Turn up'))
 
+let max11=0,det11=0,n11=0,err11=0,worst11
+for(const r of [.4,.6,.75,.8,.9])for(const g of [0,.15,.25,.4,.5])for(const beta of [0,.5,1,1.5,2])for(const degrees of [0,5,10,15,25,30,45,60,75,90])for(const seed of [-.2,-.05,0,.05,.2]){
+  const run=feedback11(r,g,beta,2*degrees,seed)
+  const diff=Math.max(...run.history.map(v=>Math.abs(v.signal-v.control)))
+  for(const v of run.history){
+    assert(Math.abs(v.signal)<=1)
+    if(g===0)assert(Math.abs(v.signal-v.unforced)<1e-10)
+    if(degrees===0)assert(Math.abs(v.signal-v.simple)<1e-10)
+    if(seed===0||beta===0)assert(Math.abs(v.signal)<1e-12)
+  }
+  if(diff>err11){err11=diff;worst11=[r,g,beta,degrees,seed]}
+  max11=Math.max(max11,run.discrepancy)
+  det11=Math.max(det11,run.detError)
+  n11++
+}
+console.log({n11,err11,max11,det11,worst11})
+
+assert(n11===6250&&err11<1e-10&&max11<1e-9&&det11<1e-9)
+assert.equal(radius11(.75,.25,1,0),1)
+assert(Math.abs(radius11(.75,.4,1,45)-Math.sqrt(.75*1.15))<1e-12)
+assert(radius11(.75,.4,1,0)>1)
+assert(radius11(.75,.4,1,45)<1)
+const strong11=feedback11(.75,.4,1,0,.05)
+assert(Math.abs(strong11.history.at(-1).signal-.8906433248875094)<1e-12)
+const rotated11=feedback11(.8,.4,1.5,20,.05)
+assert(Math.max(...rotated11.history.map(v=>Math.abs(v.signal-v.simple)/2))>.84)
+for(const [id,v] of Object.entries({retain11:.75,gain11:.4,sensitivity11:1,rotate11:0,seed11:.05}))document.getElementById(id).value=v
+document.getElementById('signal11').getContext=()=>canvasContext
+launchFeedback11()
+for(const id of ['fade11','critical11','turn11','grow11','flip11'])controls.get(id).onclick()
+assert(controls.get('split11').textContent.includes('5.468%'))
+controls.get('stabilize11').onclick()
+assert(controls.get('local11').textContent.includes('locally stable'))
+assert(controls.get('split11').textContent.includes('50.000%'))
+controls.get('grow11').onclick()
+assert(controls.get('local11').textContent.includes('unstable'))
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
-`)
+`)(assert,document,element)
