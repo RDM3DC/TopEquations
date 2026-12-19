@@ -58,6 +58,30 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details open class="research8">
+<summary>Feedback Lab · When does a small preference persist?</summary>
+<p>Two perpendicular paths share one unit of signal. A stronger path receives more signal, and the difference reinforces its direction for the next round. The paths can turn together as the stored geometry evolves.</p>
+<button id="fade11">Fade</button> <button id="critical11">Threshold</button> <button id="grow11">Reinforce</button> <button id="stabilize11">Same gain · 45°</button> <button id="turn11">Rotating stress test</button> <button id="flip11">Reverse seed</button>
+<label>Retention <input type="range" min="0.4" max="0.9" step="0.05" value="0.75" id="retain11"></label>
+<label>Gain <input type="range" min="0" max="0.5" step="0.05" value="0.4" id="gain11"></label>
+<label>Sensitivity <input type="range" min="0" max="2" step="0.1" value="1" id="sensitivity11"></label>
+<label>Turn per round <input type="range" min="0" max="90" step="1" value="0" id="rotate11"></label>
+<label>Initial bias <input type="range" min="-0.2" max="0.2" step="0.01" value="0.05" id="seed11"></label>
+<p id="params11"></p>
+<b id="split11" aria-live="polite"></b>
+<canvas width="720" height="300" style="display:block;width:min(100%,720px);background:#091622;border-radius:12px;margin:12px auto" id="signal11" aria-label="Path A share over 100 rounds. Numerical comparisons below."></canvas>
+<p>Path A share by round · <b>matrix in teal</b> · <span style="color:#ffb168">scalar in orange dashes</span> · feedback off in pale dots. The exact nonlinear control overlaps the matrix.</p>
+<p id="slope11"></p><p id="local11"></p>
+<p id="compare11"></p><div id="off11"></div><div id="scalar11"></div><div id="nonlinear11"></div>
+<details><summary>Fixed paths · why the threshold is exact</summary>
+<p>The seed m sets H = diag(exp m, exp(−m)). For fixed paths the whole system reduces to m′ = rm + g tanh(βm), where r is retention, g is gain and β is sensitivity. The slope at zero is r + gβ.</p>
+<p>At or below one, tanh x &lt; x for x &gt; 0 ensures every positive state shrinks toward zero. Above one the map is increasing and strictly concave on the positive half-line, and its ratio to m tends to r &lt; 1. It crosses the identity once at a positive state. Iteration approaches this state from either side without overshooting. Odd symmetry supplies the negative branch.</p></details>
+<details><summary>Rotating paths · stability and controls</summary>
+<p>This is an experimental discrete signal-routing model. Each path weight is the quadratic form of the current determinant-one matrix H on its unit direction. Raise the two positive weights to power β and normalize to sum to one. Let D be share A minus share B. Relax H to Hʳ, then apply the Matrix Lab pulse of strength gD in direction n = (cos 2θ, sin 2θ), where θ is the physical angle of path A.</p>
+<p>In the Matrix Lab coordinates z = (x,y), h = √(1 + ‖z‖²). The same imbalance is tanh(β atanh(n·z/h)). Scale z by sinh(r asinh ‖z‖)/‖z‖, using r at zero, then use the two-coordinate boost. These steps exactly reproduce the matrix for arbitrary turns. No distinct gravitational effect follows.</p>
+<p>Near balance, the rotating-frame update is a rotation by −2 times the turn angle after diagonal scaling by r + gβ and r. Its trace is (2r + gβ) cos(2 turn) and its determinant is r(r + gβ). The largest eigenvalue magnitude predicts local growth or decay. At magnitude one a linear test is inconclusive.</p>
+<p>Feedback off keeps the same seed, rotating readouts and relaxation with zero gain. The scalar approximation retains only the current half log weight ratio, applies the fixed-path rule and projects onto the next axis, discarding transverse information. Its failure applies to this approximation only.</p></details>
+</details>
 <details class="research8" open>
 <summary>Matrix memory · Can we tell which pulse came first?</summary>
 <p>Start at the identity matrix. Apply A then B, or B then A. A points along the horizontal axis. The angle controls B in the two-coordinate plot. The principal axis of its matrix turns by half this angle.</p>
@@ -1180,5 +1204,98 @@ function launchMatrix10(){
   render10()
 }
 if(typeof window!=='undefined')launchMatrix10()
+// Linearization at identity in the co-rotating frame.
+function radius11(r,g,beta,degrees){
+  const longitudinal=r+g*beta
+  const trace=(longitudinal+r)*Math.cos(2*degrees*Math.PI/180)
+  const det=r*longitudinal
+  const discriminant=trace*trace-4*det
+  return discriminant<=0?Math.sqrt(det):(Math.abs(trace)+Math.sqrt(discriminant))/2
+}
+// Proposed feedback law. Signal is normalized to one in two competing paths.
+function feedback11(r,g,beta,angle,seed,steps=100){
+  let H=[Math.exp(seed),0,Math.exp(-seed)]
+  let xy=[Math.sinh(seed),0],scalar=seed,off=seed
+  const history=[]
+  let discrepancy=0,detError=0
+  for(let k=0;k<steps;k++){
+    const theta=k*angle*Math.PI/180,c=Math.cos(theta),s=Math.sin(theta)
+    // Orthogonal channel directions have physical angle theta/2 and theta/2 + pi/2.
+    const a=Math.cos(theta/2),b=Math.sin(theta/2)
+    const plus=a*a*H[0]+2*a*b*H[1]+b*b*H[2]
+    const minus=b*b*H[0]-2*a*b*H[1]+a*a*H[2]
+    const signal=2/(1+(minus/plus)**beta)-1
+    // Symmetric matrix power H^r from its eigenvalues exp(±d).
+    const d=Math.asinh(Math.hypot((H[0]-H[2])/2,H[1]))
+    const scale=d===0?r:Math.sinh(r*d)/Math.sinh(d)
+    const center=Math.cosh(r*d),diff=scale*(H[0]-H[2])/2
+    H=pulse10([center+diff,scale*H[1],center-diff],g*signal,theta)
+    // Independent nonlinear recurrence in two real coordinates.
+    const radius=Math.hypot(...xy)
+    const projected=(xy[0]*c+xy[1]*s)/Math.hypot(1,radius)
+    const control=Math.tanh(beta*Math.atanh(projected))
+    const shrink=radius===0?r:Math.sinh(r*Math.asinh(radius))/radius
+    xy=boost10([xy[0]*shrink,xy[1]*shrink],g*control,theta)
+    // Scalar model keeps the last directional log ratio and projects it onto the next axis.
+    const simple=Math.tanh(beta*scalar)
+    const unforced=Math.tanh(beta*Math.atanh(Math.tanh(off)*c))
+    history.push({signal,control,simple,unforced})
+    off*=r
+    scalar=Math.atanh(Math.tanh(r*scalar+g*simple)*Math.cos(angle*Math.PI/180))
+    const [h,x,y]=read10(H)
+    discrepancy=Math.max(discrepancy,Math.abs(signal-control),Math.abs(x-xy[0]),Math.abs(y-xy[1]),Math.abs(h-Math.hypot(1,...xy)))
+    detError=Math.max(detError,Math.abs(H[0]*H[2]-H[1]**2-1))
+  }
+  return {history,discrepancy,detError,slope:r+g*beta}
+}
+function launchFeedback11(){
+  const get=id=>document.getElementById(id)
+  const controls=['retain11','gain11','sensitivity11','rotate11','seed11'].map(get)
+  const pct=v=>(100*v).toFixed(3)+'%'
+  function update(){
+    const [r,g,beta,degrees,seed]=controls.map(e=>Number(e.value))
+    const run=feedback11(r,g,beta,2*degrees,seed)
+    const last=run.history.at(-1)
+    get('params11').textContent='Retention '+r+' · Gain '+g+' · Sensitivity '+beta+' · Turn '+degrees+'° · Seed '+seed
+    get('split11').textContent='Round 100 · Path A '+pct((1+last.signal)/2)+' · Path B '+pct((1-last.signal)/2)
+    get('slope11').textContent=degrees!==0?'Rotating paths · the fixed-axis threshold does not apply.':
+      'Slope '+run.slope.toFixed(3)+' · '+(Math.abs(run.slope-1)<1e-10?'At threshold. Small biases decay slowly.':run.slope<1?'Initial bias fades.':'Small nonzero biases grow toward one of two stable states.')+(seed===0?' Zero seed stays balanced.':'')
+    const rho=radius11(r,g,beta,degrees)
+    get('local11').textContent='Local spectral radius '+rho.toFixed(4)+' · '+(Math.abs(rho-1)<1e-10?'linear test inconclusive':rho<1?'balance locally stable':'balance unstable')
+    const delta=key=>Math.max(...run.history.map(v=>Math.abs(v.signal-v[key])/2))
+    get('compare11').textContent='Largest path A share gap over 100 rounds in percentage points'
+    get('off11').textContent='Feedback off · '+(100*delta('unforced')).toFixed(4)
+    get('scalar11').textContent='Projected scalar · '+(100*delta('simple')).toFixed(4)
+    get('nonlinear11').textContent='Two coordinates · '+(100*delta('control')).toExponential(2)
+    const ctx=get('signal11').getContext('2d')
+    if(!ctx)return
+    ctx.clearRect(0,0,720,300)
+    ctx.font='18px system-ui'
+    ctx.fillStyle='#c2d5ed'
+    ctx.lineWidth=1
+    for(let i=0;i<=4;i++){
+      ctx.strokeStyle=i===2?'#8dacc4':'#2b415b'
+      ctx.beginPath();ctx.moveTo(64,24+i*58);ctx.lineTo(694,24+i*58);ctx.stroke()
+      ctx.fillText((100-i*25)+'%',6,30+i*58)
+    }
+    for(const i of [1,25,50,75,100])ctx.fillText(String(i),59+(i-1)*6.23,285)
+    for(const [key,color,dash,width] of [['signal','#7ce3ca',[],6],['simple','#ffb168',[12,7],3],['unforced','#afbbda',[3,5],3]]){
+      ctx.strokeStyle=color
+      ctx.lineWidth=width
+      ctx.setLineDash(dash)
+      ctx.beginPath()
+      run.history.forEach((row,i)=>ctx.lineTo(64+i*630/99,140-116*row[key]))
+      ctx.stroke()
+    }
+    ctx.setLineDash([])
+  }
+  controls.forEach(e=>e.oninput=update)
+  for(const [id,values] of Object.entries({fade11:[.75,.15,1,0,.05],critical11:[.75,.25,1,0,.05],grow11:[.75,.4,1,0,.05],stabilize11:[.75,.4,1,45,.05],turn11:[.8,.4,1.5,10,.05]})){
+    get(id).onclick=()=>{controls.forEach((e,i)=>e.value=values[i]);update()}
+  }
+  get('flip11').onclick=()=>{controls[4].value=-Number(controls[4].value);update()}
+  update()
+}
+if(typeof window!=='undefined')launchFeedback11()
 </script>
 </html>
