@@ -65,7 +65,18 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
-<p><a href="#goals15">Research goals</a> · <a href="#board">Mathematical rankings</a></p>
+<p><a href="#openai16">OpenAI research</a> · <a href="#goals15">Research goals</a> · <a href="#board">Mathematical rankings</a></p>
+<details open id="openai16" class="research8">
+<summary>OpenAI mathematics research catalog</summary>
+<p>Explore the ten August advances and selected additional releases through October 2026. Each entry links to its source and related research goals. Verification labels describe the release reports.</p>
+<div class="hypControls">
+<select id="group16" aria-label="Release group"><option>All releases</option><option>Ten advances</option><option>Other releases</option></select>
+<select id="field16" aria-label="Field"><option value="">All fields</option></select>
+<input id="query16" placeholder="Search results" aria-label="Search results">
+</div>
+<p id="count16" aria-live="polite"></p>
+<div style="display:flex;gap:16px;flex-wrap:wrap"><section id="list16"></section><article id="detail16"></article></div>
+</details>
 <details open id="goals15" class="research8">
 <summary>Goal leaderboard · 12 ambitions and 22 connections</summary>
 <p>Choose a goal to see its next test, related mathematics and links to other projects. Priority follows our current interests. The number on the right counts visible connections. Neither measure estimates the chance of success.</p>
@@ -1826,5 +1837,69 @@ function launchGoals15(){
   update()
 }
 if(typeof window!=='undefined')launchGoals15()
+// Source catalog. Evidence descriptions refer to publisher reports.
+const release16='https://openai.com/index/ten-advances-in-mathematics/'
+const proofs16='https://github.com/openai/ten-proofs'
+const ten16=[
+ ['Sphere packing','Geometry','Improved asymptotic upper bounds reaching the Cohn–Elkies threshold.','SpherePacking'],
+ ['Binary and spherical codes','Coding theory','Exponentially stronger bounds on binary codes at prescribed minimum distance, with spherical analogues.','MetricCodes'],
+ ['Non-sofic groups','Group theory','Construction of a group without the required finite permutation approximations.','NonSoficGroup'],
+ ['Connes rigidity','Operator algebras','Counterexample to uniqueness of groups from their group von Neumann algebras in the stated setting.','ConnesRigidity'],
+ ['Permanent circuit complexity','Complexity','New lower bounds for arithmetic circuits and formulas computing the permanent.',''],
+ ['Quantum parallel repetition','Quantum complexity','Exponential parallel repetition for general two-player quantum games.',''],
+ ['Closest vector problem','Lattice theory','Polynomial-factor hardness of approximation for the closest vector problem.',''],
+ ['Ehrhart volume','Geometry','Maximum volume of a convex body with its centroid as the sole interior lattice point.',''],
+ ['Multicolor Ramsey numbers','Combinatorics','Superexponential lower bound for multicolor triangle Ramsey numbers, addressing Erdős 183.',''],
+ ['Extremal number conjectures','Graph theory','Results on compactness and degeneracy conjectures, addressing Erdős 146 and 180.','']
+]
+const files16=['SpherePacking', 'MetricCodes', 'NonSoficGroup', 'ConnesRigidity', 'Permanent', 'QuantumParallelRepetition', 'GapCVP', 'EhrhartVolumeInequality', 'MulticolorTriangleRamsey', 'CompactnessAndDegeneracy']
+const releases16=[
+ ...ten16.map(([name,field,note,file],i)=>({name,field,note,group:'Ten advances',evidence:'OpenAI reports Lean formalization',source:release16,artifact:proofs16+'/blob/main/'+files16[i]+'.lean',goals:[8,...(i===0||i===7?[10]:i===5?[11]:i===1||i===6?[9]:[])]})),
+ {name:'Erdős unit-distance conjecture',field:'Geometry',note:'Disproof of the conjectured bound on unit distances in planar point sets.',group:'Other releases',evidence:'Published disproof',source:'https://openai.com/index/model-disproves-discrete-geometry-conjecture/',goals:[8,10]},
+ {name:'Navier–Stokes singularity',field:'Fluid dynamics',note:'OpenAI reports finite-time blowup from rest with smooth forcing and finite energy. The forcing assumption matters.',group:'Other releases',evidence:'OpenAI reports Lean formalization',source:'https://openai.com/index/navier-stokes-solution/',goals:[2,11,8]},
+ {name:'Local smoothing',field:'Harmonic analysis',note:'OpenAI reports an all-dimensional proof implying Kakeya and Stein restriction results.',group:'Other releases',evidence:'OpenAI reports Lean formalization',source:'https://openai.com/index/building-scientific-understanding-with-academic-communities/',goals:[8,11]},
+ {name:'Exponential Time Hypothesis',field:'Complexity',note:'OpenAI reports a refutation of ETH. An external group is working to explain and assess the result.',group:'Other releases',evidence:'OpenAI reports Lean verification',source:'https://openai.com/index/building-scientific-understanding-with-academic-communities/',goals:[8,9]},
+ {name:'Quantum chromodynamics and Yang–Mills existence',field:'Mathematical physics',note:'OpenAI reports work on QCD and pure Yang–Mills existence. The mass-gap problem remains distinct. Release materials are being prepared by collaborators.',group:'Other releases',evidence:'Announced, external review pending',source:'https://openai.com/index/building-scientific-understanding-with-academic-communities/',goals:[2,11]},
+ {name:'Single-minus gluon amplitudes',field:'Mathematical physics',note:'A proposed formula for tree amplitudes was analytically checked against the recursion by the authors.',group:'Other releases',evidence:'Author-verified preprint',source:'https://openai.com/index/new-result-theoretical-physics/',goals:[8,11]},
+ {name:'Single-minus graviton amplitudes',field:'Mathematical physics',note:'Extension to graviton tree amplitudes in the stated kinematic setting.',group:'Other releases',evidence:'Preprint',source:'https://openai.com/index/extending-single-minus-amplitudes-to-gravitons/',goals:[2,8]},
+ {name:'Erdős problem 848',field:'Combinatorics',note:'GPT-5 Pro assisted a solution described in the early science acceleration report.',group:'Other releases',evidence:'Reported assisted solution',source:'https://cdn.openai.com/pdf/4a25f921-e4e0-479a-9b38-5367b47e8fd0/early-science-acceleration-experiments-with-gpt-5.pdf',goals:[8]}
+]
+function filter16(group,field,query){
+ return releases16.filter(r=>(!group||r.group===group)&&(!field||r.field===field)&&[r.name,r.field,r.note].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
+}
+function launch16(){
+ const get=id=>document.getElementById(id)
+ const group=get('group16'),field=get('field16'),query=get('query16'),list=get('list16'),detail=get('detail16')
+ for(const f of [...new Set(releases16.map(r=>r.field))].sort())add(field,'option',f)
+ function draw(){
+  const rows=filter16(group.selectedIndex?['','Ten advances','Other releases'][group.selectedIndex]:'',field.selectedIndex?field.value:'',query.value||'')
+  list.replaceChildren()
+  detail.replaceChildren()
+  get('count16').textContent=rows.length+' of '+releases16.length+' entries'
+  function show(r){
+   detail.replaceChildren()
+   add(detail,'small',r.field+' · '+r.evidence)
+   add(detail,'h2',r.name)
+   add(detail,'p',r.note)
+   add(detail,'a','Open source ↗').href=r.source
+   if(r.artifact)add(detail,'a',' · Lean repository ↗').href=r.artifact
+   add(detail,'h3','Related research goals')
+   add(detail,'p','Suggested connections for investigation. These results do not establish our goals.')
+   for(const id of r.goals)add(detail,'button',goals15[id][0]).onclick=()=>{
+    get('goals15').open=true
+    get('order15').selectedIndex=0
+    get('type15').selectedIndex=0
+    get('order15').onchange()
+    get('goalList15').children[id].onclick()
+   }
+  }
+  for(const r of rows)add(list,'button',r.name).onclick=()=>show(r)
+  if(rows.length)show(rows[0])
+  else add(detail,'p','No matches.')
+ }
+ group.onchange=field.onchange=query.oninput=draw
+ draw()
+}
+if(typeof window!=='undefined')launch16()
 </script>
 </html>
