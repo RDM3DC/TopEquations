@@ -475,6 +475,19 @@ for(const i of [0,1,2,3]){
 }
 console.log(goals15.map(([name],i)=>[name,neighbors15(i).length]))
 
+assert.equal(ten16.length,10)
+assert.equal(releases16.length,18)
+assert.equal(new Set(releases16.map(r=>r.name)).size,18)
+assert.equal(filter16('Ten advances','','').length,10)
+assert.equal(filter16('','','Navier').length,1)
+assert.equal(filter16('Ten advances','','Navier').length,0)
+assert(releases16.every(r=>r.source.startsWith('https://')&&r.goals.every(i=>i>=0&&i<goals15.length)))
+launch16()
+assert.equal(controls.get('list16').children.length,18)
+controls.get('group16').selectedIndex=1
+controls.get('group16').onchange()
+assert.equal(controls.get('list16').children.length,10)
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)(assert,document,element)
