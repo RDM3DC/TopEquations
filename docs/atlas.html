@@ -25,11 +25,41 @@ article{padding:18px;overflow-wrap:anywhere}
 .map small{display:block;margin:7px 0}
 @media(max-width:760px){section{max-height:34vh}article{flex-basis:100%}nav{gap:7px}}
 button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:center;justify-content:space-between;max-width:330px}.lesson{border-left:3px solid #7ce3ca;padding-left:16px}summary{color:#7ce3ca}
+#lab{border:1px solid #39506a;border-radius:16px;padding:16px;background:#111e2d}
+#labgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:16px}
+#labgrid>div{min-width:0;overflow-wrap:anywhere}
+#sky{border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at center,#173149,#07111f)}
+#space{width:100%;display:block;touch-action:none;cursor:grab}
+#camera{margin-top:8px}#lab button{padding:6px 10px;margin:3px 1px}
+#lab p,#legend{font-size:14px}#legend span{display:inline-block;margin-right:12px}
+#lab select{width:100%;text-overflow:ellipsis}#lab label{gap:10px;max-width:100%}
+#mode{border-color:#7ce3ca;margin:14px 0 6px}
+#findings{max-height:440px;overflow:auto}
+#findings h3{font-size:17px;margin:10px 0}
+#findings hr{border:none;border-top:1px solid #39506a}
+@media(max-width:760px){#labgrid{grid-template-columns:100%}#lab{padding:10px}}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details id="lab" open>
+<summary>Discovery Lab · explore 500 objects in 3D</summary>
+<div id="labgrid">
+<div>
+<div id="sky"><canvas id="space" width="900" height="720" aria-label="Rotating field clusters. Use the object menu for keyboard navigation."></canvas></div>
+<div id="camera"><button id="spin">Pause</button> <button id="minus" aria-label="Zoom out">−</button> <button id="plus" aria-label="Zoom in">+</button> <button id="home">Reset</button></div>
+<p>Drag to rotate. Select a point to trace its direct links. Colors group fields. Distance is for layout only.</p>
+<div id="legend"></div>
+</div>
+<div id="inspector">
+<label>Focus <select id="focus"></select></label>
+<div id="caption"></div>
+<select id="mode" aria-label="Discovery tool"><option>Possible missing links</option><option>Low-use bridges</option><option>Overlap &amp; originality check</option><option>Experimental research</option></select>
+<div id="findings" aria-live="polite"></div>
+</div>
+</div>
+</details>
 <details class="lesson"><summary>Field lesson · From a surveyed hillside to a gradient</summary>
 <p>Imagine a planar hillside. From one stake, you measure the elevation change over 100 horizontal feet east and 100 horizontal feet north on separate runs. Adjust each rise in feet, then turn the survey line clockwise from north.</p>
 <label>East rise <input id="east" type="range" min="-10" max="10" value="3"></label>
@@ -178,6 +208,66 @@ function explorer(name){
   picker.onchange=()=>study(preview,options[picker.selectedIndex])
   picker.onchange()
 }
+// Research comparisons are outside the scored graph.
+const experiments=[
+ ['Adaptive Pi',['Metric space','Circle','Distance','Arc length'], 'For one fixed metric and radius, does the proposed ratio differ from the circumference divided by diameter computed in that same metric?'],
+ ['ARP',['Derivative','Fixed point','Contraction mapping','Euler method'], 'Compare against exponential relaxation with the same initial state and forcing. Does a difference survive smaller time steps?'],
+ ['Gravity2',['Gradient','Laplacian','Divergence theorem','Least squares fit'], 'Can one frozen model predict held-out rotation curves better than a baseline with the same data and fitting budget?']
+]
+const inputsOf=new Map(rows.map(([n,,d])=>[n,d]))
+// Recommend a missing input if related entries repeatedly use it alongside a known one.
+const terms=text=>new Set(text.toLowerCase().match(/[a-z]{4,}/g)?.map(w=>w.replace(/s$/,''))||[])
+const notes=new Map(rows.map(([n,,,note])=>[n,terms(n+' '+note)]))
+const words=new Map(rows.map(([n])=>[n,terms(n)]))
+function evidence(target,n,v){
+  const exact=[...words.get(n)].filter(w=>notes.get(target).has(w)).length
+  const local=v.filter(peer=>primary.get(peer)===primary.get(target)).length
+  return {exact,local,weight:exact*5+Math.log2(1+v.length)+Math.log2(1+local)}
+}
+function suggest(target,known=inputsOf.get(target)){
+  const votes=new Map()
+  for(const [peer,deps] of inputsOf){
+    if(peer===target||!known.some(n=>deps.includes(n)))continue
+    for(const n of deps){
+      if(n===target||known.includes(n)||routes.get(target).has(n))continue
+      if(!votes.has(n))votes.set(n,[])
+      votes.get(n).push(peer)
+    }
+  }
+  return [...votes].filter(([,v])=>v.length>=2)
+    .sort(([a,x],[b,y])=>evidence(target,b,y).weight-evidence(target,a,x).weight||a.localeCompare(b,'en'))
+}
+const proposals=rows.flatMap(([target])=>suggest(target)
+  .filter(([n])=>!routes.get(n).has(target))
+  .map(([n,v])=>({target,n,v,...evidence(target,n,v)}))).filter(r=>r.exact&&r.exact===words.get(r.n).size&&r.local).sort((a,b)=>b.weight-a.weight)
+const bridges=rows.map(([name])=>name).filter(n=>edges.get(n).length<=3&&impact.get(n).length>0)
+  .sort((a,b)=>impact.get(b).length-impact.get(a).length)
+function compareInputs(a,b){
+  const shared=a.filter(n=>b.includes(n))
+  const total=new Set([...a,...b]).size
+  return {shared,total,ratio:total?shared.length/total:null}
+}
+function matches(name,deps){
+  return rows.filter(([n])=>n!==name).map(([n,,other])=>({n,...compareInputs(deps,other)}))
+    .filter(r=>r.ratio>0).sort((a,b)=>b.ratio-a.ratio||b.shared.length-a.shared.length||a.n.localeCompare(b.n,'en'))
+}
+const groups=[...new Set(primary.values())].sort()
+const colors=['#63dfc0','#edb575','#9cc8ff','#f697b1','#c4b3ff','#f3e481','#a2e483','#fb9a76','#7de2fa','#d69ff2','#e1e6ef']
+function spherePoint(i,count){
+  const y=1-2*(i+.5)/count, a=2.39996323*i, r=Math.sqrt(1-y*y)
+  return [Math.cos(a)*r,y,Math.sin(a)*r]
+}
+const stars=groups.flatMap((label,i)=>{
+  const center=spherePoint(i,groups.length),members=rows.filter(r=>r[5]===label)
+  return members.map(([name],j)=>({name,color:colors[i],xyz:spherePoint(j,members.length)
+    .map((v,k)=>center[k]*.72+v*.31)}))
+})
+function project([x,y,z],yaw,pitch){
+  const u=x*Math.cos(yaw)-z*Math.sin(yaw),v=x*Math.sin(yaw)+z*Math.cos(yaw)
+  const depth=v*Math.cos(pitch)+y*Math.sin(pitch),scale=3/(3-depth)
+  return [u*scale,(y*Math.cos(pitch)-v*Math.sin(pitch))*scale,scale]
+}
+
 function grades(e,n,az){
   const a=az*Math.PI/180
   return [Math.hypot(e,n),e*Math.sin(a)+n*Math.cos(a)]
@@ -256,5 +346,162 @@ function render(selected){
 }
 for(const control of [kind,metric,query,field])control.oninput=()=>render()
 render()
+function launchLab(){
+  const get=id=>document.getElementById(id)
+  const canvas=get('space'),ctx=canvas.getContext('2d'),picker=get('focus'),mode=get('mode')
+  const output=get('findings'),caption=get('caption')
+  const byName=new Map(rows.map(r=>[r[0],r]))
+  for(const n of [...byName.keys()].sort((a,b)=>a.localeCompare(b,'en')))add(picker,'option',n)
+  groups.forEach((g,i)=>add(get('legend'),'span','● '+g).style.color=colors[i])
+  let yaw=.4,pitch=-.1,zoom=1,down=null,hits=[],active='Determinant',candidate=0
+  let spinning=!window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  function draw(){
+    if(!ctx)return
+    ctx.clearRect(0,0,900,720)
+    hits=stars.map(star=>{
+      const [x,y,k]=project(star.xyz,yaw,pitch)
+      return {...star,x:450+x*292*zoom,y:360+y*292*zoom,k}
+    }).sort((a,b)=>a.k-b.k)
+    const lookup=new Map(hits.map(p=>[p.name,p]))
+    const selected=lookup.get(active)
+    const adjacent=new Set([...inputsOf.get(active),...edges.get(active)])
+    function line(p,q,color,width){
+      ctx.strokeStyle=color
+      ctx.lineWidth=width
+      ctx.beginPath()
+      ctx.moveTo(p.x,p.y)
+      ctx.lineTo(q.x,q.y)
+      ctx.stroke()
+    }
+    for(const [n,targets] of edges)for(const t of targets)line(lookup.get(n),lookup.get(t),'#aed5ee0d',1)
+    for(const n of adjacent)line(selected,lookup.get(n),'#bdf7e5a8',2)
+    for(const p of hits){
+      ctx.globalAlpha=adjacent.has(p.name)?1:Math.min(.92,.46*p.k)
+      ctx.fillStyle=p.color
+      ctx.beginPath()
+      ctx.arc(p.x,p.y,p.k*(adjacent.has(p.name)?7:4),0,Math.PI*2)
+      ctx.fill()
+    }
+    ctx.globalAlpha=1
+    ctx.beginPath()
+    ctx.arc(selected.x,selected.y,12,0,Math.PI*2)
+    ctx.fillStyle='#fff'
+    ctx.fill()
+    ctx.font='bold 23px system-ui'
+    const w=ctx.measureText(active).width+24,x=Math.min(900-w,Math.max(0,selected.x-w/2)),y=Math.max(0,Math.min(678,selected.y-60))
+    ctx.fillStyle='#081523ed'
+    ctx.fillRect(x,y,w,40)
+    ctx.fillStyle='#e3fff9'
+    ctx.fillText(active,x+12,y+28)
+  }
+  function spin(value){
+    spinning=value
+    get('spin').textContent=spinning?'Pause':'Rotate'
+  }
+  spin(spinning)
+  let last=0
+  function tick(time){
+    if(spinning&&get('lab').open&&time-last>40&&canvas.getBoundingClientRect().bottom>0){
+      yaw+=.004
+      draw()
+      last=time
+    }
+    requestAnimationFrame(tick)
+  }
+  if(ctx)requestAnimationFrame(tick)
+  get('spin').onclick=()=>spin(!spinning)
+  get('plus').onclick=()=>{zoom=Math.min(2.5,zoom*1.2);draw()}
+  get('minus').onclick=()=>{zoom=Math.max(.6,zoom/1.2);draw()}
+  get('home').onclick=()=>{zoom=1;yaw=.4;pitch=-.1;draw()}
+  canvas.onpointerdown=e=>{
+    spin(false)
+    canvas.setPointerCapture(e.pointerId)
+    down={x:e.clientX,y:e.clientY,yaw,pitch}
+  }
+  canvas.onpointermove=e=>{
+    if(!down)return
+    yaw=down.yaw+(e.clientX-down.x)*.01
+    pitch=down.pitch+(e.clientY-down.y)*.01
+    draw()
+  }
+  canvas.onpointercancel=()=>{down=null}
+  canvas.onpointerup=e=>{
+    if(!down)return
+    const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y)
+    down=null
+    if(moved>6)return
+    const rect=canvas.getBoundingClientRect()
+    const dist=p=>Math.hypot((e.clientX-rect.left)*900/rect.width-p.x,(e.clientY-rect.top)*720/rect.height-p.y)
+    const closest=hits.reduce((a,b)=>dist(a)<dist(b)?a:b)
+    if(dist(closest)<28)select(closest.name)
+  }
+  function jump(parent,n){
+    add(parent,'button',n).onclick=()=>select(n)
+  }
+  function select(n){
+    picker.value=active=n
+    caption.replaceChildren()
+    add(caption,'p',primary.get(n)+' · '+inputsOf.get(n).length+' inputs · '+edges.get(n).length+' direct uses')
+    add(caption,'button','Open '+n+' in Atlas').onclick=()=>{
+      field.value=query.value=''
+      kind.value='All'
+      render(n)
+      panel.scrollIntoView({block:'start'})
+    }
+    draw()
+    findings()
+  }
+  function overlap(n,d){
+    add(output,'p','Input overlap is shared inputs divided by distinct inputs across the pair. Sparse notes can yield 100% for different ideas. Neither originality nor equivalence follows from this score.')
+    const results=matches(n,d)
+    if(!results.length)add(output,'p','No shared inputs recorded. Originality is unknown.')
+    for(const r of results.slice(0,5)){
+      jump(output,r.n)
+      add(output,'p',Math.round(100*r.ratio)+'% shared · '+r.shared.length+'/'+r.total+' · '+r.shared.join(', '))
+    }
+  }
+  function findings(){
+    output.replaceChildren()
+    output.scrollTop=0
+    if(mode.selectedIndex===0){
+      add(output,'p','Review suggestions only. At least two entries share an input with the target and use the proposed input. One must be in the target field. Significant words in the proposed name must appear in the target name or note. No existing path may connect the pair.')
+      add(output,"p","Catalog check · Hiding one input at a time, the top three recovered 331 of 905 before display filters and 81 after. This measures recovery of recorded inputs, not the accuracy of new suggestions.")
+      const local=proposals.filter(p=>p.target===active||p.n===active)
+      add(output,'h3',local.length?'Related to '+active:'No local matches · showing all '+proposals.length)
+      for(const p of local.length?local:proposals){
+        add(output,'hr','')
+        jump(output,p.n)
+        add(output,'span',' → ')
+        jump(output,p.target)
+        add(output,'p',p.v.length+' supporting entries including '+p.v.slice(0,3).join(', ')+'.')
+        add(output,'p',byName.get(p.target)[3])
+      }
+    }else if(mode.selectedIndex===1){
+      add(output,'p','At most three direct uses, ranked by lost pairs. These may deserve more coverage. Counts describe this graph only.')
+      for(const n of bridges.slice(0,20)){
+        jump(output,n)
+        add(output,'p',edges.get(n).length+' direct uses · '+impact.get(n).length+' lost pairs')
+      }
+    }else if(mode.selectedIndex===2){
+      add(output,'h3',active)
+      overlap(active,inputsOf.get(active))
+    }else{
+      const menu=add(output,'select','')
+      menu.setAttribute('aria-label','Research candidate')
+      for(const [n] of experiments)add(menu,'option',n)
+      menu.selectedIndex=candidate
+      menu.onchange=()=>{candidate=menu.selectedIndex;findings()}
+      const [n,d,question]=experiments[candidate]
+      add(output,'p','Unranked research prompt. Suggested comparison topics only. No validated derivation or result is claimed.')
+      add(output,'h3',question)
+      for(const topic of d)jump(output,topic)
+      overlap(n,d)
+    }
+  }
+  mode.onchange=findings
+  picker.onchange=()=>select(picker.value)
+  select(active)
+}
+if(typeof window!=='undefined')launchLab()
 </script>
 </html>
