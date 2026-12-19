@@ -612,7 +612,7 @@ follow.onclick=()=>{
   render('Gradient')
   panel.scrollIntoView({block:'start'})
 }
-function render(selected){
+function render(selected,focusSelected=false){
   board.replaceChildren()
   panel.replaceChildren()
   const ranked=rows.filter(r=>(kind.value==='All'||kind.value===r[1])&&(!field.value||field.value===r[5]))
@@ -626,7 +626,7 @@ function render(selected){
     add(btn,'span',name)
     add(btn,'b',score)
     btn.setAttribute('aria-pressed',name===selected)
-    btn.onclick=()=>{render(name);panel.scrollIntoView({block:'start'})}
+    btn.onclick=()=>{render(name,true);panel.scrollIntoView({block:'start'})}
   }
   if(!selected){add(panel,'p','No matches. Try All or clear your search.');return}
   const [name,type,inputs,note,ref]=rows.find(r=>r[0]===selected)
@@ -643,7 +643,7 @@ function render(selected){
       field.value=''
       kind.value=rows.find(r=>r[0]===target)[1]
       query.value=''
-      render(target)
+      render(target,true)
       panel.scrollIntoView({block:'start'})
     }
   }
@@ -666,7 +666,10 @@ function render(selected){
     for(const target of all.sort())link(box,target)
   }
   const active=board.querySelector('[aria-pressed=true]')
-  if(active)board.scrollTop=active.offsetTop-board.firstElementChild.offsetTop
+  if(active){
+    board.scrollTop=active.offsetTop-board.firstElementChild.offsetTop
+    if(focusSelected)active.focus({preventScroll:true})
+  }
 
 }
 for(const control of [kind,metric,query,field])control.oninput=()=>render()

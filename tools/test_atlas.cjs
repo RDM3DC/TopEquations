@@ -2,7 +2,13 @@
 const assert = require('node:assert/strict')
 const html = require('node:fs').readFileSync('docs/atlas.html','utf8')
 function element(){
- return {selectedIndex:0,querySelector(){},value:'',children:[],append(e){this.children.push(e)},replaceChildren(){this.children=[]},setAttribute(){},scrollIntoView(){}}
+ return {
+  selectedIndex:0,value:'',children:[],attributes:{},offsetTop:0,
+  get firstElementChild(){return this.children[0]},
+  querySelector(selector){return selector==='[aria-pressed=true]'?this.children.find(e=>e.attributes['aria-pressed']==='true'):undefined},
+  append(e){this.children.push(e)},replaceChildren(){this.children=[]},
+  setAttribute(name,value){this.attributes[name]=String(value)},focus(){document.activeElement=this},scrollIntoView(){}
+ }
 }
 const document={createElement:element,getElementById:element}
 Function('assert','document','element',require('node:fs').readFileSync('docs/atlas-data.js','utf8')+'\n'+html.split('<script>')[1].split('</script>')[0]+ `
@@ -24,6 +30,21 @@ for(const [name,s] of scores){
   assert.equal(s[0],reach(name).length)
   assert.equal(s[5],Math.round(250*components.reduce((a,i,j)=>a+s[i]/maxima[j],0))/10)
 }
+kind.value='All'
+render('Circle')
+const rankingButton=board.children.find(btn=>btn.children[1].textContent==='Circle')
+rankingButton.focus()
+rankingButton.onclick()
+assert.equal(document.activeElement,board.querySelector('[aria-pressed=true]'))
+const relationshipButton=panel.children.find(c=>c.className==='map').children[1].children[0]
+relationshipButton.focus()
+relationshipButton.onclick()
+assert.equal(document.activeElement,board.querySelector('[aria-pressed=true]'))
+query.focus()
+query.value='circle'
+query.oninput()
+assert.equal(document.activeElement,query)
+query.value=''
 kind.value='All'
 metric.selectedIndex=5
 field.value='Surveying'
