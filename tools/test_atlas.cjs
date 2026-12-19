@@ -455,6 +455,26 @@ for(const i of [0,1,2])for(const j of [0,1]){
   assert.equal(controls.get('runs14').children.length,6)
 }
 
+assert.equal(goals15.length,12)
+assert.equal(links15.length,22)
+assert.equal(new Set(links15.map(([a,b])=>[Math.min(a,b),Math.max(a,b)].join())).size,22)
+for(const [id,goal] of goals15.entries()){
+ assert(goal[3].every(n=>primary.has(n)))
+ assert(neighbors15(id).length>0)
+ assert.equal(neighbors15(id).length,[1,2,3].reduce((s,f)=>s+neighbors15(id,f).length,0))
+ for(const [j] of neighbors15(id))assert(j!==id&&neighbors15(j).some(([k])=>k===id))
+}
+launchGoals15()
+for(const i of [0,1,2,3]){
+ controls.get('type15').selectedIndex=i
+ controls.get('order15').selectedIndex=1
+ controls.get('type15').onchange()
+ const buttons=controls.get('goalList15').children
+ assert.equal(buttons.length,12)
+ buttons.forEach(btn=>btn.onclick())
+}
+console.log(goals15.map(([name],i)=>[name,neighbors15(i).length]))
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)(assert,document,element)
