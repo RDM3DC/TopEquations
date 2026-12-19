@@ -61,15 +61,20 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 </div>
 <p id="totals" aria-live="polite"></p>
 <div class="hypControls">
-<select id="statusFilter" aria-label="Claim status"><option>All claims</option><option>Disproved</option><option>Still open in this test</option></select>
+<select id="statusFilter" aria-label="Claim status"><option>All claims</option><option>Disproved</option><option>Survived this test</option><option>Proved inequalities</option></select>
 <select id="claimPicker" aria-label="Generated inequality"></select>
 </div>
 <div id="witness">
 <canvas width="420" height="380" id="exampleGraph" aria-label="Example graph with numbered vertices. Edge list follows."></canvas>
 <div id="claimReport" aria-live="polite"></div>
 </div>
-<small>Finite evidence · no novelty assessment</small>
-<p>Each graph is undirected with no loops or repeated edges. Relabelings count separately. The first failure has the fewest vertices in this search. A surviving inequality may already be known or fail on a larger graph.</p>
+<details open><summary>Proof leaderboard · reuse within this collection</summary>
+<p>Eight direct proofs support eleven bounds for every finite simple undirected graph with at least one vertex. The engine chains inequalities and adds their constants. The starting arguments are human-readable mathematical proofs without formal machine verification. No originality claim is made.</p>
+<p>Each count excludes the rule itself. Select a rule to read its proof.</p>
+<div id="proofRank"></div></details>
+<small>Independent of the selected test size</small>
+<p>The extended offline run tested the 11 proved bounds on all 2,097,152 labeled seven-vertex graphs. No violations occurred.</p>
+<p>Each graph is undirected with no loops or repeated edges. Relabelings count separately. The first failure has the fewest vertices in this search. An equality example shows why the constant cannot be reduced. Only a general argument establishes the universal bound.</p>
 </details>
 <details id="lab" open>
 <summary>Discovery Lab · explore 500 objects in 3D</summary>
@@ -531,12 +536,15 @@ function launchLab(){
   select(active)
 }
 if(typeof window!=='undefined')launchLab()
-// Finite search domain: undirected simple graphs on 1–6 labeled vertices.
+// Finite search domain: undirected simple graphs on 1–7 labeled vertices.
 const traits=['Chromatic number','Clique number','Independence number','Vertex cover number',
   'Matching number','Domination number','Minimum degree','Maximum degree','Component count']
-const bits=Array.from({length:64},(_,i)=>i.toString(2).split('1').length-1)
+const bits=Array.from({length:128},(_,i)=>i.toString(2).split('1').length-1)
+// Synchronous scratch arrays. Each nonzero entry of the other three arrays is overwritten in subset order.
+const independent=new Uint8Array(128),clique=new Uint8Array(128),neighbors=new Uint8Array(128)
+const colorCounts=new Uint8Array(128),matching=new Uint8Array(128)
 function graphStats(n,mask){
-  if(!Number.isInteger(n)||n<1||n>6||!Number.isInteger(mask)||mask<0||mask>=2**(n*(n-1)/2))throw RangeError('Outside graph domain')
+  if(!Number.isInteger(n)||n<1||n>7||!Number.isInteger(mask)||mask<0||mask>=2**(n*(n-1)/2))throw RangeError('Outside graph domain')
   const adj=Array(n).fill(0),links=[]
   let edge=1
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++,edge*=2){
@@ -546,8 +554,8 @@ function graphStats(n,mask){
     adj[j]|=1<<i
   }
   const full=(1<<n)-1
-  const independent=new Uint8Array(64),clique=new Uint8Array(64),neighbors=new Uint8Array(64)
-  const colors=new Uint8Array(64),matching=new Uint8Array(64)
+  independent.fill(0)
+  clique.fill(0)
   independent[0]=clique[0]=1
   let alpha=0,omega=0,gamma=n
   for(let set=1;set<=full;set++){
@@ -558,12 +566,12 @@ function graphStats(n,mask){
     if(independent[rest]&&!(near&rest)){
       independent[set]=1
       alpha=Math.max(alpha,bits[set])
-      colors[set]=1
+      colorCounts[set]=1
     }else{
       // Try each independent color class containing the first vertex.
-      colors[set]=1+colors[rest]
+      colorCounts[set]=1+colorCounts[rest]
       const pool=rest&~near
-      for(let s=pool;s;s=(s-1)&pool)if(independent[s])colors[set]=Math.min(colors[set],1+colors[rest^s])
+      for(let s=pool;s;s=(s-1)&pool)if(independent[s])colorCounts[set]=Math.min(colorCounts[set],1+colorCounts[rest^s])
     }
     matching[set]=matching[rest]
     for(let m=near&rest;m;m&=m-1)matching[set]=Math.max(matching[set],1+matching[rest^(m&-m)])
@@ -576,7 +584,7 @@ function graphStats(n,mask){
     components++
   }
   const degree=adj.map(m=>bits[m])
-  return {n,mask,links,values:[colors[full],omega,alpha,n-alpha,matching[full],gamma,Math.min(...degree),Math.max(...degree),components]}
+  return {n,mask,links,values:[colorCounts[full],omega,alpha,n-alpha,matching[full],gamma,Math.min(...degree),Math.max(...degree),components]}
 }
 function generateBounds(limit){
   if(![5,6].includes(limit))throw RangeError('Choose five or six vertices')
@@ -637,25 +645,79 @@ function drawWitness(canvas,graph){
     ctx.fillText(String(i+1),x,y)
   })
 }
+// Direct mathematical arguments are supplied here. Only the chaining is automated.
+const coloringRef='https://people.computing.clemson.edu/~goddard/texts/graphTheory/chap5.pdf'
+const axioms=[
+ [0,3,1,'Give each vertex in a minimum vertex cover its own color. No two vertices outside the cover are adjacent, so one extra color suffices.','https://pure.tue.nl/ws/files/48172345/1206.5941v1'],
+ [0,7,1,'Color the vertices in any order. At each step at most the maximum degree many colors are blocked by already colored neighbors. One more color guarantees an available choice.',coloringRef],
+ [1,0,0,'Every pair of vertices in a clique is adjacent. They must all receive different colors in any proper coloring.',coloringRef],
+ [4,3,0,'A cover must meet each edge of a maximum matching. These edges share no endpoints, so each needs a different cover vertex.','https://people.cs.uchicago.edu/~laci/19graphs/geoff05.pdf'],
+ [5,2,0,'Take a largest independent set. Any outside vertex without a neighbor in the set could be added, contradicting maximality. Thus the set dominates the graph.','https://mathworld.wolfram.com/IndependenceNumber.html'],
+ [6,3,0,'A minimum cover omits some vertex because deleting any one vertex from the full vertex set leaves a cover. Every neighbor of an omitted vertex lies in the cover. Its degree is at least the minimum degree.'],
+ [6,7,0,'The minimum and maximum are taken over the same nonempty list of vertex degrees.'],
+ [8,5,0,'A dominating set must contain a vertex from each component. No vertex can dominate another component.']
+].map(([a,b,offset,note,ref])=>({a,b,offset,note,ref}))
+const boundText=c=>traits[c.a]+' ≤ '+traits[c.b]+(c.offset>0?' + '+c.offset:c.offset<0?' − '+(-c.offset):'')
+function derive(c,rules=axioms){
+  // Search simple chains. Each step adds its upper-bound constant.
+  const queue=[{node:c.a,cost:0,seen:[c.a],steps:[]}]
+  for(const state of queue){
+    if(state.node===c.b&&state.cost<=c.offset)return state.steps
+    for(const rule of rules){
+      if(rule.a!==state.node||state.seen.includes(rule.b))continue
+      queue.push({node:rule.b,cost:state.cost+rule.offset,seen:[...state.seen,rule.b],steps:[...state.steps,rule]})
+    }
+  }
+  return null
+}
+function showArgument(report,c,steps){
+  if(!steps)return
+  add(report,'h3',steps.length===1?'Direct proof':'Proof by chaining')
+  for(const step of steps){
+    add(report,'b',boundText(step))
+    add(report,'p',step.note)
+    if(step.ref)add(report,'a','Background reading ↗').href=step.ref
+  }
+  if(steps.length>1)add(report,'p','Substitute the second bound into the first and add the constants. This gives '+boundText(c)+'.')
+}
+
 function launchBounds(){
   const get=id=>document.getElementById(id)
   const picker=get('claimPicker'),filter=get('statusFilter'),limit=get('boundLimit')
   const report=get('claimReport')
   let result,list
-  const formula=c=>traits[c.a]+' ≤ '+traits[c.b]+(c.offset>0?' + '+c.offset:c.offset<0?' − '+(-c.offset):'')
+  const formula=boundText
+  const ranked=get('proofRank')
+  function rankProofs(){
+    ranked.replaceChildren()
+    const chains=result.claims.map(c=>derive(c)).filter(p=>p&&p.length>1)
+    const stats=axioms.map(rule=>({rule,count:chains.filter(p=>p.includes(rule)).length}))
+    for(const {rule,count} of stats.sort((a,b)=>b.count-a.count)){
+      const row=add(ranked,'div','')
+      add(row,'button',count+' · '+boundText(rule)).onclick=()=>{
+        filter.selectedIndex=3
+        refresh()
+        picker.selectedIndex=list.findIndex(c=>c.a===rule.a&&c.b===rule.b)
+        show()
+        picker.scrollIntoView({block:'center'})
+      }
+    }
+  }
   function show(){
     const c=list[picker.selectedIndex]
     if(!c)return
+    const steps=derive(c)
     const g=c.witness||c.tight
     drawWitness(get('exampleGraph'),g)
     report.replaceChildren()
-    add(report,'small',c.witness?'Disproved · first counterexample':'Survived finite test · equality example')
+    add(report,'small',c.witness?'Disproved · first counterexample':steps?'Proved · equality example':'Survived finite test · equality example')
     add(report,'h3',formula(c))
     const a=g.values[c.a],b=g.values[c.b]
     add(report,'p',traits[c.a]+' = '+a+' and '+traits[c.b]+' = '+b+'. The proposed upper bound is '+(b+c.offset)+'.')
     add(report,'p',c.failures.toLocaleString('en-US')+' failures in '+result.testing.toLocaleString('en-US')+' test graphs.')
     if(c.a===0&&c.b===1)add(report,'p','Try alternating two colors around this pentagon. The last vertex touches both colors, so you need a third. No three vertices form a triangle.')
     add(report,'p',g.n+' vertices · Edges '+(g.links.map(([x,y])=>(x+1)+'–'+(y+1)).join(', ')||'none'))
+    showArgument(report,c,steps)
     for(const i of [c.a,c.b])add(report,'button','Explore '+traits[i]).onclick=()=>{
       field.value=query.value=''
       kind.value='Invariant'
@@ -664,7 +726,7 @@ function launchBounds(){
     }
   }
   function refresh(){
-    list=result.claims.filter(c=>filter.selectedIndex===0||Boolean(c.witness)===(filter.selectedIndex===1))
+    list=result.claims.filter(c=>filter.selectedIndex===3?Boolean(derive(c)):filter.selectedIndex===0||Boolean(c.witness)===(filter.selectedIndex===1))
     picker.replaceChildren()
     for(const c of list)add(picker,'option',formula(c))
     picker.selectedIndex=0
@@ -672,6 +734,7 @@ function launchBounds(){
   }
   function run(){
     result=generateBounds(Number(limit.value))
+    rankProofs()
     const failed=result.claims.filter(c=>c.witness).length
     get('totals').textContent=result.claims.length+' hypotheses · '+failed+' disproved · '+(result.claims.length-failed)+' survived through '+limit.value+' vertices'
     refresh()
