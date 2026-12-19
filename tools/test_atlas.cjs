@@ -358,6 +358,59 @@ assert(controls.get('split11').textContent.includes('50.000%'))
 controls.get('grow11').onclick()
 assert(controls.get('local11').textContent.includes('unstable'))
 
+assert.equal(mesh12.edges.length,84)
+assert.equal(new Set(mesh12.routes.map(p=>p.join(','))).size,924)
+assert(mesh12.routes.every(p=>p.length===12))
+const close12=(a,b)=>assert(Math.abs(a-b)<1e-10,[a,b].join(' vs '))
+for(const b of [0,.25,2,4,8])for(const r of [.5,.85,1])for(const seed of [0,1,42]){
+  const a=network12(b,r,seed,40,10)
+  close12(a.probe.arrival,1)
+  assert(a.rest.every(x=>x>=0&&x<=1+1e-12))
+  for(const curve of [a.curved,a.alternate,a.oneWayCurve])close12(curve.total,2*Math.PI)
+  const brute=Array(84).fill(0)
+  let sum=0
+  for(const path of mesh12.routes){
+    const weight=Math.exp(b*path.reduce((v,k)=>v+a.rest[k],0))
+    sum+=weight
+    for(const k of path)brute[k]+=weight
+  }
+  brute.forEach((v,k)=>close12(v/sum,a.probe.flow[k]))
+  if(!b||r===1)close12(a.probe.share,a.frozen.share)
+  if(!b)assert.equal(a.probe.ties,924)
+  if(b>0){
+    const potential=(m,f)=>Math.log(f.partition)/b-m.reduce((s,x)=>s+x*x,0)/2
+    let m=seed12(seed)
+    for(let i=0;i<40;i++){
+      const f=route12(m,b)
+      const next=m.map((x,k)=>r*x+(1-r)*f.flow[k])
+      const increase=potential(next,route12(next,b))-potential(m,f)
+      const lower=(1-r*r)/2*m.reduce((s,x,k)=>s+(x-f.flow[k])**2,0)
+      assert(increase>=lower-1e-10)
+      m=next
+    }
+  }
+}
+for(const x of [0,.5,1])for(const flip of [false,true])close12(curvature12(Array(84).fill(x),flip).rms,0)
+const symmetric12=network12(4,.85,0,80,0)
+assert.equal(symmetric12.probe.ties,64)
+const wins12=new Set()
+for(let seed=1;seed<=100;seed++){
+  const a=network12(4,.85,seed,80,20),b=network12(4,.85,seed,80,0,true)
+  assert(a.driven.share>.996&&a.driven.ties===1)
+  assert(a.probe.share<.004)
+  assert.deepEqual(a.driven.path,a.probe.path)
+  wins12.add(a.driven.path.join('-'))
+  mesh12.reflection.forEach((j,i)=>close12(a.m[i],b.m[j]))
+}
+assert.equal(wins12.size,34)
+console.log('Distinct winners',wins12.size,'Symmetry ties',symmetric12.probe.ties)
+for(const [id,v] of Object.entries({bias12:4,retain12:.85,steps12:80,idle12:0,noise12:42}))document.getElementById(id).value=v
+document.getElementById('net12').getContext=()=>canvasContext
+launchNetwork12()
+for(const id of ['sym12','flip12','next12','drive12','pause12'])controls.get(id).onclick()
+for(let mode=0;mode<4;mode++){controls.get('layer12').selectedIndex=mode;controls.get('layer12').onchange()}
+assert.equal(controls.get('idle12').value,20)
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)(assert,document,element)
