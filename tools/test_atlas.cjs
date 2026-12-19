@@ -441,6 +441,20 @@ for(let i=0;i<3;i++){
   controls.get('next13').onclick()
 }
 
+assert.equal(rank14(0,false)[0].id,5)
+assert.equal(rank14(1,false)[0].id,4)
+assert.equal(rank14(2,true)[0].id,3)
+assert.equal(rank14(0,true)[4].f,null)
+assert.equal(rank14(0,false)[0].f,.72)
+console.log('Retention MAE',validate14())
+launch14()
+for(const i of [0,1,2])for(const j of [0,1]){
+  controls.get('order14').selectedIndex=i
+  controls.get('direction14').selectedIndex=j
+  controls.get('order14').onchange()
+  assert.equal(controls.get('runs14').children.length,6)
+}
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)(assert,document,element)
