@@ -288,6 +288,7 @@ def _page(title: str, body: str, updated: str, extra_head: str = "") -> str:
         <a href='./index.html'>Home</a>
         <a href='./core.html'>Core</a>
         <a href='./registry.html'>Registry</a>
+        <a href='./atlas.html'>Math Atlas</a>
         <a href='./rising.html'>Rising</a>
         <a href='./certificates.html'>Certificates</a>
         <a href='./submissions.html'>All Submissions</a>
