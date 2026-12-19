@@ -411,6 +411,36 @@ for(const id of ['sym12','flip12','next12','drive12','pause12'])controls.get(id)
 for(let mode=0;mode<4;mode++){controls.get('layer12').selectedIndex=mode;controls.get('layer12').onchange()}
 assert.equal(controls.get('idle12').value,20)
 
+const bench13=evaluate13(.1)
+assert(Math.abs(bench13.ambient-3.48230224906459)<1e-9)
+assert(Math.abs(bench13.compressed-43.10525810536962)<1e-9)
+assert(Math.abs(bench13.alternative-217.37402434128)<1e-8)
+assert.throws(()=>tc13(.05,500,.1),RangeError)
+for(let n=8;n<=16;n++)for(const s of evaluate13(n/100).samples){
+  assert(Math.abs(tc13(s.l,s.required,n/100)-300)<1e-9)
+  assert(tc13(s.l,s.w,(n+1)/100)<s.prediction)
+}
+for(const [b,expected] of [[-3,-122],[0,0],[3,9587]]){
+  const stats=batch13(b,.9,5000)
+  console.log(b,stats)
+  assert.equal(Math.round(stats.delta*600000),expected)
+  assert.deepEqual(stats.wind,[0,0])
+}
+for(const [id,v] of Object.entries({mu13:.1,step13:120}))document.getElementById(id).value=v
+document.getElementById('paths13').getContext=()=>canvasContext
+launch13()
+assert(controls.get('motion13').textContent.includes('42.5%'))
+for(let i=0;i<8;i++){
+  controls.get('material13').selectedIndex=i
+  controls.get('material13').onchange()
+  assert.equal(controls.get('table13').children.length,9)
+}
+for(let i=0;i<3;i++){
+  controls.get('policy13').selectedIndex=i
+  controls.get('policy13').onchange()
+  controls.get('next13').onclick()
+}
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)(assert,document,element)
