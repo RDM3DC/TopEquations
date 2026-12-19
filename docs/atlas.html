@@ -1,0 +1,1979 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Atlas · TopEquations</title>
+<style>
+*{box-sizing:border-box}body{background:#101925;color:#edf5fa;font:16px/1.5 system-ui;margin:5vh auto;padding:0 5%;max-width:1150px}
+a,small{color:#7ce3ca}small{letter-spacing:.12em;text-transform:uppercase}h1{font:normal 3.4rem Georgia;margin:.5em 0 0}
+p{color:#bacade;max-width:75ch}main,nav{display:flex;gap:15px;flex-wrap:wrap}section,article{flex:1 1 320px;min-width:0}
+article{background:#1b293b;border-radius:14px;padding:24px;align-self:flex-start}
+button,select,input{background:#172437;color:inherit;font:inherit;border:1px solid #39506a;border-radius:8px;padding:10px;max-width:100%}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#7ce3ca;background:#1c403f}
+section button{width:100%;display:flex;align-items:center;gap:12px;margin-bottom:6px;text-align:left}
+b{margin-left:auto;color:#7ce3ca}i{color:#a1b5cd;font-style:normal;font-size:.85em}
+nav{margin:24px 0}article button{margin:3px;text-align:left}h2{line-height:1.2}summary{cursor:pointer}details{margin:24px 0}
+
+section{position:relative;max-height:70vh;overflow:auto;padding-right:5px}
+article{padding:18px;overflow-wrap:anywhere}
+#panel:focus-visible{outline:3px solid #7ce3ca;outline-offset:3px}
+.map{text-align:center;margin:18px 0}
+.branch{display:flex;flex-direction:column;position:relative;margin-left:12px}
+.branch button{position:relative;margin:4px 0 4px 18px;text-align:left}
+.branch button:before{content:"";position:absolute;right:100%;width:20px;top:50%;border-top:1px solid #7ce3ca}
+.branch:before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid #7ce3ca}
+.hub{background:#7ce3ca;color:#101925;padding:10px;border-radius:8px;font-weight:bold}
+.map small{display:block;margin:7px 0}
+@media(max-width:760px){section{max-height:34vh}article{flex-basis:100%}nav{gap:7px}}
+button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:center;justify-content:space-between;max-width:330px}.lesson{border-left:3px solid #7ce3ca;padding-left:16px}summary{color:#7ce3ca}
+#lab{border:1px solid #39506a;border-radius:16px;padding:16px;background:#111e2d}
+#labgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:16px}
+#labgrid>div{min-width:0;overflow-wrap:anywhere}
+#sky{border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at center,#173149,#07111f)}
+#space{width:100%;display:block;touch-action:none;cursor:grab}
+#camera{margin-top:8px}#lab button{padding:6px 10px;margin:3px 1px}
+#lab p,#legend{font-size:14px}#legend span{display:inline-block;margin-right:12px}
+#lab select{width:100%;text-overflow:ellipsis}#lab label{gap:10px;max-width:100%}
+#mode{border-color:#7ce3ca;margin:14px 0 6px}
+#findings{max-height:440px;overflow:auto}
+#findings h3{font-size:17px;margin:10px 0}
+#findings hr{border:none;border-top:1px solid #39506a}
+@media(max-width:760px){#labgrid{grid-template-columns:100%}#lab{padding:10px}}
+
+#hypotheses{border:1px solid #39506a;background:#111e2d;border-radius:16px;padding:16px}
+.hypControls{display:flex;flex-wrap:wrap;gap:8px}
+.hypControls select{min-width:0;text-overflow:ellipsis}
+#totals{color:#7ce3ca}
+#witness{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:18px 0}
+#exampleGraph{width:min(100%,290px);height:auto;margin:auto;background:#0c1522;border-radius:12px}
+#claimReport{flex:1 1 300px;min-width:0;overflow-wrap:anywhere}
+#claimReport button{margin:3px}
+
+.research8{padding:16px;border:1px solid #39506a;border-radius:16px;background:#111e2d}
+.productView{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+#productGraph{width:min(100%,300px);height:auto;margin:auto}
+#productNote{flex:1 1 280px;min-width:0;overflow-wrap:anywhere}
+#trace8{display:block;width:min(100%,740px);background:#091622;border-radius:10px}
+
+.wrap12{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
+.wrap12 progress{width:100%;accent-color:#7ce3ca}
+.wrap12 label{max-width:100%;gap:10px}.wrap12 input{min-width:0}
+.buttons12 button{margin:2px}
+@media(max-width:760px){.wrap12{grid-template-columns:100%}}
+.research8 table{width:100%;border-collapse:collapse}.research8 td,.research8 th{padding:8px;border-bottom:1px solid #34475b;text-align:right}.research8 td:first-child,.research8 th:first-child{text-align:left}
+#goalDetail15 div{border-top:1px solid #39506a;padding-top:10px}#goalDetail15 small{display:block}#goalDetail15 button{text-align:left}
+.strategy-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.strategy-controls label{display:flex;flex-direction:column;align-items:start;gap:3px;max-width:100%;font-size:14px;color:#bacade}
+.strategy-controls input[type=number]{width:110px}
+.strategy-controls .strategy-check{flex-direction:row;align-items:center;padding:8px 0}
+.strategy-controls input[type=checkbox]{accent-color:#7ce3ca}
+.strategy-verdict{border:1px solid #39506a;background:#182b37;border-radius:10px;padding:12px;margin:10px 0}
+.strategy-table{overflow-x:auto}
+#strategies17 table{width:100%;border-collapse:collapse}
+#strategies17 th,#strategies17 td{padding:8px;text-align:left;border-bottom:1px solid #39506a;vertical-align:top}
+#strategies17 td button{text-align:left}
+.strategy-inspect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0;align-items:start}
+#strategyPicture svg{width:100%;max-width:440px;display:block;background:#0c1522;border-radius:12px}
+#strategyPicture{min-width:0;overflow:auto}
+#strategyDetail{min-width:0;overflow-wrap:anywhere}
+#strategyInput{display:block;width:100%;background:#172437;color:inherit;border:1px solid #39506a;border-radius:8px;padding:10px;margin:8px 0;font:14px/1.4 monospace}
+#strategies17 [hidden]{display:none!important}
+@media(max-width:760px){.strategy-inspect{grid-template-columns:100%}}
+</style>
+<a href="./index.html">← TopEquations</a>
+<h1>Math Atlas</h1>
+<small>500 objects · 7 collections · 11 fields</small>
+<p><a href="#strategies17">Strategy leaderboard</a> · <a href="#openai16">OpenAI research</a> · <a href="#goals15">Research goals</a> · <a href="#board">Mathematical rankings</a></p>
+<details open id="openai16" class="research8">
+<summary>OpenAI mathematics research catalog</summary>
+<p>Explore the ten August advances and selected additional releases through October 2026. Each entry links to its source and related research goals. Verification labels describe the release reports.</p>
+<div class="hypControls">
+<select id="group16" aria-label="Release group"><option>All releases</option><option>Ten advances</option><option>Other releases</option></select>
+<select id="field16" aria-label="Field"><option value="">All fields</option></select>
+<input id="query16" placeholder="Search results" aria-label="Search results">
+</div>
+<p id="count16" aria-live="polite"></p>
+<div style="display:flex;gap:16px;flex-wrap:wrap"><section id="list16"></section><article id="detail16"></article></div>
+</details>
+<details open id="strategies17" class="research8">
+<summary>Strategy leaderboard · Search and optimization</summary>
+<p>Compare strategies on the same instance. Select a result to inspect its route or chosen items. Exact checks and mathematical bounds can establish when a result is optimal for that instance.</p>
+<div class="strategy-controls">
+<label>Problem <select id="strategyProblem"><option value="TSP">Traveling salesman</option><option value="Knapsack">0/1 knapsack</option></select></label>
+<label>Size <select id="strategySize"></select></label>
+<label id="strategyLayoutLabel">Layout <select id="strategyLayout"><option value="random">Random</option><option value="clusters">Clusters</option><option value="ring">Ring</option><option value="grid">Grid</option></select></label>
+<label id="strategyCapacityLabel">Capacity <input id="strategyCapacity" type="number" min="1" max="2000" value="45"></label>
+<label>Seed <input id="strategySeed" type="number" min="0" max="4294967295" step="1" value="42"></label>
+<label class="strategy-check"><input id="strategyExact" type="checkbox" checked> Run exact solver</label>
+<button id="strategyRun" type="button">Compare</button>
+<button id="strategyNext" type="button">Next seed</button>
+</div>
+<p id="strategyMessage" role="status"></p>
+<div id="strategyVerdict" class="strategy-verdict" aria-live="polite"></div>
+<div class="strategy-table"><table><thead><tr><th>Rank</th><th>Strategy</th><th>Score</th><th>Bound gap</th><th>Result</th></tr></thead><tbody id="strategyRows"></tbody></table></div>
+<div class="strategy-inspect">
+<div id="strategyPicture"></div>
+<div id="strategyDetail"></div>
+</div>
+<button id="strategyExport" type="button">Save benchmark JSON</button>
+<details>
+<summary>Compare across 20 generated instances</summary>
+<p>Run the same strategies on 20 consecutive seeds with the current size and layout or capacity. Exact solvers provide the reference for every instance. Rank by mean relative distance from the optimum.</p>
+<button id="strategyStudy" type="button">Run 20-seed study</button>
+<button id="strategyStudyExport" type="button" hidden>Save study JSON</button>
+<p id="strategyStudyMessage" role="status"></p>
+<div class="strategy-table"><table id="strategyStudyTable"></table></div>
+</details>
+<details>
+<summary>Try your own instance</summary>
+<p>Load a JSON object for the selected problem. TSP accepts 3–14 integer points from 0 to 1000, or a symmetric positive integer distance matrix satisfying the triangle inequality. Knapsack accepts up to 80 items with positive integer weights and values, and capacity up to 2000.</p>
+<p>Use <code>{"points":[[0,0],[10,0],[0,10]]}</code> for TSP or <code>{"capacity":10,"items":[{"weight":4,"value":8},{"weight":7,"value":12}]}</code> for knapsack. Point distances round up to whole units.</p>
+<button id="strategyEdit" type="button">Copy current instance into editor</button>
+<textarea id="strategyInput" rows="7" aria-label="Custom instance JSON" spellcheck="false"></textarea>
+<button id="strategyLoad" type="button">Load custom instance</button>
+</details>
+<details>
+<summary>How the results are checked</summary>
+<p>For TSP, lower scores are better. The lower bound uses a minimum spanning tree on all but the first city plus the two cheapest edges from that city. Every tour is at least this long. The exact solver examines all subsets with dynamic programming, up to 14 cities. Christofides uses an exact minimum-weight matching here.</p>
+<p>For knapsack, higher scores are better. The upper bound allows fractional items and rounds down to an integer. The exact solver uses capacity-based dynamic programming. The bound gap is the difference between a feasible score and its bound in score units.</p>
+<p>A result is proven optimal when it matches a valid bound or the exact solver. A better feasible result proves a lower-ranked result is not optimal. Without either check, the leader remains uncertified. Ties share rank. These checks apply to one instance.</p>
+<p>Sources <a href="https://research.ibm.com/publications/a-dynamic-programming-approach-to-sequencing-problems">Held and Karp, dynamic programming</a> · <a href="https://doi.org/10.1287/opre.18.6.1138">Held and Karp, 1-trees</a> · <a href="https://doi.org/10.1007/s43069-021-00101-z">Christofides, metric TSP</a>.</p>
+</details>
+<details>
+<summary>Other problems to add</summary>
+<p>These entries are research candidates. They do not run in this benchmark yet.</p>
+<ul>
+<li><strong>Shortest path</strong> · Compare Dijkstra and A* on nonnegative edges. Verify the path cost against an exact shortest-path result.</li>
+<li><strong>Maximum flow</strong> · Compare augmenting-path strategies. A matching cut capacity certifies the maximum flow.</li>
+<li><strong>Job scheduling</strong> · Compare priority rules against an exact small-instance solver. Report the objective and constraints for each model.</li>
+</ul>
+</details>
+</details>
+<details open id="goals15" class="research8">
+<summary>Goal leaderboard · 12 ambitions and 22 connections</summary>
+<p>Choose a goal to see its next test, related mathematics and links to other projects. Priority follows our current interests. The number on the right counts visible connections. Neither measure estimates the chance of success.</p>
+<div class="hypControls">
+<select id="order15" aria-label="Rank goals"><option>Research priority</option><option>Most connections</option></select>
+<select id="type15" aria-label="Filter connections"><option>All connections</option><option>Shared tests</option><option>Shared tools</option><option>Hypotheses</option></select>
+</div>
+<p>Tests and tools are proposed work. Hypotheses are speculative. Evidence for one goal does not establish another.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px"><section id="goalList15"></section><article id="goalDetail15" aria-live="polite"></article></div>
+</details>
+<details open class="research8">
+<summary>Pressure-release Lab · What did Hg1223 retain?</summary>
+<p>Five experiments from one study. Each compares a transition onset under pressure on cooling with the onset after release to ambient pressure. Experiments 1 and 2 reused sample S1. These are not five independent replications.</p>
+<select id="order14" aria-label="Rank experiments"><option>Highest ambient onset</option><option>Largest fraction retained</option><option>Lowest starting pressure</option></select>
+<select id="direction14" aria-label="Post-release measurement"><option>Warming after release</option><option>Cooling after release</option></select>
+<div style="overflow-x:auto"><table id="runs14"></table></div>
+<p id="lead14" aria-live="polite"></p>
+<p>Pressure in GPa. All temperatures in K. Retained fraction = (after − 133)/(loaded − 133), using the paper’s common pristine reference. This describes the change in onset, not superconducting volume or lifetime. The dash means no corresponding reading in the selected curves.</p>
+<p><b>Best documented time check · Experiment 4</b></p>
+<p>Sample S3 started at 149 K after release. The authors tracked it inside the pressure cell at ambient pressure, stored at 77 K for three days with thermal cycling. They reported a slight decline. This does not establish three-day stability for the 151 K sample or stability during room-temperature storage.</p>
+<details><summary>Test a simple memory hypothesis</summary>
+<p>Can one retention fraction describe all four 4.2 K quenches? For each run, use the mean retained fraction from the other three warming runs to estimate its ambient onset.</p>
+<p id="validation14"></p>
+<p>This small comparison cannot identify a mechanism. The 77 K quench is outside the comparison. Experiments 2 and 3 both reached 147 K, yet their reported warming transition widths were 19 K and 7 K respectively. Ranking by onset alone misses that difference.</p>
+<p>Next discriminating measurement · Compare matched samples at equal elapsed times after release using the same warming schedule. Record onset, zero resistance and magnetic shielding separately. A decay model needs time-resolved data.</p>
+</details>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12993975/">Deng et al., PNAS (2026) · Fig. 2 and supplementary Fig. S5</a>
+</details>
+<details class="research8" open>
+<summary>Superconductivity Lab · 300 K at ambient pressure</summary>
+<p>How closely can a simple electron–phonon model reproduce reported transition temperatures? Compare the two pressure groups separately. No material here has demonstrated the target.</p>
+<label>Repulsion μ* <input id="mu13" type="range" min=".08" max=".16" step=".01" value=".10"></label>
+<p id="mae13" aria-live="polite"></p>
+<div style="overflow-x:auto"><table id="table13"></table></div>
+<p>Temperatures in kelvin. Pressure pairs give the model input pressure followed by the measurement pressure in GPa. Zero denotes ambient pressure. Error is model minus reported temperature.</p>
+<p id="sensitivity13"></p>
+<label>Inspect <select id="material13"></select></label>
+<p id="target13"></p>
+<details><summary>What the model assumes and where the numbers come from</summary>
+<p>Use the simplified <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=935673">McMillan–Allen–Dynes expression</a> with both correction factors set to one. T𝚌 = (ωlog / 1.2) exp[−1.04(1 + λ)/(λ − μ*(1 + 0.62λ))]. The coupling λ and logarithmic phonon scale ωlog are inputs. The assumed repulsion μ* is shared across materials. No parameters are fitted here.</p>
+<p><a href="https://www.physics.rutgers.edu/~eyuzbash/papers/adv_mat_2025_supp.pdf">Supplementary tables S3–S5</a> supply S3 inputs, the alternate S4 sulfur hydride row, and S5 reference temperatures for Hg, Nb, Nb₃Sn and ThH₁₀. Other references cover <a href="https://www.nature.com/articles/35065039">MgB₂</a>, <a href="https://www.nature.com/articles/s41467-021-25372-2">yttrium hydrides</a> and <a href="https://www.nature.com/articles/s41467-019-10552-y">H₃S</a>.</p>
+<p>These literature values mix calculations, observations and slightly different pressures. The comparison is descriptive, with no independent holdout. Strong coupling and multiple bands can require richer models. Pressure enters only through supplied inputs. There is no pressure extrapolation, phase stability test or prediction for cuprates.</p>
+<p>Keep separate benchmarks for <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12993975/">151 K reported for pressure-quenched Hg1223 at ambient pressure</a> and <a href="https://www.nature.com/articles/s41586-026-11438-y">onsets above 270 K in La–Sc–H under 195–268 GPa</a>. A transition onset alone does not establish zero resistance at the target.</p>
+</details></details>
+<details class="research8" open>
+<summary>Moving sources · Does shared memory change motion?</summary>
+<p>Two walkers leave fading trails on an unbounded square lattice. At each step, each chooses a neighboring site using heading persistence, trail preference and random noise. Compare shared and private trails with identical random draws.</p>
+<div><button id="example13">Example 47</button> <button id="next13">Next trial</button> <select id="policy13" aria-label="Trail response"><option>Follow trails</option><option>Ignore trails</option><option>Avoid trails</option></select></div>
+<label>Step <input type="range" min="1" max="120" value="120" id="step13"></label>
+<canvas id="paths13" width="800" height="410" style="width:100%;max-width:800px;background:#091622" aria-label="Private trails on left, shared trails on right, both at the same scale"></canvas>
+<p id="motion13"></p>
+<p>Example 47 was chosen to illustrate a strong difference. For the full 5,000 paired starts per setting, the mean fraction of time within three units was</p>
+<div style="overflow-x:auto"><table><tr><th>Response</th><th>Private</th><th>Shared</th><th>Change in percentage points ± 1 SE</th></tr>
+<tr><td>Follow</td><td>3.220%</td><td>4.818%</td><td>+1.598 ± 0.089</td></tr>
+<tr><td>Ignore</td><td>1.862%</td><td>1.862%</td><td>0</td></tr>
+<tr><td>Avoid</td><td>1.844%</td><td>1.824%</td><td>−0.020 ± 0.038</td></tr></table></div>
+<p>No trajectory met the two-turn criterion. Following shared trails increased proximity in this simulation. Avoidance produced no clear separation effect. The rule explicitly rewards or penalizes trails. It contains no direct pair force and supplies no gravitational or superconductivity evidence.</p>
+<details><summary>Experiment design and limitations</summary>
+<p>Each trial starts at (−4,−2) and (4,2), heading east and west. Both mark their sites before moving. Score = heading bonus (1.8 forward, −2 backward, zero sideways) + β × 0.9ᵃᵍᵉ for a previously visited site + independent standard Gumbel noise. Use β = 3, 0 or −3. The most recent visit resets age. A shared walker reads either trail. A private walker sees its own only.</p>
+<p>Each trial uses 120 simultaneous moves. Standard errors use the 5,000 paired differences. The orbit screen requires two net turns of the relative vector from entry while separation stays in [2,8]. Initial positions, horizon and lattice restrict interpretation. This is a discrete extension with new rules, separate from the fixed-endpoint route experiment.</p>
+</details></details>
+<details open class="research8">
+<summary>Network Lab · How long does a route survive?</summary>
+<p>One unit of signal travels from S to T along 924 possible paths. Every route takes twelve steps, moving right or down. Used edges get easier to traverse. Stop the drive, then send one probe without reinforcing the network.</p>
+<div class="buttons12"><button id="drive12">Drive</button> <button id="pause12">Rest 20 rounds</button> <button id="sym12">Exact symmetry</button> <button id="flip12">Reflect seed</button> <button id="next12">New seed</button></div>
+<div class="wrap12">
+<div>
+<canvas id="net12" width="580" height="580" style="width:100%;background:#091622;border-radius:12px" aria-label="Seven by seven signal network from upper left to lower right. Line thickness shows probe flow."></canvas>
+<p id="key12"></p>
+</div>
+<div>
+<label>Routing bias β <input id="bias12" type="range" min="0" max="8" step=".25" value="4"></label>
+<label>Retention r <input id="retain12" type="range" min=".5" max="1" step=".01" value=".85"></label>
+<label>Driven rounds <input id="steps12" type="range" min="0" max="160" value="80"></label>
+<label>Idle rounds <input id="idle12" type="range" min="0" max="100" value="0"></label>
+<label>Seed <input id="noise12" type="range" min="0" max="100" value="42"></label>
+<p id="params12"></p>
+<p id="peak12" aria-live="polite"></p>
+<div id="shares12"></div>
+<p id="retained12"></p>
+<select id="layer12" aria-label="Network view"><option>Probe flow</option><option>Stored memory</option><option>Angle defects ↘</option><option>Angle defects ↙</option></select>
+<p id="defects12"></p>
+</div></div>
+<details><summary>How to read the controls</summary>
+<p>Each bar shows the most probable individual route in that condition. Frozen holds initial edge memories fixed. One-way memory learns from the same frozen traffic each round. Feedback recomputes traffic after each update. Both learning models decay during rest. The final probe reads the network without changing it.</p>
+<p>Seed 0 starts every edge at zero and preserves reflection and reversal symmetry by averaging equivalent edges after each update. Other seeds start each edge between 0 and 0.01. A mirror swaps grid axes. Even unbiased traffic uses some edges more often because more routes pass through them.</p>
+<p>For a reproducible comparison, try Drive, then Rest 20 rounds. At β = 4, r = 0.85 and 80 driven rounds, seeds 1–100 selected 34 distinct winning routes. A fixed pair of endpoints supplies a direction. The model tests route selection under drive.</p>
+</details>
+<details><summary>Why reinforcement settles and memory fades</summary>
+<p>For edge memories m, each path P receives probability proportional to exp(β Σₑ∈P mₑ). Let F be the resulting vector of edge shares. During drive m′ = rm + (1 − r)F. During rest m′ = rm. Thus after j idle rounds the memory is exactly rʲ times the last driven state. For r &lt; 1 the probe eventually returns to uniform routing. For any finite rest with r positive, all route log weights scale by the same positive factor. Their mathematical ordering stays fixed even as their probabilities converge. The display groups weights within a relative tolerance of 10⁻¹² as ties. At r = 1 no learning occurs.</p>
+<p>For β &gt; 0 define L = log(Σₚ exp(β Σₑ∈P mₑ))/β. Its gradient is F and its Hessian is β times the covariance matrix of the path edge indicators, hence positive semidefinite. Set V = L − ‖m‖²/2. The supporting plane inequality for L gives</p>
+<p><b>V(m′) − V(m) ≥ (1 − r²) ‖F − m‖² / 2.</b></p>
+<p>The memory stays in a bounded box. Under constant drive and r &lt; 1 the squared residuals have finite sum, so F − m approaches zero. This permits multiple limiting routes and does not guarantee a single winning path. With β = 0, F is constant and the update is ordinary exponential smoothing.</p>
+</details>
+<details><summary>What curvature measures here</summary>
+<p>Assign length 1 − 0.18m to each edge. Because every route has twelve edges, the routing rule favors shorter paths in this metric. Split each square into two triangles using a diagonal whose squared length equals half the sum of the four squared sides. Use the cosine rule to sum incident angles at each of the 25 interior vertices. The defect is 360° minus that sum. RMS is the root mean square across these vertices.</p>
+<p>Uniform edge lengths give zero interior defect. Compare both diagonal choices to see how the inferred curvature depends on the triangulation. Diagonals are measurement aids only. The route model can be written entirely in edge weights, so the measured curvature supplies no independent gravitational prediction.</p>
+</details>
+</details>
+<details open class="research8">
+<summary>Feedback Lab · When does a small preference persist?</summary>
+<p>Two perpendicular paths share one unit of signal. A stronger path receives more signal, and the difference reinforces its direction for the next round. The paths can turn together as the stored geometry evolves.</p>
+<button id="fade11">Fade</button> <button id="critical11">Threshold</button> <button id="grow11">Reinforce</button> <button id="stabilize11">Same gain · 45°</button> <button id="turn11">Rotating stress test</button> <button id="flip11">Reverse seed</button>
+<label>Retention <input type="range" min="0.4" max="0.9" step="0.05" value="0.75" id="retain11"></label>
+<label>Gain <input type="range" min="0" max="0.5" step="0.05" value="0.4" id="gain11"></label>
+<label>Sensitivity <input type="range" min="0" max="2" step="0.1" value="1" id="sensitivity11"></label>
+<label>Turn per round <input type="range" min="0" max="90" step="1" value="0" id="rotate11"></label>
+<label>Initial bias <input type="range" min="-0.2" max="0.2" step="0.01" value="0.05" id="seed11"></label>
+<p id="params11"></p>
+<b id="split11" aria-live="polite"></b>
+<canvas width="720" height="300" style="display:block;width:min(100%,720px);background:#091622;border-radius:12px;margin:12px auto" id="signal11" aria-label="Path A share over 100 rounds. Numerical comparisons below."></canvas>
+<p>Path A share by round · <b>matrix in teal</b> · <span style="color:#ffb168">scalar in orange dashes</span> · feedback off in pale dots. The exact nonlinear control overlaps the matrix.</p>
+<p id="slope11"></p><p id="local11"></p>
+<p id="compare11"></p><div id="off11"></div><div id="scalar11"></div><div id="nonlinear11"></div>
+<details><summary>Fixed paths · why the threshold is exact</summary>
+<p>The seed m sets H = diag(exp m, exp(−m)). For fixed paths the whole system reduces to m′ = rm + g tanh(βm), where r is retention, g is gain and β is sensitivity. The slope at zero is r + gβ.</p>
+<p>At or below one, tanh x &lt; x for x &gt; 0 ensures every positive state shrinks toward zero. Above one the map is increasing and strictly concave on the positive half-line, and its ratio to m tends to r &lt; 1. It crosses the identity once at a positive state. Iteration approaches this state from either side without overshooting. Odd symmetry supplies the negative branch.</p></details>
+<details><summary>Rotating paths · stability and controls</summary>
+<p>This is an experimental discrete signal-routing model. Each path weight is the quadratic form of the current determinant-one matrix H on its unit direction. Raise the two positive weights to power β and normalize to sum to one. Let D be share A minus share B. Relax H to Hʳ, then apply the Matrix Lab pulse of strength gD in direction n = (cos 2θ, sin 2θ), where θ is the physical angle of path A.</p>
+<p>In the Matrix Lab coordinates z = (x,y), h = √(1 + ‖z‖²). The same imbalance is tanh(β atanh(n·z/h)). Scale z by sinh(r asinh ‖z‖)/‖z‖, using r at zero, then use the two-coordinate boost. These steps exactly reproduce the matrix for arbitrary turns. No distinct gravitational effect follows.</p>
+<p>Near balance, the rotating-frame update is a rotation by −2 times the turn angle after diagonal scaling by r + gβ and r. Its trace is (2r + gβ) cos(2 turn) and its determinant is r(r + gβ). The largest eigenvalue magnitude predicts local growth or decay. At magnitude one a linear test is inconclusive.</p>
+<p>Feedback off keeps the same seed, rotating readouts and relaxation with zero gain. The scalar approximation retains only the current half log weight ratio, applies the fixed-path rule and projects onto the next axis, discarding transverse information. Its failure applies to this approximation only.</p></details>
+</details>
+<details class="research8" open>
+<summary>Matrix memory · Can we tell which pulse came first?</summary>
+<p>Start at the identity matrix. Apply A then B, or B then A. A points along the horizontal axis. The angle controls B in the two-coordinate plot. The principal axis of its matrix turns by half this angle.</p>
+<label>Strength A <input type="range" min="0" max="1.5" step="0.05" value="1" id="strengthA10"></label>
+<label>Strength B <input type="range" min="0" max="1.5" step="0.05" value="1" id="strengthB10"></label>
+<label>Direction <input type="range" min="0" max="360" step="1" value="90" id="direction10"></label>
+<label>Probe strength <input type="range" min="0" max="1.5" step="0.05" value="0.5" id="probe10"></label>
+<p id="params10"></p>
+<button id="parallel10">Parallel</button> <button id="cross10">Quarter turn</button> <button id="reverse10">Opposite</button>
+<canvas id="map10" width="720" height="400" style="display:block;width:min(100%,720px);margin:14px auto;background:#091622" aria-label="Teal AB and orange BA state vectors on an equal half-trace circle"></canvas>
+<p id="verdict10" aria-live="polite"></p>
+<p id="same10"></p><b id="distance10"></b>
+<p id="probeRead10"></p><p id="match10"></p>
+<p>Each probe starts from a fresh copy of the final state. The circle marks equal half-trace in the projected x,y plane. The plot rescales automatically. State distance uses the hyperbolic metric with f = 1.</p>
+<details open><summary>Can a fixed linear filter mimic the order gap?</summary>
+<p>Separate control with both strengths set to A. Fit a vector filter z′ = ρz + kn and linear probe readout to the 90° gap. Then change the angle. Compare the length of the two-probe difference vector.</p>
+<b id="linearResult10"></b>
+<p>For this filter the order gap is a constant times ‖n₂ − n₁‖. Direct multiplication for equal pulses gives an extra factor (1 + cos θ) in the matrix gap after calibration. Try Opposite. At positive A and probe strength the filter predicts a gap where the matrix has none. The nonlinear two-coordinate control still matches.</p></details>
+<details><summary>Why the first reading hides order</summary>
+<p>Use symmetric positive definite H of determinant one. Write H = [[h+x,y],[y,h−x]], so h = √(1+x²+y²). Each pulse sends H to S H Sᵀ with S = cosh(t/2)I + sinh(t/2)[[cos θ,sin θ],[sin θ,−cos θ]]. This discrete experiment uses the <a href="https://github.com/RDM3DC/Groks-Matrix-PI_a">QG08 state coordinates</a> and introduces its own pulse rule.</p>
+<p>For unit direction n and vector z = (x,y), direct multiplication gives h′ = h cosh t + (n·z) sinh t and z′ = z + [(cosh t − 1)(n·z) + h sinh t]n. Reconstruct h from z before every step. This ordinary two-number update exactly reproduces the matrix for any pulse sequence.</p>
+<p>Starting from identity, either order has h = cosh A cosh B + cos θ sinh A sinh B. Equal h and determinant imply equal eigenvalues. Each additional probe reads one projection of the difference, scaled by sinh of its strength. At equal h the hyperbolic separation is 2 asinh(‖Δz‖/2).</p>
+</details>
+<details><summary>Can one continuous memory coordinate suffice?</summary>
+<p>Consider a separate family with one fixed positive pulse strength A and every possible first direction. Allow a later choice of either axis probe at strength t &gt; 0. A continuous scalar encoder takes equal values at some opposite directions because the difference changes sign over a half-turn. With only that scalar retained, a deterministic decoder gives the same answer for both histories for each probe.</p>
+<p>Opposite vectors differ by 2 sinh(A) in length of their difference. At least one axis sees a component of magnitude ≥ 2 sinh(A)/√2. Hence at least one prediction misses by ≥ sinh(A) sinh(t)/√2. Two continuous real coordinates suffice exactly.</p>
+<b id="floor10"></b>
+<p>This lower bound concerns all possible directions, not the displayed two orders. It assumes no stored history outside the scalar. It does not exclude encoding a finite menu with one number. The experiment gives no distinct gravitational prediction.</p>
+</details></details>
+<details class="research8" open>
+<summary>Memory Lab · Can one number remember the walk?</summary>
+<p>Both triangles have perimeter 1, turn through 360° and return to their starting position and heading. Each corner supplies a pulse equal to its exterior turn divided by 180°. The clock advances once per corner regardless of side length.</p>
+<canvas id="plot9" width="680" height="275" style="width:min(680px,100%);background:#0c1522" aria-label="Two closed triangle walks with the starting vertices marked"></canvas>
+<label>Retention r <input type="range" min="0.05" max="0.95" step="0.05" value="0.25" id="rateR"></label>
+<label>Retention s <input type="range" min="0.05" max="0.95" step="0.05" value="0.75" id="rateS"></label>
+<label>Input direction <input type="range" min="0" max="360" value="0" id="angle9"></label>
+<p id="parameters9"></p>
+<button id="collapse9">Match rates</button> <button id="reset9">Reset</button>
+<p id="read90"></p><p id="read91"></p>
+<b id="rank9"></b><p id="error9"></p>
+<p>This proposed extension averages two ordinary relaxation traces, each initially zero. After a pulse T, update f ← rf + T and g ← sg + T. After three turns, apply two zero pulses. Read (f + g)/2 after each. The original single-rate model remains scalar.</p>
+<details><summary>Why even a nonlinear continuous scalar state fails</summary>
+<p>Use normalized turns (2/3 + u, 2/3 + v, 2/3 − u − v) on the radius 0.2 circle. All lie strictly between 0 and 1, so a triangle exists. B uses the antipode of A. The two probe outputs are an affine map of (u,v) with matrix M. Row k for k = 1, 2 is half the sum over both rates t of tᵏ(t² − 1, t − 1).</p>
+<p>In absolute value det M = rs(r − s)²(1 − r)(1 − s)/4. Distinct rates strictly between zero and one make this positive. A continuous scalar encoding of the input circle takes the same value at some antipodal pair. Subtract its value at the opposite point and the difference changes sign after half a turn, so continuity gives a zero.</p>
+<p>Any deterministic predictor with that scalar as its only retained information must give identical future probes for this pair. Their actual output vectors differ by at least 0.4 times the smallest singular value of M. By the triangle inequality at least one prediction has Euclidean error ≥ 0.2 |det M| / ‖M‖F, using the Frobenius norm. This bound concerns the whole continuous circle. The displayed pair need not be the collision.</p>
+<p>The result assumes common future inputs and no external history. Discontinuous encodings and finite input menus fall outside the argument. Two conventional filters achieve equality with the model, so this is a state dimension result with no claim of new physics or priority.</p>
+</details></details>
+<details open class="research8">
+<summary>Product inequalities · 1,008 hypotheses</summary>
+<p>For distinct graph properties, fit A × B ≤ C + k or A × B ≤ C × D + k. Choose the smallest integer k that works on one to four vertices. Of the 1,008 claims, 911 first fail at five vertices, 57 at six and four at seven.</p>
+<div class="hypControls">
+<select id="productStatus" aria-label="Product outcome"><option value="Larger counterexample">6 larger counterexamples</option><option value="General proof">30 general proofs</option><option value="Finite counterexample">972 failures through seven</option></select>
+<select id="productChoice" aria-label="Product inequality"></select>
+</div>
+<div class="productView"><canvas id="productGraph" width="420" height="380" aria-label="Witness graph. Its edge list follows."></canvas><div id="productNote" aria-live="polite"></div></div>
+<p>Domain · Nonempty finite simple undirected graphs. The search groups identical property vectors, retaining counts and one representative. Seven-vertex groups come from an offline exhaustive run. Proofs combine supplied arguments and automated substitutions. Larger constructions disprove six claims. The 30 proof reviews include one exact prior result, one immediate corollary, 14 products of bounds, four conditional products, nine component bounds and one counting argument. These are proof-based classifications with targeted literature checks. No formal verification or priority claim.</p>
+</details>
+<details class="research8" open>
+<summary>Adaptive Pi and ARP · Does the order of two loops matter?</summary>
+<p>Walk a unit square A and a unit rhombus B, then swap their order. Each loop closes at the starting point with the same heading. Both walks have length 8 and total turning 720°. Each unit step ends with a left turn.</p>
+<label>Turn in B <input id="turn8" type="range" min="15" max="165" step="5" value="60"></label>
+<label>Relaxation <input id="mu8" type="range" min="0" max="0.95" step="0.05" value="0.25"></label>
+<label>Event gain <input id="gain8" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+<p id="params8"></p>
+<canvas id="trace8" width="740" height="260" aria-label="Adaptive Pi excess over baseline versus turn number"></canvas>
+<p><b>AB · solid teal</b> &nbsp; <span style="color:#ffb168">BA · dashed orange</span> &nbsp; Vertical axis · πₐ − π</p>
+<p id="gap8" aria-live="polite"></p><p id="compare8"></p>
+<p>Try a 90° turn or zero relaxation. The difference disappears. Equal length and equal total turning do not generally imply equal final memory.</p>
+<details><summary>Why ordinary relaxation matches exactly</summary>
+<p>Use the registry AHC update with baseline π and x = πₐ − π. Our experimental event S is the absolute turn in radians divided by π. Then x′ = (1 − μ)x + αS. The ARP control relaxes toward zero over one unit of time and receives the same pulse afterward. Its decay rate λ = −log(1 − μ) gives exp(−λ) = 1 − μ. Both start at zero and therefore agree after every step.</p>
+<p>Let a and b be single-loop excesses from rest and r = 1 − μ. Each loop maps x to r⁴x plus its own excess. Thus AB minus BA equals (1 − r⁴)(b − a). This tests memory of planar turning. It supplies no evidence for a distinct geometric or gravitational effect.</p>
+<a href="https://github.com/RDM3DC/TopEquations/blob/main/data/equations.json">Registry equations</a> · eq-ahc-pi-a-update and the relaxation assumption of eq-arp-redshift
+</details></details>
+<details id="hypotheses" open>
+<summary>Hypothesis Lab · Find a counterexample</summary>
+<p>Compare nine graph properties. For each ordered pair A and B, the generator finds the smallest integer k for which A ≤ B + k holds on all 75 labeled simple graphs with one to four vertices. It freezes k before testing larger graphs.</p>
+<div class="hypControls">
+<select id="boundLimit" aria-label="Test size"><option value="6">Test 5 and 6 vertices</option><option value="5">Test 5 vertices only</option></select>
+<button id="runBounds">Generate and test</button>
+</div>
+<p id="totals" aria-live="polite"></p>
+<div class="hypControls">
+<select id="statusFilter" aria-label="Claim status"><option>All claims</option><option>Disproved</option><option>Survived this test</option><option>Proved inequalities</option></select>
+<select id="claimPicker" aria-label="Generated inequality"></select>
+</div>
+<div id="witness">
+<canvas width="420" height="380" id="exampleGraph" aria-label="Example graph with numbered vertices. Edge list follows."></canvas>
+<div id="claimReport" aria-live="polite"></div>
+</div>
+<details open><summary>Proof leaderboard · reuse within this collection</summary>
+<p>Eight direct proofs support eleven bounds for every finite simple undirected graph with at least one vertex. The engine chains inequalities and adds their constants. The starting arguments are human-readable mathematical proofs without formal machine verification. No originality claim is made.</p>
+<p>Each count excludes the rule itself. Select a rule to read its proof.</p>
+<div id="proofRank"></div></details>
+<small>Independent of the selected test size</small>
+<p>The extended offline run tested the 11 proved bounds on all 2,097,152 labeled seven-vertex graphs. No violations occurred.</p>
+<p>Each graph is undirected with no loops or repeated edges. Relabelings count separately. The first failure has the fewest vertices in this search. An equality example shows why the constant cannot be reduced. Only a general argument establishes the universal bound.</p>
+</details>
+<details id="lab" open>
+<summary>Discovery Lab · explore 500 objects in 3D</summary>
+<div id="labgrid">
+<div>
+<div id="sky"><canvas id="space" width="900" height="720" aria-label="Rotating field clusters. Use the object menu for keyboard navigation."></canvas></div>
+<div id="camera"><button id="spin">Pause</button> <button id="minus" aria-label="Zoom out">−</button> <button id="plus" aria-label="Zoom in">+</button> <button id="home">Reset</button></div>
+<p>Drag to rotate. Select a point to trace its direct links. Colors group fields. Distance is for layout only.</p>
+<div id="legend"></div>
+</div>
+<div id="inspector">
+<label>Focus <select id="focus"></select></label>
+<div id="caption"></div>
+<select id="mode" aria-label="Discovery tool"><option>Possible missing links</option><option>Low-use bridges</option><option>Overlap &amp; originality check</option><option>Experimental research</option></select>
+<div id="findings" aria-live="polite"></div>
+</div>
+</div>
+</details>
+<details class="lesson"><summary>Field lesson · From a surveyed hillside to a gradient</summary>
+<p>Imagine a planar hillside. From one stake, you measure the elevation change over 100 horizontal feet east and 100 horizontal feet north on separate runs. Adjust each rise in feet, then turn the survey line clockwise from north.</p>
+<label>East rise <input id="east" type="range" min="-10" max="10" value="3"></label>
+<label>North rise <input id="north" type="range" min="-10" max="10" value="4"></label>
+<label>Azimuth <input id="bearing" type="range" min="0" max="360" value="90"></label>
+<p id="result" aria-live="polite"></p>
+<p>The two partial derivatives form the gradient. Its length gives the steepest grade. Project it onto your line to get the signed grade along that line. Try 37° with the original rises, then turn 90° to run nearly along a contour.</p>
+<button id="follow">Explore the gradient</button>
+</details>
+<details><summary>How the Mathematical Importance Index works</summary>
+<p>Each measure contributes up to 25 points. Divide the raw count by its highest value among all 500 entries, then multiply by 25. Add the four contributions and round once to one decimal. Filters change the comparison group while scores stay fixed.</p>
+<p>Other fields counts distinct primary fields reached by following outgoing links, excluding the starting field. Each object has one editorial field. The index measures prominence in this sample. Notation links, uneven coverage and the chosen weights can change the leaders. New entries have introductory notes and optional reference searches, without independent review.</p></details>
+<nav>
+<select aria-label="Collection" id="kind"><option>Theorem</option><option>Symbol</option><option>Operator</option><option>Invariant</option><option>Symmetry</option><option>Geometry</option><option>Structure</option><option selected>All</option></select>
+<select aria-label="Measure" id="metric"><option>Downstream theorems</option><option>Direct uses</option><option>All reachable objects</option><option>Lost pairs on removal</option><option>Other fields reached</option><option selected>Importance index · beta</option></select>
+<select id="field" aria-label="Primary field"><option value="">All fields</option></select>
+<input id="query" aria-label="Search collection" placeholder="Search this board">
+</nav>
+<main><section id="board"></section><article id="panel" aria-live="polite" tabindex="-1"></article></main>
+<details open><summary>How to read the rankings</summary>
+<p>Direct uses count distinct entries that cite an object here. Downstream theorems count distinct theorems reachable through one or more links. All reachable objects includes every category, counting each object once. Lost pairs counts ordered pairs of other objects that lose all directed paths when the selected object is removed. Ties share rank. Search preserves rank. Links include notation, definitions, constructions and selected proof steps. These counts depend on coverage and proof choices. They measure neither necessity nor universal importance.</p>
+<p>Curated notes and background links. Some entries serve as endpoints, so a zero can reflect gaps in coverage. No machine proof verification. The equation registry has its own scoring system.</p></details>
+<script src="./atlas-data.js"></script>
+<script>
+const rows=atlasRows
+const [kind,metric,query,board,panel]=['kind','metric','query','board','panel'].map(id=>document.getElementById(id))
+const users=name=>rows.filter(r=>r[2].includes(name))
+function walk(name,seen=new Set()){
+  for(const [next] of users(name)) if(!seen.has(next)){
+    seen.add(next)
+    walk(next,seen)
+  }
+  return [...seen]
+}
+function reach(name){
+  return walk(name).filter(n=>rows.find(r=>r[0]===n)[1]==='Theorem')
+}
+function add(parent,tag,label){
+  const el=document.createElement(tag)
+  el.textContent=label
+  parent.append(el)
+  return el
+}
+// Breadth-first search stores one shortest directed path per destination.
+const edges=new Map(rows.map(([n])=>[n,users(n).map(r=>r[0])]))
+function paths(start,skip,graph=edges){
+  const found=new Map([[start,[start]]])
+  for(const [node,path] of found){
+    for(const next of graph.get(node)){
+      if(next!==skip&&!found.has(next))found.set(next,[...path,next])
+    }
+  }
+  found.delete(start)
+  return found
+}
+const routes=new Map([...edges.keys()].map(n=>[n,paths(n)]))
+function lostPairs(node,baseline=routes,graph=edges){
+  const lost=[]
+  for(const [start,targets] of baseline){
+    if(!targets.has(node))continue
+    const remaining=paths(start,node,graph)
+    for(const [end,path] of targets){
+      if(end!==node&&!remaining.has(end))lost.push(path)
+    }
+  }
+  return lost
+}
+const impact=new Map([...edges.keys()].map(n=>[n,lostPairs(n)]))
+
+const primary=new Map(rows.map(r=>[r[0],r[5]]))
+const field=document.getElementById('field')
+for(const label of [...new Set(primary.values())].sort())add(field,'option',label)
+const scores=new Map(), breadth=new Map()
+const categories=new Map(rows.map(r=>[r[0],r[1]]))
+for(const [name,pathsFrom] of routes){
+  const targets=[...pathsFrom.keys()]
+  const others=new Set(targets.map(n=>primary.get(n)))
+  others.delete(primary.get(name))
+  breadth.set(name,[...others].sort())
+  scores.set(name,[targets.filter(n=>categories.get(n)==='Theorem').length,
+    edges.get(name).length,targets.length,impact.get(name).length,others.size])
+}
+const components=[1,0,4,3]
+const labels=['Direct uses','Downstream theorems','Other fields','Lost pairs']
+const maxima=components.map(i=>Math.max(1,...[...scores.values()].map(s=>s[i])))
+const points=s=>components.map((i,j)=>25*s[i]/maxima[j])
+for(const s of scores.values())s.push(Number(points(s).reduce((a,b)=>a+b,0).toFixed(1)))
+function breakdown(name){
+  const s=scores.get(name)
+  const box=add(panel,'details','')
+  box.open=metric.selectedIndex>=4
+  add(box,'summary','Importance index · '+s[5]+' / 100')
+  points(s).forEach((value,j)=>{
+    add(box,'div',labels[j]+' · '+s[components[j]]+' / '+maxima[j]+' → '+value.toFixed(2)+' pts')
+    const bar=add(box,'progress','')
+    bar.max=25
+    bar.value=value
+    bar.setAttribute('aria-label',labels[j])
+  })
+  add(box,'p',breadth.get(name).join(' · ')||'No other field reached.')
+}
+
+function study(parent,path){
+  parent.replaceChildren()
+  let i=0
+  const position=add(parent,'small','')
+  const title=add(parent,'h3','')
+  const description=add(parent,'p','')
+  const back=add(parent,'button','← Back')
+  const next=add(parent,'button','Next →')
+  function show(){
+    position.textContent='Step '+(i+1)+' of '+path.length
+    title.textContent=path[i]
+    description.textContent=rows.find(r=>r[0]===path[i])[3]
+    back.disabled=i===0
+    next.disabled=i===path.length-1
+  }
+  back.onclick=()=>{if(i>0)i--;show()}
+  next.onclick=()=>{if(i<path.length-1)i++;show()}
+  show()
+}
+function explorer(name){
+  const lost=impact.get(name)
+  const section=add(panel,'details','')
+  section.open=metric.selectedIndex===3
+  add(section,'summary','Removal test · '+lost.length+' lost pairs')
+  add(section,'p','Removing '+name+' breaks every recorded route between these pairs of other objects. Alternate routes count even if they use more steps. This tests graph connectivity only.')
+  if(lost.length){
+    const choices=add(section,'select','')
+    choices.setAttribute('aria-label','Disconnected pair')
+    for(const path of lost)add(choices,'option',path[0]+' → '+path[path.length-1])
+    const preview=add(section,'div','')
+    choices.onchange=()=>study(preview,lost[choices.selectedIndex])
+    choices.onchange()
+  }
+  const options=[...routes.get(name).values()]
+  if(!options.length)return
+  const lesson=add(panel,'details','')
+  add(lesson,'summary','Learn a route from '+name)
+  add(lesson,'p','Choose a destination to walk through one shortest route. Other prerequisites may also apply.')
+  const picker=add(lesson,'select','')
+  picker.setAttribute('aria-label','Learning destination')
+  options.sort((a,b)=>b.length-a.length)
+  for(const path of options)add(picker,'option',path[path.length-1]+' · '+path.length+' steps')
+  const preview=add(lesson,'div','')
+  picker.onchange=()=>study(preview,options[picker.selectedIndex])
+  picker.onchange()
+}
+// Research comparisons are outside the scored graph.
+const experiments=[
+ ['Adaptive Pi',['Metric space','Circle','Distance','Arc length'], 'For one fixed metric and radius, does the proposed ratio differ from the circumference divided by diameter computed in that same metric?'],
+ ['ARP',['Derivative','Fixed point','Contraction mapping','Euler method'], 'Compare against exponential relaxation with the same initial state and forcing. Does a difference survive smaller time steps?'],
+ ['Gravity2',['Gradient','Laplacian','Divergence theorem','Least squares fit'], 'Can one frozen model predict held-out rotation curves better than a baseline with the same data and fitting budget?']
+]
+const inputsOf=new Map(rows.map(([n,,d])=>[n,d]))
+// Recommend a missing input if related entries repeatedly use it alongside a known one.
+const terms=text=>new Set(text.toLowerCase().match(/[a-z]{4,}/g)?.map(w=>w.replace(/s$/,''))||[])
+const notes=new Map(rows.map(([n,,,note])=>[n,terms(n+' '+note)]))
+const words=new Map(rows.map(([n])=>[n,terms(n)]))
+function evidence(target,n,v){
+  const exact=[...words.get(n)].filter(w=>notes.get(target).has(w)).length
+  const local=v.filter(peer=>primary.get(peer)===primary.get(target)).length
+  return {exact,local,weight:exact*5+Math.log2(1+v.length)+Math.log2(1+local)}
+}
+function suggest(target,known=inputsOf.get(target)){
+  const votes=new Map()
+  for(const [peer,deps] of inputsOf){
+    if(peer===target||!known.some(n=>deps.includes(n)))continue
+    for(const n of deps){
+      if(n===target||known.includes(n)||routes.get(target).has(n))continue
+      if(!votes.has(n))votes.set(n,[])
+      votes.get(n).push(peer)
+    }
+  }
+  return [...votes].filter(([,v])=>v.length>=2)
+    .sort(([a,x],[b,y])=>evidence(target,b,y).weight-evidence(target,a,x).weight||a.localeCompare(b,'en'))
+}
+const proposals=rows.flatMap(([target])=>suggest(target)
+  .filter(([n])=>!routes.get(n).has(target))
+  .map(([n,v])=>({target,n,v,...evidence(target,n,v)}))).filter(r=>r.exact&&r.exact===words.get(r.n).size&&r.local).sort((a,b)=>b.weight-a.weight)
+const bridges=rows.map(([name])=>name).filter(n=>edges.get(n).length<=3&&impact.get(n).length>0)
+  .sort((a,b)=>impact.get(b).length-impact.get(a).length)
+function compareInputs(a,b){
+  const shared=a.filter(n=>b.includes(n))
+  const total=new Set([...a,...b]).size
+  return {shared,total,ratio:total?shared.length/total:null}
+}
+function matches(name,deps){
+  return rows.filter(([n])=>n!==name).map(([n,,other])=>({n,...compareInputs(deps,other)}))
+    .filter(r=>r.ratio>0).sort((a,b)=>b.ratio-a.ratio||b.shared.length-a.shared.length||a.n.localeCompare(b.n,'en'))
+}
+const groups=[...new Set(primary.values())].sort()
+const colors=['#63dfc0','#edb575','#9cc8ff','#f697b1','#c4b3ff','#f3e481','#a2e483','#fb9a76','#7de2fa','#d69ff2','#e1e6ef']
+function spherePoint(i,count){
+  const y=1-2*(i+.5)/count, a=2.39996323*i, r=Math.sqrt(1-y*y)
+  return [Math.cos(a)*r,y,Math.sin(a)*r]
+}
+const stars=groups.flatMap((label,i)=>{
+  const center=spherePoint(i,groups.length),members=rows.filter(r=>r[5]===label)
+  return members.map(([name],j)=>({name,color:colors[i],xyz:spherePoint(j,members.length)
+    .map((v,k)=>center[k]*.72+v*.31)}))
+})
+function project([x,y,z],yaw,pitch){
+  const u=x*Math.cos(yaw)-z*Math.sin(yaw),v=x*Math.sin(yaw)+z*Math.cos(yaw)
+  const depth=v*Math.cos(pitch)+y*Math.sin(pitch),scale=3/(3-depth)
+  return [u*scale,(y*Math.cos(pitch)-v*Math.sin(pitch))*scale,scale]
+}
+
+function grades(e,n,az){
+  const a=az*Math.PI/180
+  return [Math.hypot(e,n),e*Math.sin(a)+n*Math.cos(a)]
+}
+const [east,north,bearing,result,follow]=['east','north','bearing','result','follow'].map(id=>document.getElementById(id))
+function updateGrade(){
+  const [e,n,az]=[east,north,bearing].map(el=>Number(el.value))
+  const [max,line]=grades(e,n,az)
+  result.textContent='East '+e+' ft · North '+n+' ft · '+az+'° — Line grade '+Number(line.toFixed(2))+'% · Steepest grade '+max.toFixed(2)+'%'
+}
+for(const el of [east,north,bearing])el.oninput=updateGrade
+updateGrade()
+function showAtlasSelection(name){
+  render(name)
+  panel.scrollIntoView({block:'start'})
+  panel.focus({preventScroll:true})
+}
+follow.onclick=()=>{
+  field.value=''
+  kind.value='Operator'
+  query.value=''
+  showAtlasSelection('Gradient')
+}
+function render(selected){
+  board.replaceChildren()
+  panel.replaceChildren()
+  const ranked=rows.filter(r=>(kind.value==='All'||kind.value===r[1])&&(!field.value||field.value===r[5]))
+    .map(([name])=>[name,scores.get(name)[metric.selectedIndex]])
+    .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'))
+  for(const [name,score] of ranked){
+    if(!name.toLowerCase().includes(query.value.trim().toLowerCase()))continue
+    if(selected==null)selected=name
+    const btn=add(board,'button','')
+    add(btn,'i','#'+(1+ranked.findIndex(r=>r[1]===score)))
+    add(btn,'span',name)
+    add(btn,'b',score)
+    btn.setAttribute('aria-pressed',name===selected)
+    btn.onclick=()=>showAtlasSelection(name)
+  }
+  if(!selected){add(panel,'p','No matches. Try All or clear your search.');return}
+  const [name,type,inputs,note,ref]=rows.find(r=>r[0]===selected)
+  add(panel,'small',primary.get(name)+' · '+type+' · '+scores.get(name)[0]+' downstream theorems')
+  add(panel,'h2',name)
+  add(panel,'p',note)
+  add(panel,'a',ref?'Background ↗':'Search for background ↗').href='https://en.wikipedia.org/wiki/'+(ref||'Special:Search?search='+encodeURIComponent(name))
+  breakdown(name)
+  explorer(name)
+  const map=add(panel,'div','')
+  map.className='map'
+  function link(parent,target){
+    add(parent,'button',target).onclick=()=>{
+      field.value=''
+      kind.value=rows.find(r=>r[0]===target)[1]
+      query.value=''
+      showAtlasSelection(target)
+    }
+  }
+  function branch(label,targets){
+    if(!targets.length)return
+    if(label==='Uses')add(map,'small','Inputs · '+targets.length)
+    else add(map,'small','↓ Used by · '+targets.length)
+    const group=add(map,'div','')
+    group.className='branch'
+    for(const target of targets)link(group,target)
+    if(label==='Uses')add(map,'small','↓ Used in')
+  }
+  branch('Uses',inputs)
+  add(map,'div',name).className='hub'
+  branch('Outputs',users(name).map(r=>r[0]))
+  const all=[...routes.get(name).keys()]
+  if(all.length){
+    const box=add(panel,'details','')
+    add(box,'summary','Explore all '+all.length+' reachable objects')
+    for(const target of all.sort())link(box,target)
+  }
+  const active=board.querySelector('[aria-pressed=true]')
+  if(active)board.scrollTop=active.offsetTop-board.firstElementChild.offsetTop
+
+}
+for(const control of [kind,metric,query,field])control.oninput=()=>render()
+render()
+function launchLab(){
+  const get=id=>document.getElementById(id)
+  const canvas=get('space'),ctx=canvas.getContext('2d'),picker=get('focus'),mode=get('mode')
+  const output=get('findings'),caption=get('caption')
+  const byName=new Map(rows.map(r=>[r[0],r]))
+  for(const n of [...byName.keys()].sort((a,b)=>a.localeCompare(b,'en')))add(picker,'option',n)
+  groups.forEach((g,i)=>add(get('legend'),'span','● '+g).style.color=colors[i])
+  let yaw=.4,pitch=-.1,zoom=1,down=null,hits=[],active='Determinant',candidate=0
+  let spinning=!window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  function draw(){
+    if(!ctx)return
+    ctx.clearRect(0,0,900,720)
+    hits=stars.map(star=>{
+      const [x,y,k]=project(star.xyz,yaw,pitch)
+      return {...star,x:450+x*292*zoom,y:360+y*292*zoom,k}
+    }).sort((a,b)=>a.k-b.k)
+    const lookup=new Map(hits.map(p=>[p.name,p]))
+    const selected=lookup.get(active)
+    const adjacent=new Set([...inputsOf.get(active),...edges.get(active)])
+    function line(p,q,color,width){
+      ctx.strokeStyle=color
+      ctx.lineWidth=width
+      ctx.beginPath()
+      ctx.moveTo(p.x,p.y)
+      ctx.lineTo(q.x,q.y)
+      ctx.stroke()
+    }
+    for(const [n,targets] of edges)for(const t of targets)line(lookup.get(n),lookup.get(t),'#aed5ee0d',1)
+    for(const n of adjacent)line(selected,lookup.get(n),'#bdf7e5a8',2)
+    for(const p of hits){
+      ctx.globalAlpha=adjacent.has(p.name)?1:Math.min(.92,.46*p.k)
+      ctx.fillStyle=p.color
+      ctx.beginPath()
+      ctx.arc(p.x,p.y,p.k*(adjacent.has(p.name)?7:4),0,Math.PI*2)
+      ctx.fill()
+    }
+    ctx.globalAlpha=1
+    ctx.beginPath()
+    ctx.arc(selected.x,selected.y,12,0,Math.PI*2)
+    ctx.fillStyle='#fff'
+    ctx.fill()
+    ctx.font='bold 23px system-ui'
+    const w=ctx.measureText(active).width+24,x=Math.min(900-w,Math.max(0,selected.x-w/2)),y=Math.max(0,Math.min(678,selected.y-60))
+    ctx.fillStyle='#081523ed'
+    ctx.fillRect(x,y,w,40)
+    ctx.fillStyle='#e3fff9'
+    ctx.fillText(active,x+12,y+28)
+  }
+  function spin(value){
+    spinning=value
+    get('spin').textContent=spinning?'Pause':'Rotate'
+  }
+  spin(spinning)
+  let last=0
+  function tick(time){
+    if(spinning&&get('lab').open&&time-last>40&&canvas.getBoundingClientRect().bottom>0){
+      yaw+=.004
+      draw()
+      last=time
+    }
+    requestAnimationFrame(tick)
+  }
+  if(ctx)requestAnimationFrame(tick)
+  get('spin').onclick=()=>spin(!spinning)
+  get('plus').onclick=()=>{zoom=Math.min(2.5,zoom*1.2);draw()}
+  get('minus').onclick=()=>{zoom=Math.max(.6,zoom/1.2);draw()}
+  get('home').onclick=()=>{zoom=1;yaw=.4;pitch=-.1;draw()}
+  canvas.onpointerdown=e=>{
+    spin(false)
+    canvas.setPointerCapture(e.pointerId)
+    down={x:e.clientX,y:e.clientY,yaw,pitch}
+  }
+  canvas.onpointermove=e=>{
+    if(!down)return
+    yaw=down.yaw+(e.clientX-down.x)*.01
+    pitch=down.pitch+(e.clientY-down.y)*.01
+    draw()
+  }
+  canvas.onpointercancel=()=>{down=null}
+  canvas.onpointerup=e=>{
+    if(!down)return
+    const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y)
+    down=null
+    if(moved>6)return
+    const rect=canvas.getBoundingClientRect()
+    const dist=p=>Math.hypot((e.clientX-rect.left)*900/rect.width-p.x,(e.clientY-rect.top)*720/rect.height-p.y)
+    const closest=hits.reduce((a,b)=>dist(a)<dist(b)?a:b)
+    if(dist(closest)<28)select(closest.name)
+  }
+  function jump(parent,n){
+    add(parent,'button',n).onclick=()=>select(n)
+  }
+  function select(n){
+    picker.value=active=n
+    caption.replaceChildren()
+    add(caption,'p',primary.get(n)+' · '+inputsOf.get(n).length+' inputs · '+edges.get(n).length+' direct uses')
+    add(caption,'button','Open '+n+' in Atlas').onclick=()=>{
+      field.value=query.value=''
+      kind.value='All'
+      showAtlasSelection(n)
+    }
+    draw()
+    findings()
+  }
+  function overlap(n,d){
+    add(output,'p','Input overlap is shared inputs divided by distinct inputs across the pair. Sparse notes can yield 100% for different ideas. Neither originality nor equivalence follows from this score.')
+    const results=matches(n,d)
+    if(!results.length)add(output,'p','No shared inputs recorded. Originality is unknown.')
+    for(const r of results.slice(0,5)){
+      jump(output,r.n)
+      add(output,'p',Math.round(100*r.ratio)+'% shared · '+r.shared.length+'/'+r.total+' · '+r.shared.join(', '))
+    }
+  }
+  function findings(){
+    output.replaceChildren()
+    output.scrollTop=0
+    if(mode.selectedIndex===0){
+      add(output,'p','Review suggestions only. At least two entries share an input with the target and use the proposed input. One must be in the target field. Significant words in the proposed name must appear in the target name or note. No existing path may connect the pair.')
+      add(output,"p","Catalog check · Hiding one input at a time, the top three recovered 331 of 905 before display filters and 81 after. This measures recovery of recorded inputs, not the accuracy of new suggestions.")
+      const local=proposals.filter(p=>p.target===active||p.n===active)
+      add(output,'h3',local.length?'Related to '+active:'No local matches · showing all '+proposals.length)
+      for(const p of local.length?local:proposals){
+        add(output,'hr','')
+        jump(output,p.n)
+        add(output,'span',' → ')
+        jump(output,p.target)
+        add(output,'p',p.v.length+' supporting entries including '+p.v.slice(0,3).join(', ')+'.')
+        add(output,'p',byName.get(p.target)[3])
+      }
+    }else if(mode.selectedIndex===1){
+      add(output,'p','At most three direct uses, ranked by lost pairs. These may deserve more coverage. Counts describe this graph only.')
+      for(const n of bridges.slice(0,20)){
+        jump(output,n)
+        add(output,'p',edges.get(n).length+' direct uses · '+impact.get(n).length+' lost pairs')
+      }
+    }else if(mode.selectedIndex===2){
+      add(output,'h3',active)
+      overlap(active,inputsOf.get(active))
+    }else{
+      const menu=add(output,'select','')
+      menu.setAttribute('aria-label','Research candidate')
+      for(const [n] of experiments)add(menu,'option',n)
+      menu.selectedIndex=candidate
+      menu.onchange=()=>{candidate=menu.selectedIndex;findings()}
+      const [n,d,question]=experiments[candidate]
+      add(output,'p','Unranked research prompt. Suggested comparison topics only. No validated derivation or result is claimed.')
+      add(output,'h3',question)
+      for(const topic of d)jump(output,topic)
+      overlap(n,d)
+    }
+  }
+  mode.onchange=findings
+  picker.onchange=()=>select(picker.value)
+  select(active)
+}
+if(typeof window!=='undefined')launchLab()
+// Finite search domain: undirected simple graphs on 1–7 labeled vertices.
+const traits=['Chromatic number','Clique number','Independence number','Vertex cover number',
+  'Matching number','Domination number','Minimum degree','Maximum degree','Component count']
+const bits=Array.from({length:128},(_,i)=>i.toString(2).split('1').length-1)
+// Synchronous scratch arrays. Each nonzero entry of the other three arrays is overwritten in subset order.
+const independent=new Uint8Array(128),clique=new Uint8Array(128),neighbors=new Uint8Array(128)
+const colorCounts=new Uint8Array(128),matching=new Uint8Array(128)
+function graphStats(n,mask){
+  if(!Number.isInteger(n)||n<1||n>7||!Number.isInteger(mask)||mask<0||mask>=2**(n*(n-1)/2))throw RangeError('Outside graph domain')
+  const adj=Array(n).fill(0),links=[]
+  let edge=1
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++,edge*=2){
+    if(!(mask&edge))continue
+    links.push([i,j])
+    adj[i]|=1<<j
+    adj[j]|=1<<i
+  }
+  const full=(1<<n)-1
+  independent.fill(0)
+  clique.fill(0)
+  independent[0]=clique[0]=1
+  let alpha=0,omega=0,gamma=n
+  for(let set=1;set<=full;set++){
+    const first=set&-set,rest=set^first,near=adj[31-Math.clz32(first)]
+    neighbors[set]=neighbors[rest]|near
+    if((neighbors[set]|set)===full)gamma=Math.min(gamma,bits[set])
+    if(clique[rest]&&(near&rest)===rest){clique[set]=1;omega=Math.max(omega,bits[set])}
+    if(independent[rest]&&!(near&rest)){
+      independent[set]=1
+      alpha=Math.max(alpha,bits[set])
+      colorCounts[set]=1
+    }else{
+      // Try each independent color class containing the first vertex.
+      colorCounts[set]=1+colorCounts[rest]
+      const pool=rest&~near
+      for(let s=pool;s;s=(s-1)&pool)if(independent[s])colorCounts[set]=Math.min(colorCounts[set],1+colorCounts[rest^s])
+    }
+    matching[set]=matching[rest]
+    for(let m=near&rest;m;m&=m-1)matching[set]=Math.max(matching[set],1+matching[rest^(m&-m)])
+  }
+  let left=full,components=0
+  while(left){
+    let part=left&-left
+    while(neighbors[part]&~part)part|=neighbors[part]
+    left^=part
+    components++
+  }
+  const degree=adj.map(m=>bits[m])
+  return {n,mask,links,values:[colorCounts[full],omega,alpha,n-alpha,matching[full],gamma,Math.min(...degree),Math.max(...degree),components]}
+}
+function generateBounds(limit){
+  if(![5,6].includes(limit))throw RangeError('Choose five or six vertices')
+  const claims=[]
+  traits.forEach((_,a)=>traits.forEach((_,b)=>{
+    if(a!==b)claims.push({a,b,offset:-Infinity,failures:0,witness:null})
+  }))
+  let training=0,testing=0
+  for(let n=1;n<=limit;n++)for(let mask=0;mask<2**(n*(n-1)/2);mask++){
+    const graph=graphStats(n,mask)
+    if(n<=4)training++
+    else testing++
+    for(const c of claims){
+      const delta=graph.values[c.a]-graph.values[c.b]
+      if(n<=4){
+        if(delta>c.offset){c.offset=delta;c.tight=graph}
+      }else if(delta>c.offset){
+        c.failures++
+        if(!c.witness)c.witness=graph
+      }
+    }
+  }
+  return {claims,training,testing}
+}
+function drawWitness(canvas,graph){
+  const ctx=canvas.getContext('2d')
+  if(!ctx)return
+  const {n,links}=graph
+  // Follow adjacent vertices where possible so a cycle appears as a polygon.
+  const order=[0]
+  while(order.length<n){
+    const next=links.find(e=>e.includes(order[order.length-1])&&e.some(v=>!order.includes(v)))
+    order.push(next?next.find(v=>!order.includes(v)):Array.from({length:n},(_,i)=>i).find(v=>!order.includes(v)))
+  }
+  const points=[]
+  order.forEach((v,i)=>{
+    const a=2*Math.PI*i/n-Math.PI/2,r=n===1?0:143
+    points[v]=[210+r*Math.cos(a),190+r*Math.sin(a)]
+  })
+  ctx.clearRect(0,0,420,380)
+  ctx.strokeStyle='#88b6dc'
+  ctx.lineWidth=5
+  for(const [u,v] of links){
+    ctx.beginPath()
+    ctx.moveTo(...points[u])
+    ctx.lineTo(...points[v])
+    ctx.stroke()
+  }
+  ctx.font='bold 23px system-ui'
+  ctx.textAlign='center'
+  ctx.textBaseline='middle'
+  points.forEach(([x,y],i)=>{
+    ctx.beginPath()
+    ctx.arc(x,y,n>10?17:23,0,2*Math.PI)
+    ctx.fillStyle='#7ce3ca'
+    ctx.fill()
+    ctx.fillStyle='#101925'
+    ctx.fillText(String(i+1),x,y)
+  })
+}
+// Direct mathematical arguments are supplied here. Only the chaining is automated.
+const coloringRef='https://people.computing.clemson.edu/~goddard/texts/graphTheory/chap5.pdf'
+const axioms=[
+ [0,3,1,'Give each vertex in a minimum vertex cover its own color. No two vertices outside the cover are adjacent, so one extra color suffices.','https://pure.tue.nl/ws/files/48172345/1206.5941v1'],
+ [0,7,1,'Color the vertices in any order. At each step at most the maximum degree many colors are blocked by already colored neighbors. One more color guarantees an available choice.',coloringRef],
+ [1,0,0,'Every pair of vertices in a clique is adjacent. They must all receive different colors in any proper coloring.',coloringRef],
+ [4,3,0,'A cover must meet each edge of a maximum matching. These edges share no endpoints, so each needs a different cover vertex.','https://people.cs.uchicago.edu/~laci/19graphs/geoff05.pdf'],
+ [5,2,0,'Take a largest independent set. Any outside vertex without a neighbor in the set could be added, contradicting maximality. Thus the set dominates the graph.','https://mathworld.wolfram.com/IndependenceNumber.html'],
+ [6,3,0,'A minimum cover omits some vertex because deleting any one vertex from the full vertex set leaves a cover. Every neighbor of an omitted vertex lies in the cover. Its degree is at least the minimum degree.'],
+ [6,7,0,'The minimum and maximum are taken over the same nonempty list of vertex degrees.'],
+ [8,5,0,'A dominating set must contain a vertex from each component. No vertex can dominate another component.']
+].map(([a,b,offset,note,ref])=>({a,b,offset,note,ref}))
+const boundText=c=>traits[c.a]+' ≤ '+traits[c.b]+(c.offset>0?' + '+c.offset:c.offset<0?' − '+(-c.offset):'')
+function derive(c,rules=axioms){
+  // Search simple chains. Each step adds its upper-bound constant.
+  const queue=[{node:c.a,cost:0,seen:[c.a],steps:[]}]
+  for(const state of queue){
+    if(state.node===c.b&&state.cost<=c.offset)return state.steps
+    for(const rule of rules){
+      if(rule.a!==state.node||state.seen.includes(rule.b))continue
+      queue.push({node:rule.b,cost:state.cost+rule.offset,seen:[...state.seen,rule.b],steps:[...state.steps,rule]})
+    }
+  }
+  return null
+}
+function showArgument(report,c,steps){
+  if(!steps)return
+  add(report,'h3',steps.length===1?'Direct proof':'Proof by chaining')
+  for(const step of steps){
+    add(report,'b',boundText(step))
+    add(report,'p',step.note)
+    if(step.ref)add(report,'a','Background reading ↗').href=step.ref
+  }
+  if(steps.length>1)add(report,'p','Substitute the second bound into the first and add the constants. This gives '+boundText(c)+'.')
+}
+
+function launchBounds(){
+  const get=id=>document.getElementById(id)
+  const picker=get('claimPicker'),filter=get('statusFilter'),limit=get('boundLimit')
+  const report=get('claimReport')
+  let result,list
+  const formula=boundText
+  const ranked=get('proofRank')
+  function rankProofs(){
+    ranked.replaceChildren()
+    const chains=result.claims.map(c=>derive(c)).filter(p=>p&&p.length>1)
+    const stats=axioms.map(rule=>({rule,count:chains.filter(p=>p.includes(rule)).length}))
+    for(const {rule,count} of stats.sort((a,b)=>b.count-a.count)){
+      const row=add(ranked,'div','')
+      add(row,'button',count+' · '+boundText(rule)).onclick=()=>{
+        filter.selectedIndex=3
+        refresh()
+        picker.selectedIndex=list.findIndex(c=>c.a===rule.a&&c.b===rule.b)
+        show()
+        picker.scrollIntoView({block:'center'})
+      }
+    }
+  }
+  function show(){
+    const c=list[picker.selectedIndex]
+    if(!c)return
+    const steps=derive(c)
+    const g=c.witness||c.tight
+    drawWitness(get('exampleGraph'),g)
+    report.replaceChildren()
+    add(report,'small',c.witness?'Disproved · first counterexample':steps?'Proved · equality example':'Survived finite test · equality example')
+    add(report,'h3',formula(c))
+    const a=g.values[c.a],b=g.values[c.b]
+    add(report,'p',traits[c.a]+' = '+a+' and '+traits[c.b]+' = '+b+'. The proposed upper bound is '+(b+c.offset)+'.')
+    add(report,'p',c.failures.toLocaleString('en-US')+' failures in '+result.testing.toLocaleString('en-US')+' test graphs.')
+    if(c.a===0&&c.b===1)add(report,'p','Try alternating two colors around this pentagon. The last vertex touches both colors, so you need a third. No three vertices form a triangle.')
+    add(report,'p',g.n+' vertices · Edges '+(g.links.map(([x,y])=>(x+1)+'–'+(y+1)).join(', ')||'none'))
+    showArgument(report,c,steps)
+    for(const i of [c.a,c.b])add(report,'button','Explore '+traits[i]).onclick=()=>{
+      field.value=query.value=''
+      kind.value='Invariant'
+      showAtlasSelection(traits[i])
+    }
+  }
+  function refresh(){
+    list=result.claims.filter(c=>filter.selectedIndex===3?Boolean(derive(c)):filter.selectedIndex===0||Boolean(c.witness)===(filter.selectedIndex===1))
+    picker.replaceChildren()
+    for(const c of list)add(picker,'option',formula(c))
+    picker.selectedIndex=0
+    show()
+  }
+  function run(){
+    result=generateBounds(Number(limit.value))
+    rankProofs()
+    const failed=result.claims.filter(c=>c.witness).length
+    get('totals').textContent=result.claims.length+' hypotheses · '+failed+' disproved · '+(result.claims.length-failed)+' survived through '+limit.value+' vertices'
+    refresh()
+  }
+  get('runBounds').onclick=run
+  limit.onchange=run
+  filter.onchange=refresh
+  picker.onchange=show
+  run()
+}
+if(typeof window!=='undefined')launchBounds()
+// Group equal input tuples, retaining multiplicities and first witnesses.
+function profiles(limit,accept){
+  const groups=new Map()
+  for(let n=1;n<=limit;n++)for(let mask=0;mask<2**(n*(n-1)/2);mask++){
+    const {values}=graphStats(n,mask)
+    if(accept&&!accept(values))continue
+    const key=n+':'+values.join(',')
+    if(!groups.has(key))groups.set(key,{values,n,mask,count:0})
+    groups.get(key).count++
+  }
+  return [...groups.values()]
+}
+function productSearch(groups){
+  const claims=[]
+  for(let a=0;a<9;a++)for(let b=a+1;b<9;b++)for(let c=0;c<9;c++){
+    if(c===a||c===b)continue
+    for(let d=-1;d<9;d++){
+      if(d!==-1&&(d<=c||d===a||d===b))continue
+      claims.push({a,b,c,d,k:-Infinity,failures:0,first:null})
+    }
+  }
+  const training=groups.filter(g=>g.n<=4),tests=groups.filter(g=>g.n>4)
+  if(!training.length||!tests.length)throw Error('Empty split')
+  for(const q of claims){
+    const gap=v=>v[q.a]*v[q.b]-v[q.c]*(q.d<0?1:v[q.d])
+    for(const g of training){
+      const value=gap(g.values)
+      if(value>q.k){q.k=value;q.tight=g}
+    }
+    for(const g of tests)if(gap(g.values)>q.k){
+      q.failures+=g.count
+      if(!q.first)q.first=g
+    }
+  }
+  return claims
+}
+// End product engine
+const seven=[[0,1],[1,21],[3,105],[7,140],[15,105],[31,42],[63,7],[67,35],[68,105],[69,525],[71,630],[76,630],[77,2730],[79,2100],[92,420],[93,3045],[95,2625],[124,105],[125,1260],[127,1155],[202,1260],[203,1260],[216,630],[217,4410],[219,3780],[248,420],[249,2940],[251,2520],[498,630],[499,630],[2046,21],[2047,21],[2247,35],[2248,210],[2249,4410],[2255,1260],[2264,420],[2265,1260],[2267,1260],[2271,420],[2296,140],[2297,420],[2299,420],[2303,140],[2319,1890],[2320,105],[2321,1575],[2323,2520],[2326,1890],[2327,61110],[2335,13020],[2352,315],[2353,2730],[2355,3780],[2358,2100],[2359,93660],[2367,11130],[2380,252],[2387,840],[2388,2940],[2389,8260],[2390,25200],[2396,3780],[2416,2835],[2417,21000],[2419,17640],[2420,15120],[2421,12390],[2422,118860],[2428,3780],[2519,3780],[2527,8330],[2544,1890],[2546,17640],[2551,17640],[2559,8610],[2857,1260],[2924,5040],[3902,30030],[3903,8400],[3964,1050],[4095,5040],[6821,2520],[6824,2520],[6825,2520],[6887,840],[7740,630],[7864,2100],[7865,11340],[7868,4830],[15863,840],[32700,35],[32701,105],[32703,105],[32767,35],[39375,21],[39376,105],[39377,8400],[39391,1155],[39408,105],[39409,27510],[39415,94080],[39423,2625],[39441,70],[39443,3570],[39447,15540],[39455,11130],[39456,105],[39457,420],[39458,4410],[39459,10080],[39463,26460],[39470,1260],[39473,420],[39475,170100],[39479,57960],[39487,13020],[39532,34020],[39655,1260],[39919,2520],[40496,105],[40497,210],[40498,24150],[40499,246960],[40503,193410],[40510,139020],[40511,64260],[40959,5880],[41952,1890],[42047,13020],[42096,252],[42100,5040],[42232,4410],[43807,504],[43839,504],[44025,2520],[44336,360],[44340,3780],[44348,3780],[44863,2520],[48624,11340],[48890,5040],[59326,46410],[59327,33600],[61244,23520],[61247,1260],[61373,23450],[65535,1890],[114159,630],[120383,2310],[122616,840],[122617,2520],[259903,70],[259964,105],[259965,525],[259967,630],[262143,35],[375775,7],[375776,21],[375777,1260],[375807,42],[375841,35],[375843,6510],[375855,19950],[375871,3045],[375934,3045],[376831,105],[377983,14560],[378106,8190],[378107,46410],[378879,7560],[380275,2100],[380406,5040],[384957,1050],[393215,140],[425917,5670],[425919,4515],[425983,3045],[452606,252],[452607,252],[454524,360],[524287,105],[1015743,105],[1015807,105],[1048575,21],[2097151,1]]
+function buildExamples(){
+  function create(n,condition,reason){
+    const links=[]
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(condition(i,j))links.push([i,j])
+    return {n,links,reason}
+  }
+  const edges=create(8,(i,j)=>i%2===0&&j===i+1,
+    'Four disjoint edges have minimum degree 1 and four components. Both coloring and clique numbers are 2. The bound would require 4 ≤ 3.')
+  const joined=create(15,(i,j)=>Math.floor(i/5)!==Math.floor(j/5)||[1,4].includes(j-i),
+    'Join three pentagons by including every edge between different pentagons. Each vertex has 12 neighbors. A clique takes at most two vertices per pentagon and can attain six. An independent set stays within one pentagon and has size at most two. The bound would require 12 ≤ 11.')
+  const cyclic=create(14,(i,j)=>i<7&&j>=7&&![0,1,3].includes((j-i)%7),
+    'Use two copies of integers modulo 7. Join left i to right j unless j−i is 0, 1 or 3 modulo 7. Every degree is 4. A fixed shift of 2 gives a perfect matching, and one side covers all edges. Thus matching and cover numbers are both 7. Coloring and clique numbers are both 2. Any three selected vertices include at most one on one side. That side can reach at most four of the opposite seven, leaving at least three to be selected there if one was used, or all seven if none was used. Thus domination needs at least four. The left product is at least 16 and the right product is 14.')
+  return {edges,joined,cyclic}
+}
+const examples=buildExamples()
+function certify(q){
+  if(q.first)return {status:'Finite counterexample'}
+  const key=[q.a,q.b,q.c,q.d,q.k].join(',')
+  const reject=graph=>({status:'Larger counterexample',graph,note:graph.reason})
+  const prove=note=>({status:'General proof',note})
+  if(key==='6,8,0,1,-1')return reject(examples.edges)
+  if(key==='6,8,1,2,-1')return reject(examples.joined)
+  if(['5,6,0,3,0','5,6,0,4,0','5,6,1,3,0','5,6,1,4,0'].includes(key))return reject(examples.cyclic)
+  if(key==='6,8,0,2,-1')return prove('Each component has at least minimum degree plus one vertices. The total vertex count is at most the chromatic number times the independence number, by counting color classes. There is at least one component. Subtract one to obtain the claim.')
+  if(q.k!==0)return {status:'Unresolved'}
+  if(q.a===6&&q.b===8){
+    const base='Every component needs at least the graph minimum degree in cover vertices. A minimum cover in that component leaves some vertex outside and must include all its neighbors. Sum over components. '
+    if(q.c===3&&q.d<0)return prove(base)
+    if(q.c===3||q.d===3)return prove(base+'If the minimum degree is zero the claim is immediate. Otherwise the other factor on the right is at least one.')
+    if(q.c<=1&&q.d===4)return prove(base+'The endpoints of a maximum matching cover every edge, so the cover number is at most twice the matching number. With an edge both clique and coloring numbers are at least two. With no edges the left side vanishes.')
+  }
+  if(q.a===2&&q.b===6&&q.d===7&&[3,4].includes(q.c)){
+    const base='Take the bipartite subgraph of edges between a largest independent set I and its complement. It has at least |I| times the minimum degree edges. '
+    if(q.c===3)return prove(base+'The complement is a minimum vertex cover, since complements exchange covers and independent sets. Count edges at this cover, at most the maximum degree per vertex.')
+    return prove(base+'Start at unmatched vertices in I for a maximum bipartite matching. Follow unmatched edges outward and matched edges back. No unmatched right vertex is reached, or the matching could grow by flipping a path. Unreached left and reached right vertices cover all crossing edges, with exactly one endpoint per matched edge and no unmatched vertices. Count at most the maximum degree edges per cover vertex. This matching is also a matching in the original graph.')
+  }
+  if(q.d>=0){
+    const lemma={a:5,b:4,offset:0,note:'When minimum degree is positive, a maximum matching yields a dominating set of its size. Unmatched vertices are independent. For each matched edge choose one endpoint covering all unmatched neighbors of its two ends. Such a choice exists because distinct unmatched neighbors at opposite ends would give a longer matching. Each unchosen matched endpoint is adjacent to its chosen mate.'}
+    const rules=q.b===6||q.a===6?[...axioms,lemma]:axioms
+    for(const [x,y] of [[q.c,q.d],[q.d,q.c]]){
+      const left=derive({a:q.a,b:x,offset:0},rules),right=derive({a:q.b,b:y,offset:0},rules)
+      if(left&&right){
+        const steps=[...left,...right]
+        return prove((steps.includes(lemma)?'If minimum degree is zero the left product is zero. Otherwise proceed as follows. ':'')+steps.map(r=>boundText(r)+'. '+r.note).join(' ')+' Multiply the resulting nonnegative bounds.')
+      }
+    }
+  }
+  return {status:'Unresolved'}
+}
+// Two closed unit-side loops, both returning to the same pose.
+function loopTrial(angle,mu,gain){
+  const A=[90,90,90,90],B=[angle,180-angle,angle,180-angle]
+  const r=1-mu,lambda=-Math.log1p(-mu)
+  function history(turns){
+    let p=Math.PI,g=0,x=0,y=0,heading=0
+    const trace=[0]
+    for(const degrees of turns){
+      x+=Math.cos(heading)
+      y+=Math.sin(heading)
+      heading+=degrees*Math.PI/180
+      const input=Math.abs(degrees)/180
+      p=p+gain*input-mu*(p-Math.PI)
+      g=g*Math.exp(-lambda)+gain*input
+      trace.push(p-Math.PI)
+    }
+    return {p,g,trace,x,y,heading}
+  }
+  const ab=history([...A,...B]),ba=history([...B,...A])
+  const predicted=(1-r**4)*(history(B).g-history(A).g)
+  return {ab,ba,predicted,gap:ab.p-ba.p,residual:Math.max(...[ab,ba].map(h=>Math.abs(h.p-Math.PI-h.g)))}
+}
+function launchResearch(){
+  const get=id=>document.getElementById(id)
+  const groups=profiles(6).concat(seven.map(([mask,count])=>({n:7,mask,count,values:graphStats(7,mask).values})))
+  const results=productSearch(groups).map(q=>({...q,...certify(q)}))
+  const menu=get('productChoice'),status=get('productStatus'),out=get('productNote')
+  let list=[]
+  function formula(q){
+    return traits[q.a]+' × '+traits[q.b]+' ≤ '+traits[q.c]+(q.d<0?'':' × '+traits[q.d])+(q.k?' '+(q.k>0?'+':'−')+' '+Math.abs(q.k):'')
+  }
+  function show(){
+    out.replaceChildren()
+    const q=list[menu.selectedIndex]
+    if(!q)return
+    const row=q.first||q.tight
+    const g=q.graph||graphStats(row.n,row.mask)
+    drawWitness(get('productGraph'),g)
+    add(out,'small',q.status+' · '+g.n+' vertices')
+    add(out,'h3',formula(q))
+    if(q.note)add(out,'p',q.note)
+    const review=reviewProduct(q)
+    if(review){
+      add(out,'h3',review[0])
+      add(out,'p',review[1])
+      if(review[2])add(out,'a','Read the reference ↗').href=review[2]
+    }
+    if(!q.graph){
+      const v=g.values
+      const lhs=v[q.a]*v[q.b],rhs=v[q.c]*(q.d<0?1:v[q.d])+q.k
+      add(out,'p',q.first?'First failure. '+lhs+' > '+rhs+'. Failures through seven vertices · '+q.failures.toLocaleString('en-US'):'Equality example · '+lhs+' = '+rhs+'.')
+    }
+    const box=add(out,'details','')
+    add(box,'summary','Inspect edges')
+    add(box,'p',g.links.map(([a,b])=>(a+1)+'–'+(b+1)).join(', ')||'No edges')
+  }
+  function populate(){
+    list=results.filter(q=>q.status===status.value)
+    menu.replaceChildren()
+    for(const q of list)add(menu,'option',formula(q))
+    menu.selectedIndex=0
+    show()
+  }
+  status.onchange=populate
+  menu.onchange=show
+  populate()
+  const sliders=['turn8','mu8','gain8'].map(get)
+  function update(){
+    const [angle,mu,gain]=sliders.map(el=>Number(el.value))
+    const t=loopTrial(angle,mu,gain)
+    get('params8').textContent='First rhombus turn '+angle+'° · μ = '+mu+' · α = '+gain
+    get('gap8').textContent='Final πₐ for AB '+t.ab.p.toFixed(6)+' · BA '+t.ba.p.toFixed(6)+' · difference '+t.gap.toFixed(6)
+    get('compare8').textContent='Predicted difference '+t.predicted.toFixed(6)+' · largest final discrepancy from matched relaxation '+t.residual.toExponential(2)
+    const ctx=get('trace8').getContext('2d')
+    if(!ctx)return
+    ctx.clearRect(0,0,740,260)
+    const peak=Math.max(.01,...t.ab.trace,...t.ba.trace)
+    ctx.font='18px system-ui'
+    ctx.fillStyle='#c3d5ec'
+    ctx.fillText(peak.toFixed(2),4,22)
+    ctx.fillText('0',10,224)
+    for(let i=0;i<=8;i++){
+      ctx.fillText(String(i),58+i*82,250)
+      ctx.strokeStyle=i===4?'#a3b3ce':'#324058'
+      ctx.beginPath();ctx.moveTo(62+i*82,20);ctx.lineTo(62+i*82,220);ctx.stroke()
+    }
+    for(const [series,color,dash] of [[t.ab.trace,'#7ce3ca',[]],[t.ba.trace,'#ffb168',[9,6]]]){
+      ctx.strokeStyle=color
+      ctx.lineWidth=4
+      ctx.setLineDash(dash)
+      ctx.beginPath()
+      series.forEach((v,i)=>ctx.lineTo(62+i*82,220-200*v/peak))
+      ctx.stroke()
+    }
+    ctx.setLineDash([])
+  }
+  sliders.forEach(el=>el.oninput=update)
+  update()
+}
+// State dimension is relative to a specified input family and observation.
+function memoryTrial(r,s,angle){
+  const theta=angle*Math.PI/180
+  const u=.2*Math.cos(theta),v=.2*Math.sin(theta)
+  function walk(sign){
+    const turns=[2/3+sign*u,2/3+sign*v,2/3-sign*(u+v)]
+    // Opposite angles for the outgoing edges are at vertices 3, 1 and 2.
+    const side=[turns[2],turns[0],turns[1]].map(t=>Math.sin(Math.PI*t))
+    const perimeter=side.reduce((a,b)=>a+b)
+    let x=0,y=0,h=0,f=0,g=0
+    const path=[[0,0]],read=[]
+    turns.forEach((t,i)=>{
+      h+=Math.PI*t
+      x+=Math.cos(h)*side[i]/perimeter
+      y+=Math.sin(h)*side[i]/perimeter
+      path.push([x,y])
+      f=r*f+t
+      g=s*g+t
+    })
+    const state=[f,g]
+    for(let k=0;k<2;k++){
+      f*=r
+      g*=s
+      read.push((f+g)/2)
+    }
+    return {turns,state,path,read}
+  }
+  const row=k=>[2,1].map(j=>(r**k*(r**j-1)+s**k*(s**j-1))/2)
+  const M=[row(1),row(2)]
+  const determinant=r*s*(r-s)**2*(1-r)*(1-s)/4
+  const norm=Math.hypot(...M.flat())
+  const lower=.2*determinant/norm
+  return {plus:walk(1),minus:walk(-1),M,determinant,lower}
+}
+function reviewProduct(q){
+  if(q.status!=='General proof')return null
+  const paper='https://arxiv.org/abs/1909.09093'
+  if(q.a===2&&q.b===6){
+    if(q.c===4)return ['Exact prior result','Caro, Davila and Pepper (2019), second main result. Their μ denotes matching number.',paper]
+    return ['Immediate corollary','Replace matching number by its upper bound, vertex cover number, in the Caro–Davila–Pepper inequality.',paper]
+  }
+  if(q.a===6&&q.b===8&&q.c===0&&q.d===2)return ['Counting argument','Count vertices by components and then by independent color classes. The reference covers the coloring bound.','https://perso.liris.cnrs.fr/nbousquet/Lecture/ORCO_graph1.pdf']
+  if(q.a===6&&q.b===8&&[q.c,q.d].some(i=>i===3||i===4)&&q.d!==7)return ['Component bound','Sum the minimum degree bound on each component’s cover, then use nonnegativity or the matching-endpoint cover.']
+  if(q.a===6&&q.b===8&&q.c===3)return ['Component bound','Sum the minimum degree bound on each component’s cover and use maximum degree at least one in the nontrivial case.']
+  if((q.a===5&&[3,4].includes(q.c))||(q.a===6&&q.c===4))return ['Conditional product','Uses the established domination versus matching inequality for graphs without isolated vertices. Zero minimum degree is handled separately.','https://bibliotekanauki.pl/articles/32313552.pdf#page=2']
+  return ['Product of bounds','Multiply the displayed inequalities between nonnegative properties. The product adds no independent constraint.']
+}
+function launchDimension(){
+  const el=id=>document.getElementById(id)
+  function refresh(){
+    const [r,s,a]=['rateR','rateS','angle9'].map(id=>Number(el(id).value))
+    const t=memoryTrial(r,s,a)
+    el('parameters9').textContent='r = '+r+' · s = '+s+' · direction '+a+'°'
+    el('rank9').textContent=r===s?'One scalar suffices. The two traces coincide.':'Exactly two continuous state coordinates required in this model.'
+    el('error9').textContent='Determinant '+t.determinant.toPrecision(5)+' · worst-case scalar error at least '+t.lower.toPrecision(5)
+    const ctx=el('plot9').getContext('2d')
+    if(ctx)ctx.clearRect(0,0,680,275)
+    ;[t.plus,t.minus].forEach((w,i)=>{
+      el('read9'+i).textContent=(i?'B':'A')+' · turns '+w.turns.map(t=>(t*180).toFixed(1)+'°').join(' / ')+' · probes '+w.read.map(x=>x.toFixed(6)).join(', ')
+      if(!ctx)return
+      ctx.strokeStyle=i?'#ffb168':'#7ce3ca'
+      ctx.fillStyle=ctx.strokeStyle
+      ctx.font='bold 22px system-ui'
+      ctx.fillText(i?'B':'A',18+340*i,27)
+      const xs=w.path.map(p=>p[0]),ys=w.path.map(p=>p[1])
+      const x=170+340*i-230*(Math.min(...xs)+Math.max(...xs))
+      const y=140+230*(Math.min(...ys)+Math.max(...ys))
+      ctx.beginPath()
+      ctx.lineWidth=4
+      for(const [px,py] of w.path)ctx.lineTo(x+460*px,y-460*py)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.arc(x,y,6,0,2*Math.PI)
+      ctx.fill()
+    })
+  }
+  for(const id of ['rateR','rateS','angle9'])el(id).oninput=refresh
+  el('collapse9').onclick=()=>{el('rateS').value=el('rateR').value;refresh()}
+  el('reset9').onclick=()=>{el('rateR').value=.25;el('rateS').value=.75;el('angle9').value=0;refresh()}
+  refresh()
+}
+if(typeof window!=='undefined')launchDimension()
+if(typeof window!=='undefined')launchResearch()
+// Equal strengths. Calibrate the order difference at a right angle.
+function linear10(p,angle,t){
+  const theta=angle*Math.PI/180
+  const factor=Math.sinh(t)*Math.sinh(p)*(Math.cosh(p)-1)
+  const fitted=2*Math.abs(Math.sin(theta/2))*factor
+  return {fitted,actual:Math.hypot(...trial10(p,p,angle,t).gaps)}
+}
+// QG08 state space with f=1. These discrete inputs are an Atlas experiment.
+function pulse10(h,t,theta){
+  const c=Math.cosh(t/2),d=Math.sinh(t/2)
+  const a=c+d*Math.cos(theta),b=d*Math.sin(theta),e=c-d*Math.cos(theta)
+  const [x,y,z]=h
+  // Symmetric congruence S H S^T, stored as H11,H12,H22.
+  return [a*a*x+2*a*b*y+b*b*z,a*b*x+(a*e+b*b)*y+b*e*z,b*b*x+2*b*e*y+e*e*z]
+}
+function boost10([x,y],t,theta){
+  const a=Math.cos(theta),b=Math.sin(theta)
+  const shift=(Math.cosh(t)-1)*(a*x+b*y)+Math.sinh(t)*Math.hypot(1,x,y)
+  return [x+a*shift,y+b*shift]
+}
+function read10([a,b,c]){return [(a+c)/2,(a-c)/2,b]}
+function trial10(p,q,degrees,probe){
+  const angle=degrees*Math.PI/180
+  const A=[p,0],B=[q,angle]
+  function run(first,second){
+    const h=pulse10(pulse10([1,0,1],...first),...second)
+    const xy=boost10(boost10([0,0],...first),...second)
+    const [height,x,y]=read10(h)
+    const readings=[0,Math.PI/2].map(t=>read10(pulse10(h,probe,t))[0])
+    const errors=[height-Math.hypot(1,...xy),x-xy[0],y-xy[1],
+      ...readings.map((value,i)=>value-Math.hypot(1,...boost10(xy,probe,i*Math.PI/2)))]
+    return {h,xy,height,x,y,readings,error:Math.max(...errors.map(Math.abs))}
+  }
+  const ab=run(A,B),ba=run(B,A)
+  const chord=Math.hypot(ab.x-ba.x,ab.y-ba.y)
+  const gaps=ab.readings.map((v,i)=>v-ba.readings[i])
+  return {ab,ba,chord,gaps,distance:2*Math.asinh(chord/2),error:Math.max(ab.error,ba.error),
+    scalarFloor:Math.abs(Math.sinh(p)*Math.sinh(probe))/Math.SQRT2}
+}
+function launchMatrix10(){
+  const el=id=>document.getElementById(id)
+  const inputs=['strengthA10','strengthB10','direction10','probe10'].map(el)
+  const show=x=>Math.abs(x)<1e-12?'0':x.toFixed(6)
+  function render10(){
+    const [p,q,angle,t]=inputs.map(e=>Number(e.value))
+    const r=trial10(p,q,angle,t)
+    el('params10').textContent='A '+p+' · B '+q+' · direction '+angle+'° · probe '+t
+    el('same10').textContent='Half-trace after AB '+show(r.ab.height)+' · BA '+show(r.ba.height)
+    el('distance10').textContent='State distance '+show(r.distance)
+    el('probeRead10').textContent='AB minus BA after horizontal probe '+show(r.gaps[0])+' · vertical probe '+show(r.gaps[1])
+    el('match10').textContent='Largest absolute discrepancy from two-coordinate control '+r.error.toExponential(2)
+    el('floor10').textContent='Worst-case scalar error bound for the full direction circle ≥ '+show(r.scalarFloor)
+    el('verdict10').textContent=r.chord<1e-12?'Both orders reach the same state.':t===0?'Different states. Turn up the probe to distinguish them.':'The half-traces agree. The pair of directional probes distinguishes the two states.'
+    const control=linear10(p,angle,t)
+    el('linearResult10').textContent='Equal-pulse matrix '+show(control.actual)+' · calibrated linear filter '+show(control.fitted)
+    const ctx=el('map10').getContext('2d')
+    if(!ctx)return
+    ctx.clearRect(0,0,720,400)
+    const scale=146/Math.max(.5,Math.hypot(r.ab.x,r.ab.y))
+    const point=(x,y)=>[360+scale*x,200-scale*y]
+    ctx.lineWidth=2
+    ctx.strokeStyle='#425775'
+    ctx.beginPath()
+    ctx.moveTo(20,200);ctx.lineTo(700,200)
+    ctx.moveTo(360,15);ctx.lineTo(360,385)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.arc(360,200,scale*Math.hypot(r.ab.x,r.ab.y),0,Math.PI*2)
+    ctx.stroke()
+    for(const [state,color,label,offset] of [[r.ab,'#7ce3ca','AB',-18],[r.ba,'#ffb168','BA',31]]){
+      const [x,y]=point(state.x,state.y)
+      ctx.strokeStyle=ctx.fillStyle=color
+      ctx.lineWidth=4
+      ctx.beginPath();ctx.moveTo(360,200);ctx.lineTo(x,y);ctx.stroke()
+      ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fill()
+      ctx.font='bold 22px system-ui'
+      ctx.fillText(label,x+10,y+offset)
+    }
+  }
+  inputs.forEach(e=>e.oninput=render10)
+  for(const [key,angle] of [['parallel10',0],['cross10',90],['reverse10',180]]){
+    el(key).onclick=()=>{inputs[2].value=angle;render10()}
+  }
+  render10()
+}
+if(typeof window!=='undefined')launchMatrix10()
+// Linearization at identity in the co-rotating frame.
+function radius11(r,g,beta,degrees){
+  const longitudinal=r+g*beta
+  const trace=(longitudinal+r)*Math.cos(2*degrees*Math.PI/180)
+  const det=r*longitudinal
+  const discriminant=trace*trace-4*det
+  return discriminant<=0?Math.sqrt(det):(Math.abs(trace)+Math.sqrt(discriminant))/2
+}
+// Proposed feedback law. Signal is normalized to one in two competing paths.
+function feedback11(r,g,beta,angle,seed,steps=100){
+  let H=[Math.exp(seed),0,Math.exp(-seed)]
+  let xy=[Math.sinh(seed),0],scalar=seed,off=seed
+  const history=[]
+  let discrepancy=0,detError=0
+  for(let k=0;k<steps;k++){
+    const theta=k*angle*Math.PI/180,c=Math.cos(theta),s=Math.sin(theta)
+    // Orthogonal channel directions have physical angle theta/2 and theta/2 + pi/2.
+    const a=Math.cos(theta/2),b=Math.sin(theta/2)
+    const plus=a*a*H[0]+2*a*b*H[1]+b*b*H[2]
+    const minus=b*b*H[0]-2*a*b*H[1]+a*a*H[2]
+    const signal=2/(1+(minus/plus)**beta)-1
+    // Symmetric matrix power H^r from its eigenvalues exp(±d).
+    const d=Math.asinh(Math.hypot((H[0]-H[2])/2,H[1]))
+    const scale=d===0?r:Math.sinh(r*d)/Math.sinh(d)
+    const center=Math.cosh(r*d),diff=scale*(H[0]-H[2])/2
+    H=pulse10([center+diff,scale*H[1],center-diff],g*signal,theta)
+    // Independent nonlinear recurrence in two real coordinates.
+    const radius=Math.hypot(...xy)
+    const projected=(xy[0]*c+xy[1]*s)/Math.hypot(1,radius)
+    const control=Math.tanh(beta*Math.atanh(projected))
+    const shrink=radius===0?r:Math.sinh(r*Math.asinh(radius))/radius
+    xy=boost10([xy[0]*shrink,xy[1]*shrink],g*control,theta)
+    // Scalar model keeps the last directional log ratio and projects it onto the next axis.
+    const simple=Math.tanh(beta*scalar)
+    const unforced=Math.tanh(beta*Math.atanh(Math.tanh(off)*c))
+    history.push({signal,control,simple,unforced})
+    off*=r
+    scalar=Math.atanh(Math.tanh(r*scalar+g*simple)*Math.cos(angle*Math.PI/180))
+    const [h,x,y]=read10(H)
+    discrepancy=Math.max(discrepancy,Math.abs(signal-control),Math.abs(x-xy[0]),Math.abs(y-xy[1]),Math.abs(h-Math.hypot(1,...xy)))
+    detError=Math.max(detError,Math.abs(H[0]*H[2]-H[1]**2-1))
+  }
+  return {history,discrepancy,detError,slope:r+g*beta}
+}
+function launchFeedback11(){
+  const get=id=>document.getElementById(id)
+  const controls=['retain11','gain11','sensitivity11','rotate11','seed11'].map(get)
+  const pct=v=>(100*v).toFixed(3)+'%'
+  function update(){
+    const [r,g,beta,degrees,seed]=controls.map(e=>Number(e.value))
+    const run=feedback11(r,g,beta,2*degrees,seed)
+    const last=run.history.at(-1)
+    get('params11').textContent='Retention '+r+' · Gain '+g+' · Sensitivity '+beta+' · Turn '+degrees+'° · Seed '+seed
+    get('split11').textContent='Round 100 · Path A '+pct((1+last.signal)/2)+' · Path B '+pct((1-last.signal)/2)
+    get('slope11').textContent=degrees!==0?'Rotating paths · the fixed-axis threshold does not apply.':
+      'Slope '+run.slope.toFixed(3)+' · '+(Math.abs(run.slope-1)<1e-10?'At threshold. Small biases decay slowly.':run.slope<1?'Initial bias fades.':'Small nonzero biases grow toward one of two stable states.')+(seed===0?' Zero seed stays balanced.':'')
+    const rho=radius11(r,g,beta,degrees)
+    get('local11').textContent='Local spectral radius '+rho.toFixed(4)+' · '+(Math.abs(rho-1)<1e-10?'linear test inconclusive':rho<1?'balance locally stable':'balance unstable')
+    const delta=key=>Math.max(...run.history.map(v=>Math.abs(v.signal-v[key])/2))
+    get('compare11').textContent='Largest path A share gap over 100 rounds in percentage points'
+    get('off11').textContent='Feedback off · '+(100*delta('unforced')).toFixed(4)
+    get('scalar11').textContent='Projected scalar · '+(100*delta('simple')).toFixed(4)
+    get('nonlinear11').textContent='Two coordinates · '+(100*delta('control')).toExponential(2)
+    const ctx=get('signal11').getContext('2d')
+    if(!ctx)return
+    ctx.clearRect(0,0,720,300)
+    ctx.font='18px system-ui'
+    ctx.fillStyle='#c2d5ed'
+    ctx.lineWidth=1
+    for(let i=0;i<=4;i++){
+      ctx.strokeStyle=i===2?'#8dacc4':'#2b415b'
+      ctx.beginPath();ctx.moveTo(64,24+i*58);ctx.lineTo(694,24+i*58);ctx.stroke()
+      ctx.fillText((100-i*25)+'%',6,30+i*58)
+    }
+    for(const i of [1,25,50,75,100])ctx.fillText(String(i),59+(i-1)*6.23,285)
+    for(const [key,color,dash,width] of [['signal','#7ce3ca',[],6],['simple','#ffb168',[12,7],3],['unforced','#afbbda',[3,5],3]]){
+      ctx.strokeStyle=color
+      ctx.lineWidth=width
+      ctx.setLineDash(dash)
+      ctx.beginPath()
+      run.history.forEach((row,i)=>ctx.lineTo(64+i*630/99,140-116*row[key]))
+      ctx.stroke()
+    }
+    ctx.setLineDash([])
+  }
+  controls.forEach(e=>e.oninput=update)
+  for(const [id,values] of Object.entries({fade11:[.75,.15,1,0,.05],critical11:[.75,.25,1,0,.05],grow11:[.75,.4,1,0,.05],stabilize11:[.75,.4,1,45,.05],turn11:[.8,.4,1.5,10,.05]})){
+    get(id).onclick=()=>{controls.forEach((e,i)=>e.value=values[i]);update()}
+  }
+  get('flip11').onclick=()=>{controls[4].value=-Number(controls[4].value);update()}
+  update()
+}
+if(typeof window!=='undefined')launchFeedback11()
+// Directed routing on a square mesh. Metric calculations use undirected lengths.
+function grid12(){
+  const edges=[],out=Array.from({length:49},()=>[]),routes=[]
+  for(let i=0;i<49;i++)for(const step of [1,7]){
+    if(step===1?i%7===6:i>=42)continue
+    out[i].push(edges.length)
+    edges.push([i,i+step])
+  }
+  function visit(i,path){
+    if(i===48)routes.push(path)
+    else for(const k of out[i])visit(edges[k][1],[...path,k])
+  }
+  visit(0,[])
+  const index=new Map(edges.map(([i,j],k)=>[i*49+j,k]))
+  const mirror=i=>7*(i%7)+Math.floor(i/7)
+  const reflection=edges.map(([i,j])=>index.get(mirror(i)*49+mirror(j)))
+  const reversal=edges.map(([i,j])=>index.get((48-j)*49+48-i))
+  return {edges,out,routes,index,reflection,reversal}
+}
+const mesh12=grid12()
+function seed12(seed){
+  let x=seed
+  return mesh12.edges.map(()=>{
+    x=(Math.imul(1664525,x)+1013904223)>>>0
+    return seed===0?0:.01*x/4294967296
+  })
+}
+function route12(m,beta){
+  // Backward partition sums followed by forward probability propagation.
+  const {edges,out,routes}=mesh12
+  const w=m.map(v=>Math.exp(beta*v)),z=Array(49).fill(0),mass=Array(49).fill(0),flow=Array(84).fill(0)
+  z[48]=1
+  for(let i=47;i>=0;i--)for(const k of out[i])z[i]+=w[k]*z[edges[k][1]]
+  mass[0]=1
+  for(let i=0;i<48;i++)for(const k of out[i]){
+    const j=edges[k][1]
+    flow[k]=mass[i]*w[k]*z[j]/z[i]
+    mass[j]+=flow[k]
+  }
+  let best=-1,path=null,ties=0
+  for(const candidate of routes){
+    let weight=1
+    for(const k of candidate)weight*=w[k]
+    if(weight>best*(1+1e-12)){best=weight;path=candidate;ties=1}
+    else if(Math.abs(weight-best)<=best*1e-12)ties++
+  }
+  return {flow,path,ties,share:best/z[0],arrival:mass[48],partition:z[0]}
+}
+function curvature12(m,flip=false){
+  const side=(i,j)=>1-.18*m[mesh12.index.get(Math.min(i,j)*49+Math.max(i,j))]
+  const angles=Array(49).fill(0)
+  function triangle(a,b,c,ab,bc,ca){
+    function angle(x,y,z){return Math.acos(Math.max(-1,Math.min(1,(x*x+y*y-z*z)/(2*x*y))))}
+    angles[a]+=angle(ab,ca,bc)
+    angles[b]+=angle(ab,bc,ca)
+    angles[c]+=angle(bc,ca,ab)
+  }
+  for(let i=0;i<42;i++)if(i%7!==6){
+    const [a,b,c,d]=flip?[i+1,i+8,i+7,i]:[i,i+1,i+8,i+7]
+    const ab=side(a,b),bc=side(b,c),cd=side(c,d),da=side(d,a)
+    const diag=Math.sqrt((ab*ab+bc*bc+cd*cd+da*da)/2)
+    triangle(a,b,c,ab,bc,diag)
+    triangle(a,c,d,diag,cd,da)
+  }
+  const interior=i=>i>=7&&i<42&&i%7!==0&&i%7!==6
+  const defect=angles.map((v,i)=>(interior(i)?2:1)*Math.PI-v)
+  const values=defect.map((v,i)=>interior(i)?v:0)
+  return {values,rms:Math.sqrt(values.reduce((sum,v)=>sum+v*v,0)/25),total:defect.reduce((a,b)=>a+b,0)}
+}
+function network12(beta,r,seed,rounds,idle,mirror=false){
+  const start=seed12(seed),initial=mirror?mesh12.reflection.map(k=>start[k]):start
+  const frozen=route12(initial,beta)
+  let m=initial.slice(),driven=frozen
+  for(let i=0;i<rounds;i++){
+    m=m.map((v,k)=>r*v+(1-r)*driven.flow[k])
+    if(seed===0){
+      // Preserve exact square symmetries against amplification of roundoff.
+      const {reflection:f,reversal:v}=mesh12
+      m=m.map((x,k)=>((x+m[f[k]])+(m[v[k]]+m[f[v[k]]]))/4)
+    }
+    driven=route12(m,beta)
+  }
+  const retained=r**idle
+  const rest=m.map(v=>v*retained)
+  const probe=idle?route12(rest,beta):driven
+  const open=initial.map((v,k)=>retained*(r**rounds*v+(1-r**rounds)*frozen.flow[k]))
+  return {m,rest,retained,frozen,driven,probe,oneWay:route12(open,beta),
+    curved:curvature12(rest),alternate:curvature12(rest,true),oneWayCurve:curvature12(open)}
+}
+function launchNetwork12(){
+  const el=id=>document.getElementById(id)
+  const inputs=['bias12','retain12','steps12','idle12','noise12'].map(el)
+  const layer=el('layer12')
+  let mirror=false
+  const pct=n=>(100*n).toFixed(3)+'%'
+  const deg=n=>(180*n/Math.PI).toFixed(3)+'°'
+  function refresh(){
+    const [beta,r,rounds,idle,seed]=inputs.map(x=>Number(x.value))
+    const data=network12(beta,r,seed,rounds,idle,mirror)
+    const {probe,curved,alternate}=data
+    const mode=layer.selectedIndex
+    el('params12').textContent='β '+beta+' · r '+r+' · '+rounds+' driven · '+idle+' idle · seed '+seed+(mirror?' reflected':'')
+    el('peak12').textContent='Strongest probe route · '+pct(probe.share)+(probe.ties>1?' · '+probe.ties+' tied':'')+' · uniform '+pct(1/924)
+    const bars=el('shares12')
+    bars.replaceChildren()
+    for(const [label,row] of [['Frozen',data.frozen],['One-way after rest',data.oneWay],['Feedback before rest',data.driven],['Feedback after rest',probe]]){
+      add(bars,'div',label+' · '+pct(row.share))
+      const bar=add(bars,'progress','')
+      bar.max=1
+      bar.value=row.share
+      bar.setAttribute('aria-label',label)
+    }
+    el('retained12').textContent='Memory multiplier after rest · '+pct(data.retained)
+    el('defects12').textContent='Interior RMS defect · ↘ '+deg(curved.rms)+' · ↙ '+deg(alternate.rms)+' · one-way ↘ '+deg(data.oneWayCurve.rms)
+    el('key12').textContent=mode>1?'Interior defects · orange positive, blue negative. Larger dots mean larger absolute angles.':mode===1?'Thicker teal edges hold more memory.':'Thickness shows edge flow. '+(probe.ties>1?'Tied routes share the lead.':'Gold marks the most probable complete route.')
+    const ctx=el('net12').getContext('2d')
+    if(!ctx)return
+    const loc=i=>[44+82*(i%7),44+82*Math.floor(i/7)]
+    ctx.clearRect(0,0,580,580)
+    ctx.lineCap='round'
+    function line(i,j,color,width){
+      ctx.strokeStyle=color
+      ctx.lineWidth=width
+      ctx.beginPath()
+      ctx.moveTo(...loc(i));ctx.lineTo(...loc(j));ctx.stroke()
+    }
+    if(mode>1)for(let i=0;i<42;i++)if(i%7!==6)line(i+(mode===3?1:0),i+(mode===3?7:8),'#28394d',1)
+    mesh12.edges.forEach(([i,j],k)=>{
+      const amount=mode===1?data.rest[k]:probe.flow[k]
+      const best=mode===0&&probe.ties===1&&probe.path.includes(k)
+      line(i,j,mode>1?'#445572':best?'#ffbf66':amount<.001?'#314357':'#62d9be',mode>1?2:2+13*Math.sqrt(amount))
+    })
+    for(let i=0;i<49;i++){
+      const [x,y]=loc(i),d=(mode===3?alternate:curved).values[i]
+      const endpoint=i===0||i===48
+      ctx.fillStyle=endpoint?'#ffffff':mode<2||Math.abs(d)<1e-9?'#9cafc6':d>0?'#ffa560':'#77b7ff'
+      ctx.beginPath()
+      ctx.arc(x,y,endpoint?19:mode<2?5:4+Math.min(23,42*Math.abs(d)),0,Math.PI*2)
+      ctx.fill()
+      if(endpoint){
+        ctx.fillStyle='#091622';ctx.font='bold 23px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+        ctx.fillText(i?'T':'S',x,y)
+      }
+    }
+  }
+  function preset(seed,idle){
+    mirror=false
+    inputs.forEach((x,i)=>x.value=[4,.85,80,idle,seed][i])
+    layer.selectedIndex=0
+    refresh()
+  }
+  el('drive12').onclick=()=>preset(42,0)
+  el('pause12').onclick=()=>{inputs[3].value=20;refresh()}
+  el('sym12').onclick=()=>preset(0,0)
+  el('flip12').onclick=()=>{mirror=!mirror;refresh()}
+  el('next12').onclick=()=>{inputs[4].value=Number(inputs[4].value)%100+1;refresh()}
+  inputs.forEach(e=>e.oninput=refresh)
+  layer.onchange=refresh
+  refresh()
+}
+if(typeof window!=='undefined')launchNetwork12()
+// Moving sources on an unbounded square lattice. Same candidate noise in paired runs.
+function walkers13(seed,beta,r,shared,steps=120){
+  const memory=[new Map(),new Map()]
+  const paths=[[[-4,-2]],[[4,2]]],head=[0,2]
+  const directions=[[1,0],[0,1],[-1,0],[0,-1]]
+  let random=seed>>>0
+  function noise(){
+    random=(Math.imul(1664525,random)+1013904223)>>>0
+    return -Math.log(-Math.log((random+.5)/4294967296))
+  }
+  let near=0,separation=0,turn=0,maxTurn=0
+  const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])
+  let prev=null
+  for(let k=0;k<steps;k++){
+    for(let j=0;j<2;j++){
+      const key=paths[j][k].join(',')
+      memory[j].set(key,k)
+    }
+    for(let j=0;j<2;j++){
+      const [x,y]=paths[j][k]
+      let best=-Infinity,choice
+      for(let i=0;i<4;i++){
+        const [dx,dy]=directions[i],key=(x+dx)+','+(y+dy)
+        const last=Math.max(memory[j].get(key)??-Infinity,shared?(memory[1-j].get(key)??-Infinity):-Infinity)
+        const trail=Number.isFinite(last)?r**(k-last):0
+        const score=(i===head[j]?1.8:i===(head[j]+2)%4?-2:0)+beta*trail+noise()
+        if(score>best){best=score;choice=i}
+      }
+      head[j]=choice
+      paths[j].push([x+directions[choice][0],y+directions[choice][1]])
+    }
+    const [a,b]=paths.map(p=>p[k+1])
+    const d=Math.hypot(a[0]-b[0],a[1]-b[1])
+    separation+=d
+    if(d<=3)near++
+    const next=angle(a,b)
+    if(d<2||d>8){turn=0;prev=null;continue}
+    if(prev!==null)turn+=Math.atan2(Math.sin(next-prev),Math.cos(next-prev))
+    prev=next
+    maxTurn=Math.max(maxTurn,Math.abs(turn)/(2*Math.PI))
+  }
+  return {paths,near:near/steps,mean:separation/steps,turns:maxTurn}
+}
+function batch13(beta,r,count=500){
+  const diffs=[],rates=[0,0],wind=[0,0]
+  for(let i=1;i<=count;i++){
+    const seed=Math.imul(i,2654435761)
+    const runs=[false,true].map(flag=>walkers13(seed,beta,r,flag))
+    runs.forEach((run,j)=>{rates[j]+=run.near/count;wind[j]+=Number(run.turns>=2-1e-10)})
+    diffs.push(runs[1].near-runs[0].near)
+  }
+  const delta=rates[1]-rates[0]
+  return {rates,wind,delta,se:Math.sqrt(diffs.reduce((s,d)=>s+(d-delta)**2,0)/(count*(count-1)))}
+}
+// [material, parameter pressure (GPa), reference pressure (GPa), lambda, omega_log (K), reported Tc (K)]
+// Coupling and frequency from Table S3. Table S5 supplies Hg, Nb, Nb3Sn and ThH10 Tc.
+const materials13=[
+ ['Hg',0,0,1.30,86,4.16],['Nb',0,0,1.05,229,9.22],
+ ['Nb₃Sn',0,0,1.70,142,17.9],['MgB₂',0,0,.87,680,39],
+ ['ThH₁₀',170,170,1.91,1210,161],['YH₆',170,166,2.24,1330,224],
+ ['YH₉',200,201,2.75,885,243],['H₃S',157,155,1.84,1080,203]
+]
+function tc13(lambda,omega,mu){
+  const denom=lambda-mu*(1+.62*lambda)
+  if(!(denom>0&&omega>0&&mu>=0))throw RangeError('Outside model domain')
+  return omega/1.2*Math.exp(-1.04*(1+lambda)/denom)
+}
+function evaluate13(mu){
+  const samples=materials13.map(([name,p,ref,l,w,y])=>{
+    const prediction=tc13(l,w,mu)
+    return {name,p,ref,l,w,y,prediction,error:prediction-y,required:300*w/prediction}
+  })
+  const mae=group=>group.reduce((sum,s)=>sum+Math.abs(s.error),0)/group.length
+  return {samples,ambient:mae(samples.slice(0,4)),compressed:mae(samples.slice(4)),alternative:tc13(1.88,1579,mu)}
+}
+function launch13(){
+  const el=id=>document.getElementById(id)
+  const menu=el('material13')
+  for(const m of materials13)add(menu,'option',m[0])
+  menu.selectedIndex=7
+  function refresh(){
+    const mu=Number(el('mu13').value),data=evaluate13(mu)
+    el('mae13').textContent='μ* = '+mu.toFixed(2)+' · Mean absolute error at ambient pressure '+data.ambient.toFixed(2)+' K · compressed hydrides '+data.compressed.toFixed(2)+' K'
+    const table=el('table13')
+    table.replaceChildren()
+    const head=add(table,'tr','')
+    for(const col of ['Material','GPa','Reported','Model','Error'])add(head,'th',col)
+    for(const s of data.samples){
+      const row=add(table,'tr','')
+      for(const col of [s.name,s.p+' / '+s.ref,s.y,s.prediction.toFixed(1),s.error.toFixed(1)])add(row,'td',col)
+    }
+    el('sensitivity13').textContent='H₃S at 157 GPa · S3 gives '+data.samples[7].prediction.toFixed(1)+' K. Using S4 instead (λ = 1.88, ωlog = 1579 K) gives '+data.alternative.toFixed(1)+' K. This input choice alone shifts the estimate by '+(data.alternative-data.samples[7].prediction).toFixed(1)+' K.'
+    const s=data.samples[menu.selectedIndex]
+    el('target13').textContent=s.name+' · λ = '+s.l+', ωlog = '+s.w+' K. Holding λ and μ* fixed, the equation would require ωlog ≈ '+Math.round(s.required)+' K for 300 K. This algebraic target gives no evidence that such a material is stable or achievable.'
+  }
+  el('mu13').oninput=menu.onchange=refresh
+  refresh()
+  let trial=47
+  function draw(){
+    const beta=[3,0,-3][el('policy13').selectedIndex],steps=Number(el('step13').value)
+    const runs=[false,true].map(flag=>walkers13(Math.imul(trial,2654435761),beta,.9,flag,steps))
+    el('motion13').textContent='Trial '+trial+' · step '+steps+' · close together for '+runs.map(r=>(100*r.near).toFixed(1)+'%').join(' private versus ')+' shared'
+    const ctx=el('paths13').getContext('2d')
+    if(!ctx)return
+    const points=runs.flatMap(r=>r.paths.flat())
+    const extent=[0,1].map(i=>{const arr=points.map(p=>p[i]);return [Math.min(...arr),Math.max(...arr)]})
+    const scale=330/Math.max(...extent.map(([lo,hi])=>hi-lo))
+    ctx.clearRect(0,0,800,410)
+    runs.forEach(({paths},j)=>{
+      ctx.fillStyle='#e3efff';ctx.font='bold 23px system-ui';ctx.textAlign='center'
+      ctx.fillText(j?'Shared':'Private',200+400*j,30)
+      for(const [k,path] of paths.entries()){
+        ctx.strokeStyle=ctx.fillStyle=k?'#ffb168':'#7ce3ca'
+        ctx.lineWidth=3
+        ctx.beginPath()
+        let x,y
+        for(const [u,v] of path){
+          x=200+400*j+scale*(u-(extent[0][0]+extent[0][1])/2)
+          y=220-scale*(v-(extent[1][0]+extent[1][1])/2)
+          ctx.lineTo(x,y)
+        }
+        ctx.stroke()
+        ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill()
+      }
+    })
+  }
+  el('example13').onclick=()=>{trial=47;el('policy13').selectedIndex=0;el('step13').value=120;draw()}
+  el('next13').onclick=()=>{trial=trial%5000+1;draw()}
+  el('policy13').onchange=el('step13').oninput=draw
+  draw()
+}
+if(typeof window!=='undefined')launch13()
+const runs14data=[
+  [1,26,77,152,139,null],[2,28.4,4.2,154,147,147],[3,10.1,4.2,152,147,147],
+  [4,10.9,4.2,154,149,148],[5,18.9,4.2,158,151,150]
+]
+function rank14(order,cool){
+  return runs14data.map(([id,p,t,loaded,w,c])=>{
+    const after=cool?c:w
+    return {id,p,t,loaded,after,f:after===null?null:(after-133)/(loaded-133)}
+  }).sort((a,b)=>Number(a.after===null)-Number(b.after===null)||[b.after-a.after,b.f-a.f,a.p-b.p][order]||a.id-b.id)
+}
+function validate14(){
+  const samples=rank14(0,false).filter(s=>s.t===4.2)
+  return samples.map(s=>{
+    const rest=samples.filter(x=>x!==s)
+    const mean=fn=>rest.reduce((sum,x)=>sum+fn(x),0)/rest.length
+    return [Math.abs(133+mean(x=>x.f)*(s.loaded-133)-s.after),Math.abs(mean(x=>x.after)-s.after)]
+  }).reduce((v,row)=>v.map((n,i)=>n+row[i]/samples.length),[0,0])
+}
+function launch14(){
+  const get=id=>document.getElementById(id)
+  function update(){
+    const rows14=rank14(get('order14').selectedIndex,get('direction14').selectedIndex===1)
+    const table=get('runs14')
+    table.replaceChildren()
+    const header=add(table,'tr','')
+    for(const label of ['Run','Pressure','Quench T','Loaded','After','Retained'])add(header,'th',label)
+    for(const x of rows14){
+      const row=add(table,'tr','')
+      for(const value of [x.id,x.p,x.t,x.loaded,x.after??'—',x.f===null?'—':(100*x.f).toFixed(1)+'%'])add(row,'td',value)
+    }
+    const top=rows14[0]
+    get('lead14').textContent='First under this ranking · Experiment '+top.id+' retained '+(top.after-133)+' K of a '+(top.loaded-133)+' K gain. Its ambient onset is '+(300-top.after)+' K below target.'
+  }
+  const [fraction,constant]=validate14()
+  get('validation14').textContent='Leave-one-run-out mean absolute error · retained fraction '+fraction.toFixed(2)+' K vs. mean ambient onset '+constant.toFixed(2)+' K.'
+  get('order14').onchange=get('direction14').onchange=update
+  update()
+}
+if(typeof window!=='undefined')launch14()
+// Goal, evidence, proposed test, relevant Atlas entries. Order is editorial.
+const goals15=[
+ ['Room-temperature superconductivity (RTS)','Benchmark','Demonstrate zero resistance and magnetic screening at 300 K at ambient pressure with independent replication. First, predict the retained onset of an unseen sample before opening its measurements.',['Mean absolute error','Variance']],
+ ['Antigravity','Speculative','Define a falsifiable change in gravitational acceleration. First, test a blinded analysis on simulated null signals with magnetic, thermal, vibration and drift artifacts. Levitation alone cannot establish gravity control.',['Gradient','Covariance']],
+ ['Gravity2 · predictive gravity','Research','Freeze a gravity model and compare held-out galaxy rotation curves with conventional baselines using the same data and fitting budget.',['Laplacian','Least squares fit']],
+ ['Gravity mapping with RTK','Research','Predict the gravity change from two surveyed terrain surfaces, then compare with independent gravimeter observations and environmental corrections. RTK supplies terrain geometry.',['Gradient','Directional grade']],
+ ['Preserve high-temperature phases','Benchmark','Predict how much transition temperature is retained after pressure release. Test on independent samples with matched storage and measurement schedules.',['Mean absolute error','Covariance']],
+ ['Matrix Adaptive Pi · distinct prediction','Simulation','Find an observable that separates the matrix model from a matched nonlinear coordinate model. Current controls reproduce the tested dynamics.',['Matrix','Trace','Eigenvalue']],
+ ['Geometric memory','Simulation','Predict the response to a new sequence of closed loops and compare against ordinary relaxation with equal state dimension.',['Arc length','Fixed point']],
+ ['Adaptive network geometry','Simulation','Predict route selection on a new topology before simulation. Compare against fixed weights and conventional reinforcement.',['Graph path','Graph Laplacian']],
+ ['Automated theorem discovery','Prototype','Produce a conjecture, search for counterexamples, check prior literature and verify a surviving proof independently.',['Simple graph','Graph path']],
+ ['Compact AI memory','Research','Beat a fixed storage baseline on unseen tasks while holding retrieval accuracy and latency within prespecified limits.',['Matrix','Norm']],
+ ['AdaptiveCAD · geometry compression','Research','Compare reconstruction error, file size and access speed on unseen parts against standard representations.',['Arc length','Norm']],
+ ['Fusion plasma stability','Research','Predict instability onset on unseen discharge records at a fixed false alarm rate and warning time. A viewer alone cannot validate prediction.',['Eigenvalue','Variance']]
+]
+// Links are undirected research questions, never evidence transfer.
+const links15=[
+ [0,4,'Test','Does pressure-release retention predict a higher ambient transition on an independent sample?'],
+ [0,1,'Hypothesis','Can a levitation signal be fully explained by magnetic forces? No established link to gravity control.'],
+ [0,11,'Tool','Compare conductor requirements for magnet systems. Fusion does not require room-temperature superconductivity.'],
+ [0,8,'Tool','Search for constraints on material models and check them on unseen compounds.'],
+ [1,2,'Hypothesis','Does a specified gravity model predict any controllable change beyond ordinary source mass?'],
+ [1,3,'Test','Use known terrain changes as a positive control for gravity measurements and test false positives on null data.'],
+ [1,5,'Hypothesis','A matrix state would need a measurable coupling to gravity before it could support this goal.'],
+ [2,3,'Test','Generate a common terrain prediction for Newtonian gravity and Gravity2 before comparing field readings.'],
+ [2,5,'Hypothesis','Test whether matrix memory changes an observable after matching the conventional model.'],
+ [2,7,'Hypothesis','Check if a routing analogy predicts a physical observable. Graph curvature alone supplies none.'],
+ [3,10,'Tool','Measure the change in predicted terrain gravity after compressing the surface.'],
+ [4,6,'Hypothesis','Test a memory law against ordinary decay on matched time series. No common mechanism is established.'],
+ [4,8,'Tool','Test candidate retention bounds on unseen pressure histories.'],
+ [5,6,'Test','Use equal-perimeter loops and directional probes to compare state dimensions.'],
+ [5,8,'Tool','Automate the search for equivalent coordinate representations.'],
+ [5,11,'Hypothesis','Compare matrix-state features against conventional plasma diagnostics on held-out shots.'],
+ [6,7,'Test','Measure whether route memory adds predictive value after controlling for exponential decay.'],
+ [6,9,'Tool','Compare decay and retrieval under reordered inputs.'],
+ [6,10,'Tool','Use closed-curve reconstruction to measure information lost by compression.'],
+ [7,8,'Test','Attempt a formal proof of the network reinforcement bound and test its assumptions.'],
+ [7,9,'Tool','Compare adaptive routing with fixed retrieval paths under a shared latency budget.'],
+ [9,10,'Tool','Benchmark bytes, random access and reconstruction fidelity on the same encoded geometry.']
+]
+function neighbors15(id,filter=0){
+  return links15.filter(([a,b,t])=>(a===id||b===id)&&(!filter||t===['','Test','Tool','Hypothesis'][filter]))
+    .map(([a,b,t,why])=>[a===id?b:a,t,why])
+}
+function launchGoals15(){
+  const get=id=>document.getElementById(id)
+  const board=get('goalList15'),detail=get('goalDetail15'),order=get('order15'),type=get('type15')
+  let selected=0
+  function update(){
+    const list=goals15.map(([name],id)=>({id,name,count:neighbors15(id,type.selectedIndex).length}))
+    if(order.selectedIndex)list.sort((a,b)=>b.count-a.count||a.id-b.id)
+    board.replaceChildren()
+    list.forEach(({id,name,count},index)=>{
+      const btn=add(board,'button','')
+      add(btn,'i','#'+(1+(order.selectedIndex?list.findIndex(r=>r.count===count):index)))
+      add(btn,'span',name)
+      add(btn,'b',count)
+      btn.setAttribute('aria-pressed',selected===id)
+      btn.onclick=()=>choose(id)
+    })
+    detail.replaceChildren()
+    const [name,stage,task,topics]=goals15[selected]
+    add(detail,'small',stage+' · open goal')
+    add(detail,'h2',name)
+    add(detail,'p',task)
+    for(const topic of topics)add(detail,'button','Math · '+topic).onclick=()=>{
+      field.value=query.value=''
+      kind.value='All'
+      showAtlasSelection(topic)
+    }
+    const adjacent=neighbors15(selected,type.selectedIndex)
+    add(detail,'h3','Connections · '+adjacent.length)
+    if(!adjacent.length)add(detail,'p','No links of this type. Select All connections.')
+    for(const [id,t,why] of adjacent){
+      const block=add(detail,'div','')
+      add(block,'small',t)
+      add(block,'button',goals15[id][0]+' ↗').onclick=()=>choose(id)
+      add(block,'p',why)
+    }
+  }
+  function choose(id){
+    selected=id
+    update()
+    detail.scrollIntoView({block:'start'})
+  }
+  order.onchange=type.onchange=update
+  update()
+}
+if(typeof window!=='undefined')launchGoals15()
+// Source catalog. Evidence descriptions refer to publisher reports.
+const release16='https://openai.com/index/ten-advances-in-mathematics/'
+const proofs16='https://github.com/openai/ten-proofs'
+const ten16=[
+ ['Sphere packing','Geometry','Improved asymptotic upper bounds reaching the Cohn–Elkies threshold.','SpherePacking'],
+ ['Binary and spherical codes','Coding theory','Exponentially stronger bounds on binary codes at prescribed minimum distance, with spherical analogues.','MetricCodes'],
+ ['Non-sofic groups','Group theory','Construction of a group without the required finite permutation approximations.','NonSoficGroup'],
+ ['Connes rigidity','Operator algebras','Counterexample to uniqueness of groups from their group von Neumann algebras in the stated setting.','ConnesRigidity'],
+ ['Permanent circuit complexity','Complexity','New lower bounds for arithmetic circuits and formulas computing the permanent.',''],
+ ['Quantum parallel repetition','Quantum complexity','Exponential parallel repetition for general two-player quantum games.',''],
+ ['Closest vector problem','Lattice theory','Polynomial-factor hardness of approximation for the closest vector problem.',''],
+ ['Ehrhart volume','Geometry','Maximum volume of a convex body with its centroid as the sole interior lattice point.',''],
+ ['Multicolor Ramsey numbers','Combinatorics','Superexponential lower bound for multicolor triangle Ramsey numbers, addressing Erdős 183.',''],
+ ['Extremal number conjectures','Graph theory','Results on compactness and degeneracy conjectures, addressing Erdős 146 and 180.','']
+]
+const files16=['SpherePacking', 'MetricCodes', 'NonSoficGroup', 'ConnesRigidity', 'Permanent', 'QuantumParallelRepetition', 'GapCVP', 'EhrhartVolumeInequality', 'MulticolorTriangleRamsey', 'CompactnessAndDegeneracy']
+const releases16=[
+ ...ten16.map(([name,field,note,file],i)=>({name,field,note,group:'Ten advances',evidence:'OpenAI reports Lean formalization',source:release16,artifact:proofs16+'/blob/main/'+files16[i]+'.lean',goals:[8,...(i===0||i===7?[10]:i===5?[11]:i===1||i===6?[9]:[])]})),
+ {name:'Erdős unit-distance conjecture',field:'Geometry',note:'Disproof of the conjectured bound on unit distances in planar point sets.',group:'Other releases',evidence:'Published disproof',source:'https://openai.com/index/model-disproves-discrete-geometry-conjecture/',goals:[8,10]},
+ {name:'Navier–Stokes singularity',field:'Fluid dynamics',note:'OpenAI reports finite-time blowup from rest with smooth forcing and finite energy. The forcing assumption matters.',group:'Other releases',evidence:'OpenAI reports Lean formalization',source:'https://openai.com/index/navier-stokes-solution/',goals:[2,11,8]},
+ {name:'Local smoothing',field:'Harmonic analysis',note:'OpenAI reports an all-dimensional proof implying Kakeya and Stein restriction results.',group:'Other releases',evidence:'OpenAI reports Lean formalization',source:'https://openai.com/index/building-scientific-understanding-with-academic-communities/',goals:[8,11]},
+ {name:'Exponential Time Hypothesis',field:'Complexity',note:'OpenAI reports a refutation of ETH. An external group is working to explain and assess the result.',group:'Other releases',evidence:'OpenAI reports Lean verification',source:'https://openai.com/index/building-scientific-understanding-with-academic-communities/',goals:[8,9]},
+ {name:'Quantum chromodynamics and Yang–Mills existence',field:'Mathematical physics',note:'OpenAI reports work on QCD and pure Yang–Mills existence. The mass-gap problem remains distinct. Release materials are being prepared by collaborators.',group:'Other releases',evidence:'Announced, external review pending',source:'https://openai.com/index/building-scientific-understanding-with-academic-communities/',goals:[2,11]},
+ {name:'Single-minus gluon amplitudes',field:'Mathematical physics',note:'A proposed formula for tree amplitudes was analytically checked against the recursion by the authors.',group:'Other releases',evidence:'Author-verified preprint',source:'https://openai.com/index/new-result-theoretical-physics/',goals:[8,11]},
+ {name:'Single-minus graviton amplitudes',field:'Mathematical physics',note:'Extension to graviton tree amplitudes in the stated kinematic setting.',group:'Other releases',evidence:'Preprint',source:'https://openai.com/index/extending-single-minus-amplitudes-to-gravitons/',goals:[2,8]},
+ {name:'Erdős problem 848',field:'Combinatorics',note:'GPT-5 Pro assisted a solution described in the early science acceleration report.',group:'Other releases',evidence:'Reported assisted solution',source:'https://cdn.openai.com/pdf/4a25f921-e4e0-479a-9b38-5367b47e8fd0/early-science-acceleration-experiments-with-gpt-5.pdf',goals:[8]}
+]
+function filter16(group,field,query){
+ return releases16.filter(r=>(!group||r.group===group)&&(!field||r.field===field)&&[r.name,r.field,r.note].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
+}
+function launch16(){
+ const get=id=>document.getElementById(id)
+ const group=get('group16'),field=get('field16'),query=get('query16'),list=get('list16'),detail=get('detail16')
+ for(const f of [...new Set(releases16.map(r=>r.field))].sort())add(field,'option',f)
+ function draw(){
+  const rows=filter16(group.selectedIndex?['','Ten advances','Other releases'][group.selectedIndex]:'',field.selectedIndex?field.value:'',query.value||'')
+  list.replaceChildren()
+  detail.replaceChildren()
+  get('count16').textContent=rows.length+' of '+releases16.length+' entries'
+  function show(r){
+   detail.replaceChildren()
+   add(detail,'small',r.field+' · '+r.evidence)
+   add(detail,'h2',r.name)
+   add(detail,'p',r.note)
+   add(detail,'a','Open source ↗').href=r.source
+   if(r.artifact)add(detail,'a',' · Lean repository ↗').href=r.artifact
+   add(detail,'h3','Related research goals')
+   add(detail,'p','Suggested connections for investigation. These results do not establish our goals.')
+   for(const id of r.goals)add(detail,'button',goals15[id][0]).onclick=()=>{
+    get('goals15').open=true
+    get('order15').selectedIndex=0
+    get('type15').selectedIndex=0
+    get('order15').onchange()
+    get('goalList15').children[id].onclick()
+   }
+  }
+  for(const r of rows)add(list,'button',r.name).onclick=()=>show(r)
+  if(rows.length)show(rows[0])
+  else add(detail,'p','No matches.')
+ }
+ group.onchange=field.onchange=query.oninput=draw
+ draw()
+}
+if(typeof window!=='undefined')launch16()
+</script>
+<script src="./strategy-engine.js"></script>
+<script src="./strategy-ui.js"></script>
+</html>
