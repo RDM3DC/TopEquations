@@ -147,6 +147,42 @@ controls.get('focus').onchange()
 controls.get('caption').children[1].onclick()
 assert.equal(panel.children[1].textContent,'Gradient')
 
+assert(traits.every(n=>categories.get(n)==='Invariant'))
+assert.throws(()=>graphStats(7,0),RangeError)
+assert.throws(()=>graphStats(3,8),RangeError)
+assert.deepEqual(graphStats(6,32767).values,[6,6,1,5,3,1,5,5,1])
+assert.deepEqual(graphStats(6,0).values,[1,1,6,0,0,6,0,0,6])
+for(const [limit,count,failures] of [[5,1024,50],[6,33792,61]]){
+  const {claims,training,testing}=generateBounds(limit)
+  assert.equal(training,75)
+  assert.equal(testing,count)
+  assert.equal(claims.length,72)
+  assert.equal(claims.filter(c=>c.witness).length,failures)
+  assert.equal(claims[0].witness.mask,220)
+  assert.equal(claims[0].failures,limit===5?12:696)
+  for(const c of claims){
+    assert.equal(c.tight.values[c.a]-c.tight.values[c.b],c.offset)
+    assert.equal(Boolean(c.witness),c.failures>0)
+    if(c.witness){
+      const g=graphStats(c.witness.n,c.witness.mask)
+      assert(g.values[c.a]>g.values[c.b]+c.offset)
+    }
+  }
+}
+document.getElementById('boundLimit').value='6'
+document.getElementById('exampleGraph').getContext=()=>canvasContext
+launchBounds()
+for(const i of [0,1,2]){
+  controls.get('statusFilter').selectedIndex=i
+  controls.get('statusFilter').onchange()
+  const choose=controls.get('claimPicker')
+  assert.equal(choose.children.length,[72,61,11][i])
+  for(let j=0;j<choose.children.length;j++){choose.selectedIndex=j;choose.onchange()}
+}
+controls.get('boundLimit').value='5'
+controls.get('runBounds').onclick()
+assert.equal(controls.get('claimPicker').children.length,22)
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)
