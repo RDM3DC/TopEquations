@@ -58,6 +58,24 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details class="research8" open>
+<summary>Memory Lab · Can one number remember the walk?</summary>
+<p>Both triangles have perimeter 1, turn through 360° and return to their starting position and heading. Each corner supplies a pulse equal to its exterior turn divided by 180°. The clock advances once per corner regardless of side length.</p>
+<canvas id="plot9" width="680" height="275" style="width:min(680px,100%);background:#0c1522" aria-label="Two closed triangle walks with the starting vertices marked"></canvas>
+<label>Retention r <input type="range" min="0.05" max="0.95" step="0.05" value="0.25" id="rateR"></label>
+<label>Retention s <input type="range" min="0.05" max="0.95" step="0.05" value="0.75" id="rateS"></label>
+<label>Input direction <input type="range" min="0" max="360" value="0" id="angle9"></label>
+<p id="parameters9"></p>
+<button id="collapse9">Match rates</button> <button id="reset9">Reset</button>
+<p id="read90"></p><p id="read91"></p>
+<b id="rank9"></b><p id="error9"></p>
+<p>This proposed extension averages two ordinary relaxation traces, each initially zero. After a pulse T, update f ← rf + T and g ← sg + T. After three turns, apply two zero pulses. Read (f + g)/2 after each. The original single-rate model remains scalar.</p>
+<details><summary>Why even a nonlinear continuous scalar state fails</summary>
+<p>Use normalized turns (2/3 + u, 2/3 + v, 2/3 − u − v) on the radius 0.2 circle. All lie strictly between 0 and 1, so a triangle exists. B uses the antipode of A. The two probe outputs are an affine map of (u,v) with matrix M. Row k for k = 1, 2 is half the sum over both rates t of tᵏ(t² − 1, t − 1).</p>
+<p>In absolute value det M = rs(r − s)²(1 − r)(1 − s)/4. Distinct rates strictly between zero and one make this positive. A continuous scalar encoding of the input circle takes the same value at some antipodal pair. Subtract its value at the opposite point and the difference changes sign after half a turn, so continuity gives a zero.</p>
+<p>Any deterministic predictor with that scalar as its only retained information must give identical future probes for this pair. Their actual output vectors differ by at least 0.4 times the smallest singular value of M. By the triangle inequality at least one prediction has Euclidean error ≥ 0.2 |det M| / ‖M‖F, using the Frobenius norm. This bound concerns the whole continuous circle. The displayed pair need not be the collision.</p>
+<p>The result assumes common future inputs and no external history. Discontinuous encodings and finite input menus fall outside the argument. Two conventional filters achieve equality with the model, so this is a state dimension result with no claim of new physics or priority.</p>
+</details></details>
 <details open class="research8">
 <summary>Product inequalities · 1,008 hypotheses</summary>
 <p>For distinct graph properties, fit A × B ≤ C + k or A × B ≤ C × D + k. Choose the smallest integer k that works on one to four vertices. Of the 1,008 claims, 911 first fail at five vertices, 57 at six and four at seven.</p>
@@ -66,7 +84,7 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <select id="productChoice" aria-label="Product inequality"></select>
 </div>
 <div class="productView"><canvas id="productGraph" width="420" height="380" aria-label="Witness graph. Its edge list follows."></canvas><div id="productNote" aria-live="polite"></div></div>
-<p>Domain · Nonempty finite simple undirected graphs. The search groups identical property vectors, retaining counts and one representative. Seven-vertex groups come from an offline exhaustive run. Proofs combine supplied arguments and automated substitutions. Larger constructions disprove six claims. No formal verification or priority claim.</p>
+<p>Domain · Nonempty finite simple undirected graphs. The search groups identical property vectors, retaining counts and one representative. Seven-vertex groups come from an offline exhaustive run. Proofs combine supplied arguments and automated substitutions. Larger constructions disprove six claims. The 30 proof reviews include one exact prior result, one immediate corollary, 14 products of bounds, four conditional products, nine component bounds and one counting argument. These are proof-based classifications with targeted literature checks. No formal verification or priority claim.</p>
 </details>
 <details class="research8" open>
 <summary>Adaptive Pi and ARP · Does the order of two loops matter?</summary>
@@ -906,6 +924,12 @@ function launchResearch(){
     add(out,'small',q.status+' · '+g.n+' vertices')
     add(out,'h3',formula(q))
     if(q.note)add(out,'p',q.note)
+    const review=reviewProduct(q)
+    if(review){
+      add(out,'h3',review[0])
+      add(out,'p',review[1])
+      if(review[2])add(out,'a','Read the reference ↗').href=review[2]
+    }
     if(!q.graph){
       const v=g.values
       const lhs=v[q.a]*v[q.b],rhs=v[q.c]*(q.d<0?1:v[q.d])+q.k
@@ -958,6 +982,88 @@ function launchResearch(){
   sliders.forEach(el=>el.oninput=update)
   update()
 }
+// State dimension is relative to a specified input family and observation.
+function memoryTrial(r,s,angle){
+  const theta=angle*Math.PI/180
+  const u=.2*Math.cos(theta),v=.2*Math.sin(theta)
+  function walk(sign){
+    const turns=[2/3+sign*u,2/3+sign*v,2/3-sign*(u+v)]
+    // Opposite angles for the outgoing edges are at vertices 3, 1 and 2.
+    const side=[turns[2],turns[0],turns[1]].map(t=>Math.sin(Math.PI*t))
+    const perimeter=side.reduce((a,b)=>a+b)
+    let x=0,y=0,h=0,f=0,g=0
+    const path=[[0,0]],read=[]
+    turns.forEach((t,i)=>{
+      h+=Math.PI*t
+      x+=Math.cos(h)*side[i]/perimeter
+      y+=Math.sin(h)*side[i]/perimeter
+      path.push([x,y])
+      f=r*f+t
+      g=s*g+t
+    })
+    const state=[f,g]
+    for(let k=0;k<2;k++){
+      f*=r
+      g*=s
+      read.push((f+g)/2)
+    }
+    return {turns,state,path,read}
+  }
+  const row=k=>[2,1].map(j=>(r**k*(r**j-1)+s**k*(s**j-1))/2)
+  const M=[row(1),row(2)]
+  const determinant=r*s*(r-s)**2*(1-r)*(1-s)/4
+  const norm=Math.hypot(...M.flat())
+  const lower=.2*determinant/norm
+  return {plus:walk(1),minus:walk(-1),M,determinant,lower}
+}
+function reviewProduct(q){
+  if(q.status!=='General proof')return null
+  const paper='https://arxiv.org/abs/1909.09093'
+  if(q.a===2&&q.b===6){
+    if(q.c===4)return ['Exact prior result','Caro, Davila and Pepper (2019), second main result. Their μ denotes matching number.',paper]
+    return ['Immediate corollary','Replace matching number by its upper bound, vertex cover number, in the Caro–Davila–Pepper inequality.',paper]
+  }
+  if(q.a===6&&q.b===8&&q.c===0&&q.d===2)return ['Counting argument','Count vertices by components and then by independent color classes. The reference covers the coloring bound.','https://perso.liris.cnrs.fr/nbousquet/Lecture/ORCO_graph1.pdf']
+  if(q.a===6&&q.b===8&&[q.c,q.d].some(i=>i===3||i===4)&&q.d!==7)return ['Component bound','Sum the minimum degree bound on each component’s cover, then use nonnegativity or the matching-endpoint cover.']
+  if(q.a===6&&q.b===8&&q.c===3)return ['Component bound','Sum the minimum degree bound on each component’s cover and use maximum degree at least one in the nontrivial case.']
+  if((q.a===5&&[3,4].includes(q.c))||(q.a===6&&q.c===4))return ['Conditional product','Uses the established domination versus matching inequality for graphs without isolated vertices. Zero minimum degree is handled separately.','https://bibliotekanauki.pl/articles/32313552.pdf#page=2']
+  return ['Product of bounds','Multiply the displayed inequalities between nonnegative properties. The product adds no independent constraint.']
+}
+function launchDimension(){
+  const el=id=>document.getElementById(id)
+  function refresh(){
+    const [r,s,a]=['rateR','rateS','angle9'].map(id=>Number(el(id).value))
+    const t=memoryTrial(r,s,a)
+    el('parameters9').textContent='r = '+r+' · s = '+s+' · direction '+a+'°'
+    el('rank9').textContent=r===s?'One scalar suffices. The two traces coincide.':'Exactly two continuous state coordinates required in this model.'
+    el('error9').textContent='Determinant '+t.determinant.toPrecision(5)+' · worst-case scalar error at least '+t.lower.toPrecision(5)
+    const ctx=el('plot9').getContext('2d')
+    if(ctx)ctx.clearRect(0,0,680,275)
+    ;[t.plus,t.minus].forEach((w,i)=>{
+      el('read9'+i).textContent=(i?'B':'A')+' · turns '+w.turns.map(t=>(t*180).toFixed(1)+'°').join(' / ')+' · probes '+w.read.map(x=>x.toFixed(6)).join(', ')
+      if(!ctx)return
+      ctx.strokeStyle=i?'#ffb168':'#7ce3ca'
+      ctx.fillStyle=ctx.strokeStyle
+      ctx.font='bold 22px system-ui'
+      ctx.fillText(i?'B':'A',18+340*i,27)
+      const xs=w.path.map(p=>p[0]),ys=w.path.map(p=>p[1])
+      const x=170+340*i-230*(Math.min(...xs)+Math.max(...xs))
+      const y=140+230*(Math.min(...ys)+Math.max(...ys))
+      ctx.beginPath()
+      ctx.lineWidth=4
+      for(const [px,py] of w.path)ctx.lineTo(x+460*px,y-460*py)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.arc(x,y,6,0,2*Math.PI)
+      ctx.fill()
+    })
+  }
+  for(const id of ['rateR','rateS','angle9'])el(id).oninput=refresh
+  el('collapse9').onclick=()=>{el('rateS').value=el('rateR').value;refresh()}
+  el('reset9').onclick=()=>{el('rateR').value=.25;el('rateS').value=.75;el('angle9').value=0;refresh()}
+  refresh()
+}
+if(typeof window!=='undefined')launchDimension()
 if(typeof window!=='undefined')launchResearch()
 </script>
 </html>
