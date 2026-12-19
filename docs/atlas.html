@@ -61,11 +61,28 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 @media(max-width:760px){.wrap12{grid-template-columns:100%}}
 .research8 table{width:100%;border-collapse:collapse}.research8 td,.research8 th{padding:8px;border-bottom:1px solid #34475b;text-align:right}.research8 td:first-child,.research8 th:first-child{text-align:left}
 #goalDetail15 div{border-top:1px solid #39506a;padding-top:10px}#goalDetail15 small{display:block}#goalDetail15 button{text-align:left}
+.strategy-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.strategy-controls label{display:flex;flex-direction:column;align-items:start;gap:3px;max-width:100%;font-size:14px;color:#bacade}
+.strategy-controls input[type=number]{width:110px}
+.strategy-controls .strategy-check{flex-direction:row;align-items:center;padding:8px 0}
+.strategy-controls input[type=checkbox]{accent-color:#7ce3ca}
+.strategy-verdict{border:1px solid #39506a;background:#182b37;border-radius:10px;padding:12px;margin:10px 0}
+.strategy-table{overflow-x:auto}
+#strategies17 table{width:100%;border-collapse:collapse}
+#strategies17 th,#strategies17 td{padding:8px;text-align:left;border-bottom:1px solid #39506a;vertical-align:top}
+#strategies17 td button{text-align:left}
+.strategy-inspect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0;align-items:start}
+#strategyPicture svg{width:100%;max-width:440px;display:block;background:#0c1522;border-radius:12px}
+#strategyPicture{min-width:0;overflow:auto}
+#strategyDetail{min-width:0;overflow-wrap:anywhere}
+#strategyInput{display:block;width:100%;background:#172437;color:inherit;border:1px solid #39506a;border-radius:8px;padding:10px;margin:8px 0;font:14px/1.4 monospace}
+#strategies17 [hidden]{display:none!important}
+@media(max-width:760px){.strategy-inspect{grid-template-columns:100%}}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
-<p><a href="#openai16">OpenAI research</a> · <a href="#goals15">Research goals</a> · <a href="#board">Mathematical rankings</a></p>
+<p><a href="#strategies17">Strategy leaderboard</a> · <a href="#openai16">OpenAI research</a> · <a href="#goals15">Research goals</a> · <a href="#board">Mathematical rankings</a></p>
 <details open id="openai16" class="research8">
 <summary>OpenAI mathematics research catalog</summary>
 <p>Explore the ten August advances and selected additional releases through October 2026. Each entry links to its source and related research goals. Verification labels describe the release reports.</p>
@@ -76,6 +93,60 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 </div>
 <p id="count16" aria-live="polite"></p>
 <div style="display:flex;gap:16px;flex-wrap:wrap"><section id="list16"></section><article id="detail16"></article></div>
+</details>
+<details open id="strategies17" class="research8">
+<summary>Strategy leaderboard · Search and optimization</summary>
+<p>Compare strategies on the same instance. Select a result to inspect its route or chosen items. Exact checks and mathematical bounds can establish when a result is optimal for that instance.</p>
+<div class="strategy-controls">
+<label>Problem <select id="strategyProblem"><option value="TSP">Traveling salesman</option><option value="Knapsack">0/1 knapsack</option></select></label>
+<label>Size <select id="strategySize"></select></label>
+<label id="strategyLayoutLabel">Layout <select id="strategyLayout"><option value="random">Random</option><option value="clusters">Clusters</option><option value="ring">Ring</option><option value="grid">Grid</option></select></label>
+<label id="strategyCapacityLabel">Capacity <input id="strategyCapacity" type="number" min="1" max="2000" value="45"></label>
+<label>Seed <input id="strategySeed" type="number" min="0" max="4294967295" step="1" value="42"></label>
+<label class="strategy-check"><input id="strategyExact" type="checkbox" checked> Run exact solver</label>
+<button id="strategyRun" type="button">Compare</button>
+<button id="strategyNext" type="button">Next seed</button>
+</div>
+<p id="strategyMessage" role="status"></p>
+<div id="strategyVerdict" class="strategy-verdict" aria-live="polite"></div>
+<div class="strategy-table"><table><thead><tr><th>Rank</th><th>Strategy</th><th>Score</th><th>Bound gap</th><th>Result</th></tr></thead><tbody id="strategyRows"></tbody></table></div>
+<div class="strategy-inspect">
+<div id="strategyPicture"></div>
+<div id="strategyDetail"></div>
+</div>
+<button id="strategyExport" type="button">Save benchmark JSON</button>
+<details>
+<summary>Compare across 20 generated instances</summary>
+<p>Run the same strategies on 20 consecutive seeds with the current size and layout or capacity. Exact solvers provide the reference for every instance. Rank by mean relative distance from the optimum.</p>
+<button id="strategyStudy" type="button">Run 20-seed study</button>
+<button id="strategyStudyExport" type="button" hidden>Save study JSON</button>
+<p id="strategyStudyMessage" role="status"></p>
+<div class="strategy-table"><table id="strategyStudyTable"></table></div>
+</details>
+<details>
+<summary>Try your own instance</summary>
+<p>Load a JSON object for the selected problem. TSP accepts 3–14 integer points from 0 to 1000, or a symmetric positive integer distance matrix satisfying the triangle inequality. Knapsack accepts up to 80 items with positive integer weights and values, and capacity up to 2000.</p>
+<p>Use <code>{"points":[[0,0],[10,0],[0,10]]}</code> for TSP or <code>{"capacity":10,"items":[{"weight":4,"value":8},{"weight":7,"value":12}]}</code> for knapsack. Point distances round up to whole units.</p>
+<button id="strategyEdit" type="button">Copy current instance into editor</button>
+<textarea id="strategyInput" rows="7" aria-label="Custom instance JSON" spellcheck="false"></textarea>
+<button id="strategyLoad" type="button">Load custom instance</button>
+</details>
+<details>
+<summary>How the results are checked</summary>
+<p>For TSP, lower scores are better. The lower bound uses a minimum spanning tree on all but the first city plus the two cheapest edges from that city. Every tour is at least this long. The exact solver examines all subsets with dynamic programming, up to 14 cities. Christofides uses an exact minimum-weight matching here.</p>
+<p>For knapsack, higher scores are better. The upper bound allows fractional items and rounds down to an integer. The exact solver uses capacity-based dynamic programming. The bound gap is the difference between a feasible score and its bound in score units.</p>
+<p>A result is proven optimal when it matches a valid bound or the exact solver. A better feasible result proves a lower-ranked result is not optimal. Without either check, the leader remains uncertified. Ties share rank. These checks apply to one instance.</p>
+<p>Sources <a href="https://research.ibm.com/publications/a-dynamic-programming-approach-to-sequencing-problems">Held and Karp, dynamic programming</a> · <a href="https://doi.org/10.1287/opre.18.6.1138">Held and Karp, 1-trees</a> · <a href="https://doi.org/10.1007/s43069-021-00101-z">Christofides, metric TSP</a>.</p>
+</details>
+<details>
+<summary>Other problems to add</summary>
+<p>These entries are research candidates. They do not run in this benchmark yet.</p>
+<ul>
+<li><strong>Shortest path</strong> · Compare Dijkstra and A* on nonnegative edges. Verify the path cost against an exact shortest-path result.</li>
+<li><strong>Maximum flow</strong> · Compare augmenting-path strategies. A matching cut capacity certifies the maximum flow.</li>
+<li><strong>Job scheduling</strong> · Compare priority rules against an exact small-instance solver. Report the objective and constraints for each model.</li>
+</ul>
+</details>
 </details>
 <details open id="goals15" class="research8">
 <summary>Goal leaderboard · 12 ambitions and 22 connections</summary>
@@ -1902,4 +1973,6 @@ function launch16(){
 }
 if(typeof window!=='undefined')launch16()
 </script>
+<script src="./strategy-engine.js"></script>
+<script src="./strategy-ui.js"></script>
 </html>

@@ -491,3 +491,7 @@ assert.equal(controls.get('list16').children.length,10)
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)(assert,document,element)
+
+// Strategy leaderboard regression checks.
+require('./test_strategies.cjs')
+require('./test_strategy_ui.cjs')
