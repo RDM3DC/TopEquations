@@ -1923,6 +1923,24 @@ function launchGoals15(){
       kind.value='All'
       showAtlasSelection(topic)
     }
+    if(name.startsWith('Gravity2')){
+      const report=add(detail,'div','')
+      add(report,'small','Pilot 22 · Synthetic external fields')
+      add(report,'h3','How much does the host field change the result?')
+      add(report,'p','A 10,000 solar mass source missed the isolated 1% target at 200 kpc by reaching 1.552%. All three uniform host fields give smaller branch differences in the far-field approximation.')
+      const picker=add(report,'select','')
+      picker.setAttribute('aria-label','External Newtonian field in units of a0')
+      const trials=[['0.01','0.0002044','0.0001744','0.22732','212.46'],['0.1','0.0000416','0.0000345','0.05126','86.57'],['1','0.0000033','0.0000025','0.00596','24.94']]
+      for(const [e] of trials)add(picker,'option',e+' × a₀')
+      const result=add(report,'p','')
+      picker.onchange=()=>{
+        const [,far,local,mond,newton]=trials[picker.selectedIndex]
+        result.textContent='Far-field speed difference between branches · '+far+'%. In the separate periodic dwarf simulation at 1–3 kpc, maximum speed-scale differences were '+local+'% from critical Gravity2, '+mond+'% from MOND (AQUAL) and '+newton+'% from Newtonian gravity.'
+      }
+      picker.onchange()
+      add(report,'p','All nine grid comparisons passed. The isolated miss remains. These simulations provide no observational ranking.')
+      add(report,'a','Open equations and results ↗').href='https://github.com/RDM3DC/Gravity2.0/tree/e185deb323d9beee22b6b693bf7270e3dc996ac3/experiments/arp-gravity-pilot-22'
+    }
     reverse18(detail,r=>r[5][0]===selected)
     const adjacent=neighbors15(selected,type.selectedIndex)
     add(detail,'h3','Connections · '+adjacent.length)
