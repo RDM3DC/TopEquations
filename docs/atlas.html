@@ -65,6 +65,24 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details open class="research8">
+<summary>Pressure-release Lab · What did Hg1223 retain?</summary>
+<p>Five experiments from one study. Each compares a transition onset under pressure on cooling with the onset after release to ambient pressure. Experiments 1 and 2 reused sample S1. These are not five independent replications.</p>
+<select id="order14" aria-label="Rank experiments"><option>Highest ambient onset</option><option>Largest fraction retained</option><option>Lowest starting pressure</option></select>
+<select id="direction14" aria-label="Post-release measurement"><option>Warming after release</option><option>Cooling after release</option></select>
+<div style="overflow-x:auto"><table id="runs14"></table></div>
+<p id="lead14" aria-live="polite"></p>
+<p>Pressure in GPa. All temperatures in K. Retained fraction = (after − 133)/(loaded − 133), using the paper’s common pristine reference. This describes the change in onset, not superconducting volume or lifetime. The dash means no corresponding reading in the selected curves.</p>
+<p><b>Best documented time check · Experiment 4</b></p>
+<p>Sample S3 started at 149 K after release. The authors tracked it inside the pressure cell at ambient pressure, stored at 77 K for three days with thermal cycling. They reported a slight decline. This does not establish three-day stability for the 151 K sample or stability during room-temperature storage.</p>
+<details><summary>Test a simple memory hypothesis</summary>
+<p>Can one retention fraction describe all four 4.2 K quenches? For each run, use the mean retained fraction from the other three warming runs to estimate its ambient onset.</p>
+<p id="validation14"></p>
+<p>This small comparison cannot identify a mechanism. The 77 K quench is outside the comparison. Experiments 2 and 3 both reached 147 K, yet their reported warming transition widths were 19 K and 7 K respectively. Ranking by onset alone misses that difference.</p>
+<p>Next discriminating measurement · Compare matched samples at equal elapsed times after release using the same warming schedule. Record onset, zero resistance and magnetic shielding separately. A decay model needs time-resolved data.</p>
+</details>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12993975/">Deng et al., PNAS (2026) · Fig. 2 and supplementary Fig. S5</a>
+</details>
 <details class="research8" open>
 <summary>Superconductivity Lab · 300 K at ambient pressure</summary>
 <p>How closely can a simple electron–phonon model reproduce reported transition temperatures? Compare the two pressure groups separately. No material here has demonstrated the target.</p>
@@ -1668,5 +1686,44 @@ function launch13(){
   draw()
 }
 if(typeof window!=='undefined')launch13()
+const runs14data=[
+  [1,26,77,152,139,null],[2,28.4,4.2,154,147,147],[3,10.1,4.2,152,147,147],
+  [4,10.9,4.2,154,149,148],[5,18.9,4.2,158,151,150]
+]
+function rank14(order,cool){
+  return runs14data.map(([id,p,t,loaded,w,c])=>{
+    const after=cool?c:w
+    return {id,p,t,loaded,after,f:after===null?null:(after-133)/(loaded-133)}
+  }).sort((a,b)=>Number(a.after===null)-Number(b.after===null)||[b.after-a.after,b.f-a.f,a.p-b.p][order]||a.id-b.id)
+}
+function validate14(){
+  const samples=rank14(0,false).filter(s=>s.t===4.2)
+  return samples.map(s=>{
+    const rest=samples.filter(x=>x!==s)
+    const mean=fn=>rest.reduce((sum,x)=>sum+fn(x),0)/rest.length
+    return [Math.abs(133+mean(x=>x.f)*(s.loaded-133)-s.after),Math.abs(mean(x=>x.after)-s.after)]
+  }).reduce((v,row)=>v.map((n,i)=>n+row[i]/samples.length),[0,0])
+}
+function launch14(){
+  const get=id=>document.getElementById(id)
+  function update(){
+    const rows14=rank14(get('order14').selectedIndex,get('direction14').selectedIndex===1)
+    const table=get('runs14')
+    table.replaceChildren()
+    const header=add(table,'tr','')
+    for(const label of ['Run','Pressure','Quench T','Loaded','After','Retained'])add(header,'th',label)
+    for(const x of rows14){
+      const row=add(table,'tr','')
+      for(const value of [x.id,x.p,x.t,x.loaded,x.after??'—',x.f===null?'—':(100*x.f).toFixed(1)+'%'])add(row,'td',value)
+    }
+    const top=rows14[0]
+    get('lead14').textContent='First under this ranking · Experiment '+top.id+' retained '+(top.after-133)+' K of a '+(top.loaded-133)+' K gain. Its ambient onset is '+(300-top.after)+' K below target.'
+  }
+  const [fraction,constant]=validate14()
+  get('validation14').textContent='Leave-one-run-out mean absolute error · retained fraction '+fraction.toFixed(2)+' K vs. mean ambient onset '+constant.toFixed(2)+' K.'
+  get('order14').onchange=get('direction14').onchange=update
+  update()
+}
+if(typeof window!=='undefined')launch14()
 </script>
 </html>
