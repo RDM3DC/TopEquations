@@ -1,0 +1,16 @@
+// From the repository root run node tools/check_products.cjs
+const fs=require('node:fs')
+const src=fs.readFileSync('docs/atlas.html','utf8')
+const core=src.slice(src.indexOf('const traits='),src.indexOf('function drawWitness'))
+const products=src.slice(src.indexOf('// Group equal input tuples'),src.indexOf('// End product engine'))
+Function('seven',core+'\n'+products+'\n'+String.raw`
+const groups=profiles(7)
+const compressed=groups.filter(g=>g.n===7).map(g=>[g.mask,g.count])
+if(JSON.stringify(compressed)!==JSON.stringify(seven))throw Error('Seven-vertex data mismatch')
+const claims=productSearch(groups)
+const total=groups.reduce((s,g)=>s+g.count,0)
+const remaining=claims.filter(q=>!q.first)
+console.log({total,profiles:groups.length,count:claims.length,survive:remaining.length})
+console.log(remaining.map(q=>[q.a,q.b,q.c,q.d,q.k]))
+console.log([5,6,7].map(n=>claims.filter(q=>q.first?.n===n).length))
+`)(JSON.parse(src.split('const seven=')[1].split('\n')[0]))
