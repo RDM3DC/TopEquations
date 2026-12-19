@@ -251,6 +251,42 @@ for(const [state,num] of [['Larger counterexample',6],['General proof',30],['Fin
   for(let i=0;i<num;i++){menu.selectedIndex=i;menu.onchange()}
 }
 
+const counts={}
+for(const q of allProducts){
+  const result=certify(q)
+  const review=reviewProduct({...q,...result})
+  if(result.status!=='General proof'){assert.equal(review,null);continue}
+  counts[review[0]]=(counts[review[0]]||0)+1
+  assert.equal(result.note.includes('maximum matching yields'),review[0]==='Conditional product')
+}
+console.log(counts)
+assert.deepEqual(counts,{'Product of bounds':14,'Component bound':9,'Conditional product':4,'Exact prior result':1,'Immediate corollary':1,'Counting argument':1})
+let runs=0
+for(let i=1;i<=19;i++)for(let j=1;j<=19;j++)for(let angle=0;angle<360;angle++){
+  const r=i/20,s=j/20,t=memoryTrial(r,s,angle)
+  const [[a,b],[c,d]]=t.M
+  assert(Math.abs(Math.abs(a*d-b*c)-t.determinant)<1e-14)
+  assert.equal(t.lower>0,r!==s)
+  for(const w of [t.plus,t.minus]){
+    assert(w.turns.every(x=>x>0&&x<1))
+    assert(Math.hypot(...w.path.at(-1))<1e-12)
+    assert(Math.abs(w.path.slice(1).reduce((total,[x,y],k)=>total+Math.hypot(x-w.path[k][0],y-w.path[k][1]),0)-1)<1e-12)
+  }
+  const gap=t.plus.read.map((x,k)=>x-t.minus.read[k])
+  assert(Math.hypot(...gap)+1e-12>=2*t.lower)
+  const [u,v]=t.plus.turns.map(x=>x-2/3)
+  t.M.forEach(([x,y],k)=>assert(Math.abs(gap[k]-2*(x*u+y*v))<1e-12))
+  runs++
+}
+console.log('Triangle trials',runs)
+document.getElementById('plot9').getContext=()=>canvasContext
+for(const [id,value] of Object.entries({rateR:.25,rateS:.75,angle9:0}))document.getElementById(id).value=value
+launchDimension()
+controls.get('collapse9').onclick()
+assert(controls.get('rank9').textContent.startsWith('One'))
+controls.get('reset9').onclick()
+assert(controls.get('rank9').textContent.startsWith('Exactly'))
+
 console.log(rows.length,rows.reduce((n,r)=>n+r[2].length,0))
 console.log(rows.map(([n])=>[n,walk(n).length,reach(n).length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
 `)
