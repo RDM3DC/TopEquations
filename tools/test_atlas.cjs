@@ -5,20 +5,36 @@ function element(){
  return {selectedIndex:0,querySelector(){},value:'',children:[],append(e){this.children.push(e)},replaceChildren(){this.children=[]},setAttribute(){},scrollIntoView(){}}
 }
 const document={createElement:element,getElementById:element}
-eval(html.split('<script>')[1].split('</script>')[0]+ `
+eval(require('node:fs').readFileSync('docs/atlas-data.js','utf8')+'\n'+html.split('<script>')[1].split('</script>')[0]+ `
 assert.equal(new Set(rows.map(r=>r[0])).size,rows.length)
 for(const [name,,deps] of rows){
  assert(deps.every(d=>rows.some(r=>r[0]===d)))
  assert(!walk(name).includes(name))
 }
-assert.equal(rows.length,100)
+assert.equal(rows.length,500)
 assert.equal(new Set(rows.map(r=>r[1])).size,7)
 assert.equal(walk('Derivative').filter(n=>n==='Integration by parts').length,1)
 assert(reach('Derivative').includes('Laplacian trace identity'))
-assert.equal(users('Circle').length,4)
+assert.equal(new Set(primary.values()).size,11)
+assert.equal(users('Circle').length,7)
+for(const [name,s] of scores){
+  assert.equal(s.length,6)
+  assert(s[5]>=0&&s[5]<=100)
+  assert.equal(s[4],new Set(walk(name).map(n=>primary.get(n)).filter(f=>f!==primary.get(name))).size)
+  assert.equal(s[0],reach(name).length)
+  assert.equal(s[5],Math.round(250*components.reduce((a,i,j)=>a+s[i]/maxima[j],0))/10)
+}
+kind.value='All'
+metric.selectedIndex=5
+field.value='Surveying'
+render()
+assert.equal(board.children.length,20)
+field.value=''
+console.log([...scores].sort((a,b)=>b[1][5]-a[1][5]).slice(0,6))
+
 for(const [name,type] of rows){
   kind.value=type
-  for(const m of [0,1,2,3]){
+  for(const m of [0,1,2,3,4,5]){
     metric.selectedIndex=m
     render(name)
     assert.equal(board.children.length,rows.filter(r=>r[1]===type).length)
