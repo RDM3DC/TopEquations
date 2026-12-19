@@ -38,11 +38,39 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 #findings h3{font-size:17px;margin:10px 0}
 #findings hr{border:none;border-top:1px solid #39506a}
 @media(max-width:760px){#labgrid{grid-template-columns:100%}#lab{padding:10px}}
+
+#hypotheses{border:1px solid #39506a;background:#111e2d;border-radius:16px;padding:16px}
+.hypControls{display:flex;flex-wrap:wrap;gap:8px}
+.hypControls select{min-width:0;text-overflow:ellipsis}
+#totals{color:#7ce3ca}
+#witness{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:18px 0}
+#exampleGraph{width:min(100%,290px);height:auto;margin:auto;background:#0c1522;border-radius:12px}
+#claimReport{flex:1 1 300px;min-width:0;overflow-wrap:anywhere}
+#claimReport button{margin:3px}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details id="hypotheses" open>
+<summary>Hypothesis Lab · Find a counterexample</summary>
+<p>Compare nine graph properties. For each ordered pair A and B, the generator finds the smallest integer k for which A ≤ B + k holds on all 75 labeled simple graphs with one to four vertices. It freezes k before testing larger graphs.</p>
+<div class="hypControls">
+<select id="boundLimit" aria-label="Test size"><option value="6">Test 5 and 6 vertices</option><option value="5">Test 5 vertices only</option></select>
+<button id="runBounds">Generate and test</button>
+</div>
+<p id="totals" aria-live="polite"></p>
+<div class="hypControls">
+<select id="statusFilter" aria-label="Claim status"><option>All claims</option><option>Disproved</option><option>Still open in this test</option></select>
+<select id="claimPicker" aria-label="Generated inequality"></select>
+</div>
+<div id="witness">
+<canvas width="420" height="380" id="exampleGraph" aria-label="Example graph with numbered vertices. Edge list follows."></canvas>
+<div id="claimReport" aria-live="polite"></div>
+</div>
+<small>Finite evidence · no novelty assessment</small>
+<p>Each graph is undirected with no loops or repeated edges. Relabelings count separately. The first failure has the fewest vertices in this search. A surviving inequality may already be known or fail on a larger graph.</p>
+</details>
 <details id="lab" open>
 <summary>Discovery Lab · explore 500 objects in 3D</summary>
 <div id="labgrid">
@@ -503,5 +531,157 @@ function launchLab(){
   select(active)
 }
 if(typeof window!=='undefined')launchLab()
+// Finite search domain: undirected simple graphs on 1–6 labeled vertices.
+const traits=['Chromatic number','Clique number','Independence number','Vertex cover number',
+  'Matching number','Domination number','Minimum degree','Maximum degree','Component count']
+const bits=Array.from({length:64},(_,i)=>i.toString(2).split('1').length-1)
+function graphStats(n,mask){
+  if(!Number.isInteger(n)||n<1||n>6||!Number.isInteger(mask)||mask<0||mask>=2**(n*(n-1)/2))throw RangeError('Outside graph domain')
+  const adj=Array(n).fill(0),links=[]
+  let edge=1
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++,edge*=2){
+    if(!(mask&edge))continue
+    links.push([i,j])
+    adj[i]|=1<<j
+    adj[j]|=1<<i
+  }
+  const full=(1<<n)-1
+  const independent=new Uint8Array(64),clique=new Uint8Array(64),neighbors=new Uint8Array(64)
+  const colors=new Uint8Array(64),matching=new Uint8Array(64)
+  independent[0]=clique[0]=1
+  let alpha=0,omega=0,gamma=n
+  for(let set=1;set<=full;set++){
+    const first=set&-set,rest=set^first,near=adj[31-Math.clz32(first)]
+    neighbors[set]=neighbors[rest]|near
+    if((neighbors[set]|set)===full)gamma=Math.min(gamma,bits[set])
+    if(clique[rest]&&(near&rest)===rest){clique[set]=1;omega=Math.max(omega,bits[set])}
+    if(independent[rest]&&!(near&rest)){
+      independent[set]=1
+      alpha=Math.max(alpha,bits[set])
+      colors[set]=1
+    }else{
+      // Try each independent color class containing the first vertex.
+      colors[set]=1+colors[rest]
+      const pool=rest&~near
+      for(let s=pool;s;s=(s-1)&pool)if(independent[s])colors[set]=Math.min(colors[set],1+colors[rest^s])
+    }
+    matching[set]=matching[rest]
+    for(let m=near&rest;m;m&=m-1)matching[set]=Math.max(matching[set],1+matching[rest^(m&-m)])
+  }
+  let left=full,components=0
+  while(left){
+    let part=left&-left
+    while(neighbors[part]&~part)part|=neighbors[part]
+    left^=part
+    components++
+  }
+  const degree=adj.map(m=>bits[m])
+  return {n,mask,links,values:[colors[full],omega,alpha,n-alpha,matching[full],gamma,Math.min(...degree),Math.max(...degree),components]}
+}
+function generateBounds(limit){
+  if(![5,6].includes(limit))throw RangeError('Choose five or six vertices')
+  const claims=[]
+  traits.forEach((_,a)=>traits.forEach((_,b)=>{
+    if(a!==b)claims.push({a,b,offset:-Infinity,failures:0,witness:null})
+  }))
+  let training=0,testing=0
+  for(let n=1;n<=limit;n++)for(let mask=0;mask<2**(n*(n-1)/2);mask++){
+    const graph=graphStats(n,mask)
+    if(n<=4)training++
+    else testing++
+    for(const c of claims){
+      const delta=graph.values[c.a]-graph.values[c.b]
+      if(n<=4){
+        if(delta>c.offset){c.offset=delta;c.tight=graph}
+      }else if(delta>c.offset){
+        c.failures++
+        if(!c.witness)c.witness=graph
+      }
+    }
+  }
+  return {claims,training,testing}
+}
+function drawWitness(canvas,graph){
+  const ctx=canvas.getContext('2d')
+  if(!ctx)return
+  const {n,links}=graph
+  // Follow adjacent vertices where possible so a cycle appears as a polygon.
+  const order=[0]
+  while(order.length<n){
+    const next=links.find(e=>e.includes(order[order.length-1])&&e.some(v=>!order.includes(v)))
+    order.push(next?next.find(v=>!order.includes(v)):Array.from({length:n},(_,i)=>i).find(v=>!order.includes(v)))
+  }
+  const points=[]
+  order.forEach((v,i)=>{
+    const a=2*Math.PI*i/n-Math.PI/2,r=n===1?0:143
+    points[v]=[210+r*Math.cos(a),190+r*Math.sin(a)]
+  })
+  ctx.clearRect(0,0,420,380)
+  ctx.strokeStyle='#88b6dc'
+  ctx.lineWidth=5
+  for(const [u,v] of links){
+    ctx.beginPath()
+    ctx.moveTo(...points[u])
+    ctx.lineTo(...points[v])
+    ctx.stroke()
+  }
+  ctx.font='bold 23px system-ui'
+  ctx.textAlign='center'
+  ctx.textBaseline='middle'
+  points.forEach(([x,y],i)=>{
+    ctx.beginPath()
+    ctx.arc(x,y,23,0,2*Math.PI)
+    ctx.fillStyle='#7ce3ca'
+    ctx.fill()
+    ctx.fillStyle='#101925'
+    ctx.fillText(String(i+1),x,y)
+  })
+}
+function launchBounds(){
+  const get=id=>document.getElementById(id)
+  const picker=get('claimPicker'),filter=get('statusFilter'),limit=get('boundLimit')
+  const report=get('claimReport')
+  let result,list
+  const formula=c=>traits[c.a]+' ≤ '+traits[c.b]+(c.offset>0?' + '+c.offset:c.offset<0?' − '+(-c.offset):'')
+  function show(){
+    const c=list[picker.selectedIndex]
+    if(!c)return
+    const g=c.witness||c.tight
+    drawWitness(get('exampleGraph'),g)
+    report.replaceChildren()
+    add(report,'small',c.witness?'Disproved · first counterexample':'Survived finite test · equality example')
+    add(report,'h3',formula(c))
+    const a=g.values[c.a],b=g.values[c.b]
+    add(report,'p',traits[c.a]+' = '+a+' and '+traits[c.b]+' = '+b+'. The proposed upper bound is '+(b+c.offset)+'.')
+    add(report,'p',c.failures.toLocaleString('en-US')+' failures in '+result.testing.toLocaleString('en-US')+' test graphs.')
+    if(c.a===0&&c.b===1)add(report,'p','Try alternating two colors around this pentagon. The last vertex touches both colors, so you need a third. No three vertices form a triangle.')
+    add(report,'p',g.n+' vertices · Edges '+(g.links.map(([x,y])=>(x+1)+'–'+(y+1)).join(', ')||'none'))
+    for(const i of [c.a,c.b])add(report,'button','Explore '+traits[i]).onclick=()=>{
+      field.value=query.value=''
+      kind.value='Invariant'
+      render(traits[i])
+      panel.scrollIntoView({block:'start'})
+    }
+  }
+  function refresh(){
+    list=result.claims.filter(c=>filter.selectedIndex===0||Boolean(c.witness)===(filter.selectedIndex===1))
+    picker.replaceChildren()
+    for(const c of list)add(picker,'option',formula(c))
+    picker.selectedIndex=0
+    show()
+  }
+  function run(){
+    result=generateBounds(Number(limit.value))
+    const failed=result.claims.filter(c=>c.witness).length
+    get('totals').textContent=result.claims.length+' hypotheses · '+failed+' disproved · '+(result.claims.length-failed)+' survived through '+limit.value+' vertices'
+    refresh()
+  }
+  get('runBounds').onclick=run
+  limit.onchange=run
+  filter.onchange=refresh
+  picker.onchange=show
+  run()
+}
+if(typeof window!=='undefined')launchBounds()
 </script>
 </html>
