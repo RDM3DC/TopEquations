@@ -108,6 +108,18 @@ for(const [name,d] of inputsOf){
     if(guesses.slice(0,3).some(([n])=>n===held))hits++
   }
 }
+assert.deepEqual(graphStats(7,2097151).values,[7,7,1,6,3,1,6,6,1])
+const proved=generateBounds(6).claims.filter(c=>derive(c))
+assert.equal(proved.length,11)
+assert.equal(proved.filter(c=>derive(c).length===2).length,3)
+for(const c of proved){
+  assert(!c.witness)
+  const chain=derive(c)
+  assert.equal(chain[0].a,c.a)
+  assert.equal(chain.at(-1).b,c.b)
+  assert.equal(chain.reduce((total,r)=>total+r.offset,0),c.offset)
+  assert.equal(derive({...c,offset:c.offset-1}),null)
+}
 assert.equal(trials,905)
 assert(hits>baselineHits)
 assert(strictHits>0&&strictHits<=hits)
@@ -148,7 +160,7 @@ controls.get('caption').children[1].onclick()
 assert.equal(panel.children[1].textContent,'Gradient')
 
 assert(traits.every(n=>categories.get(n)==='Invariant'))
-assert.throws(()=>graphStats(7,0),RangeError)
+assert.throws(()=>graphStats(8,0),RangeError)
 assert.throws(()=>graphStats(3,8),RangeError)
 assert.deepEqual(graphStats(6,32767).values,[6,6,1,5,3,1,5,5,1])
 assert.deepEqual(graphStats(6,0).values,[1,1,6,0,0,6,0,0,6])
@@ -179,6 +191,9 @@ for(const i of [0,1,2]){
   assert.equal(choose.children.length,[72,61,11][i])
   for(let j=0;j<choose.children.length;j++){choose.selectedIndex=j;choose.onchange()}
 }
+for(const row of controls.get('proofRank').children)row.children[0].onclick()
+assert.equal(controls.get('claimPicker').children.length,11)
+controls.get('statusFilter').selectedIndex=2
 controls.get('boundLimit').value='5'
 controls.get('runBounds').onclick()
 assert.equal(controls.get('claimPicker').children.length,22)
