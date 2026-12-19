@@ -1,0 +1,49 @@
+{
+  "baseline_setting_recoveries": "2/5",
+  "blas_threads": 1,
+  "case_count": 5,
+  "command": "OPENBLAS_NUM_THREADS=1 /usr/bin/time -l .venv/bin/python research/flagship_matrix_pi/interaction_v10.py > work/v10_interaction_results.json 2> work/v10_interaction_time.txt",
+  "date_local": "2026-12-08",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "eligible_trajectories": 45,
+  "grid_cells_per_case": 9,
+  "max_rss_bytes": 448102400,
+  "overlap_replay_checks": 25,
+  "overlap_replay_exact": true,
+  "protocol": "research/flagship_matrix_pi/FLAGSHIP_V10_INTERACTION_PROTOCOL.md",
+  "python": "CPython 3.12.16 arm64",
+  "recovered_trajectories": 6,
+  "runtime_seconds": 43.71,
+  "schema": "RDM3DC.flagship-v1.0.interaction.mac-receipt.v1",
+  "script": "research/flagship_matrix_pi/interaction_v10.py",
+  "setting_alpha_shape_0.4_cap_0.10_recoveries": "2/5",
+  "sha256": {
+    "results_json": "146f9b76c1f15256f29e10f50f62ac4b8a77e72731ba57e5588d8aac89563515",
+    "timing_text": "fa865d4cefa77f75563e2db7e8ea70606deaed8e219b892071dda0401f85af5b"
+  },
+  "stable_trajectories": 45,
+  "summary": {
+    "max_budget_error": 2.842170943040401e-14,
+    "max_conductance_transfer": 0.10000000000000053,
+    "max_hermiticity_residual": 0.0,
+    "max_kirchhoff_residual": 1.9637069748057456e-15,
+    "max_memory": 4.329306622370344e-06,
+    "max_power_balance_error": 8.881784197001252e-16,
+    "max_shape_step": 0.04040829975950793,
+    "minimum_real_conductance": 0.6920232134016135
+  },
+  "swap_count": 0,
+  "trajectory_count": 45,
+  "validation": {
+    "focused_research_tests": {
+      "elapsed_seconds": 8.91,
+      "failed": 0,
+      "passed": 153
+    },
+    "git_diff_check": "passed",
+    "ruff": "passed"
+  }
+}
