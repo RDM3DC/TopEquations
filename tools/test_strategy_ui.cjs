@@ -54,3 +54,26 @@ get('Export').click(); assert(saved instanceof Blob)
 get('Input').value='bad json'; get('Load').click()
 assert.match(get('Message').textContent,/Could not load/)
 console.log('Strategy control wiring passed with a DOM stub.')
+// Exercise the Atlas bridge with the actual method registry and goal names.
+const part=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
+const panel=new Node('article')
+panel.querySelector=()=>null
+Node.prototype.scrollIntoView=function(){}
+const controls={strategies17:{},goals15:{},order15:{onchange(){}}}
+const read=document.getElementById
+document.getElementById=id=>controls[id]||read(id)
+Object.assign(context,{window:{chooseGoal18:id=>context.goal=id},panel,field:{},query:{},kind:{},showAtlasSelection:t=>context.topic=t,render:t=>context.topic=t})
+vm.runInContext(fs.readFileSync('docs/atlas-data.js','utf8')+'\n'+part('const goals15=','// Links are undirected')+part('function strategyLinks18()', 'function render(selected)')+';this.registry=strategyLinks18();this.names=atlasRows.map(r=>r[0]);this.goals=goals15',context)
+vm.runInContext('launchStrategyLab()',context)
+for(const r of context.registry){
+ assert(context.names.includes(r[3]),r[3])
+ assert(context.goals[r[5][0]])
+ context.window.openStrategy18(r)
+ assert(get('Detail').text().includes(r[1]==='__exact'?'Exact solver':r[1]))
+ const buttons=get('Links').children.filter(n=>n.tag==='button')
+ assert(buttons.length>=3)
+ buttons[0].click(); assert.equal(context.topic,r[3])
+ buttons[1].click(); assert.equal(context.goal,r[5][0])
+ buttons[2].click()
+}
+console.log('All 11 strategy connections passed.')

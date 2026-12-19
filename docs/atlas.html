@@ -115,6 +115,7 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <div id="strategyPicture"></div>
 <div id="strategyDetail"></div>
 </div>
+<article id="strategyLinks" aria-live="polite" style="margin-bottom:14px"></article>
 <button id="strategyExport" type="button">Save benchmark JSON</button>
 <details>
 <summary>Compare across 20 generated instances</summary>
@@ -617,6 +618,37 @@ follow.onclick=()=>{
   query.value=''
   showAtlasSelection('Gradient')
 }
+// A method can share a technique across problems without sharing a guarantee.
+function strategyLinks18(){
+ const route=[3,'Plan a closed survey loop between RTK stations. Field work also needs access and timing constraints.']
+ const network=[7,'Compare tours on a fixed network before changing edge weights. A tour must visit every city.']
+ const memory=[9,'Treat independent records as items with measured retrieval value and byte cost. Test the additive assumption.']
+ const cad=[10,'Select optional geometry refinements under a storage limit. Check dependencies before treating refinements as independent.']
+ const proof=[8,'Use exact small cases to look for counterexamples to proposed performance claims.']
+ const base='Nearest neighbor', opt=base+' + 2-opt', multi='Multi-start + 2-opt'
+ const greedy='Value per weight', hybrid='Best of ratio or single'
+ const T='TSP', K='Knapsack'
+ return [
+ [T,base,'Greedy choice','Distance','Choose the closest remaining city. A short edge can leave an expensive return trip.',route],
+ [T,opt,'Local search','Graph cycle','Reverse a segment to replace two edges while keeping a single cycle.',route],
+ [T,multi,'Local search','Permutation','Run the same reversal search from different initial city orders and keep the shortest tour.',network],
+ [T,'Double tree','Tree shortcut','Minimum spanning tree','Visit a spanning tree in depth-first order. The triangle inequality lets the tour skip repeated cities.',network],
+ [T,'Christofides','Tree shortcut','Triangle inequality','Match odd-degree vertices before shortcutting the resulting closed walk. Skipping a detour cannot increase metric cost.',network],
+ [T,'__exact','Dynamic programming','Power set','Keep the least cost for each visited subset and endpoint, then add the return edge.',proof],
+ [K,greedy,'Greedy choice','Total order','Sort by value per unit weight and break ties by item index. A high ratio can still leave unusable capacity.',memory],
+ [K,'Highest value','Greedy choice','Subset','Build a feasible subset by taking the most valuable remaining item that fits.',cad],
+ [K,'Lightest first','Greedy choice','Cardinality','Small weights favor a larger item count. The leaderboard scores total value.',memory],
+ [K,hybrid,'Compare candidates','Subset','Compare the ratio selection with the best feasible one-item subset. Keep the higher value.',cad],
+ [K,'__exact','Dynamic programming','Recursive sequence','For each item, update the best value at each capacity using the previous row. Each item can enter once.',proof]
+ ]
+}
+function reverse18(parent,test){
+ if(typeof window==='undefined'||!window.openStrategy18)return
+ const links=strategyLinks18().filter(test)
+ if(!links.length)return
+ add(parent,'h3','Connected strategies')
+ for(const r of links)add(parent,'button',r[0]+' · '+(r[1]==='__exact'?'Exact solver':r[1])).onclick=()=>window.openStrategy18(r)
+}
 function render(selected){
   board.replaceChildren()
   panel.replaceChildren()
@@ -669,6 +701,7 @@ function render(selected){
     add(box,'summary','Explore all '+all.length+' reachable objects')
     for(const target of all.sort())link(box,target)
   }
+  reverse18(panel,r=>r[3]===name)
   const active=board.querySelector('[aria-pressed=true]')
   if(active)board.scrollTop=active.offsetTop-board.firstElementChild.offsetTop
 
@@ -1890,6 +1923,25 @@ function launchGoals15(){
       kind.value='All'
       showAtlasSelection(topic)
     }
+    if(name.startsWith('Gravity2')){
+      const report=add(detail,'div','')
+      add(report,'small','Pilot 22 · Synthetic external fields')
+      add(report,'h3','How much does the host field change the result?')
+      add(report,'p','A 10,000 solar mass source missed the isolated 1% target at 200 kpc by reaching 1.552%. All three uniform host fields give smaller branch differences in the far-field approximation.')
+      const picker=add(report,'select','')
+      picker.setAttribute('aria-label','External Newtonian field in units of a0')
+      const trials=[['0.01','0.0002044','0.0001744','0.22732','212.46'],['0.1','0.0000416','0.0000345','0.05126','86.57'],['1','0.0000033','0.0000025','0.00596','24.94']]
+      for(const [e] of trials)add(picker,'option',e+' × a₀')
+      const result=add(report,'p','')
+      picker.onchange=()=>{
+        const [,far,local,mond,newton]=trials[picker.selectedIndex]
+        result.textContent='Far-field speed difference between branches · '+far+'%. In the separate periodic dwarf simulation at 1–3 kpc, maximum speed-scale differences were '+local+'% from critical Gravity2, '+mond+'% from MOND (AQUAL) and '+newton+'% from Newtonian gravity.'
+      }
+      picker.onchange()
+      add(report,'p','All nine grid comparisons passed. The isolated miss remains. These simulations provide no observational ranking.')
+      add(report,'a','Open equations and results ↗').href='https://github.com/RDM3DC/Gravity2.0/tree/e185deb323d9beee22b6b693bf7270e3dc996ac3/experiments/arp-gravity-pilot-22'
+    }
+    reverse18(detail,r=>r[5][0]===selected)
     const adjacent=neighbors15(selected,type.selectedIndex)
     add(detail,'h3','Connections · '+adjacent.length)
     if(!adjacent.length)add(detail,'p','No links of this type. Select All connections.')
@@ -1905,6 +1957,7 @@ function launchGoals15(){
     update()
     detail.scrollIntoView({block:'start'})
   }
+  if(typeof window!=='undefined')window.chooseGoal18=choose
   order.onchange=type.onchange=update
   update()
 }
