@@ -59,11 +59,45 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 .wrap12 label{max-width:100%;gap:10px}.wrap12 input{min-width:0}
 .buttons12 button{margin:2px}
 @media(max-width:760px){.wrap12{grid-template-columns:100%}}
+.research8 table{width:100%;border-collapse:collapse}.research8 td,.research8 th{padding:8px;border-bottom:1px solid #34475b;text-align:right}.research8 td:first-child,.research8 th:first-child{text-align:left}
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
 <small>500 objects · 7 collections · 11 fields</small>
 <p>Choose a ranking, then follow the links from an idea to the objects that use it.</p>
+<details class="research8" open>
+<summary>Superconductivity Lab · 300 K at ambient pressure</summary>
+<p>How closely can a simple electron–phonon model reproduce reported transition temperatures? Compare the two pressure groups separately. No material here has demonstrated the target.</p>
+<label>Repulsion μ* <input id="mu13" type="range" min=".08" max=".16" step=".01" value=".10"></label>
+<p id="mae13" aria-live="polite"></p>
+<div style="overflow-x:auto"><table id="table13"></table></div>
+<p>Temperatures in kelvin. Pressure pairs give the model input pressure followed by the measurement pressure in GPa. Zero denotes ambient pressure. Error is model minus reported temperature.</p>
+<p id="sensitivity13"></p>
+<label>Inspect <select id="material13"></select></label>
+<p id="target13"></p>
+<details><summary>What the model assumes and where the numbers come from</summary>
+<p>Use the simplified <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=935673">McMillan–Allen–Dynes expression</a> with both correction factors set to one. T𝚌 = (ωlog / 1.2) exp[−1.04(1 + λ)/(λ − μ*(1 + 0.62λ))]. The coupling λ and logarithmic phonon scale ωlog are inputs. The assumed repulsion μ* is shared across materials. No parameters are fitted here.</p>
+<p><a href="https://www.physics.rutgers.edu/~eyuzbash/papers/adv_mat_2025_supp.pdf">Supplementary tables S3–S5</a> supply S3 inputs, the alternate S4 sulfur hydride row, and S5 reference temperatures for Hg, Nb, Nb₃Sn and ThH₁₀. Other references cover <a href="https://www.nature.com/articles/35065039">MgB₂</a>, <a href="https://www.nature.com/articles/s41467-021-25372-2">yttrium hydrides</a> and <a href="https://www.nature.com/articles/s41467-019-10552-y">H₃S</a>.</p>
+<p>These literature values mix calculations, observations and slightly different pressures. The comparison is descriptive, with no independent holdout. Strong coupling and multiple bands can require richer models. Pressure enters only through supplied inputs. There is no pressure extrapolation, phase stability test or prediction for cuprates.</p>
+<p>Keep separate benchmarks for <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12993975/">151 K reported for pressure-quenched Hg1223 at ambient pressure</a> and <a href="https://www.nature.com/articles/s41586-026-11438-y">onsets above 270 K in La–Sc–H under 195–268 GPa</a>. A transition onset alone does not establish zero resistance at the target.</p>
+</details></details>
+<details class="research8" open>
+<summary>Moving sources · Does shared memory change motion?</summary>
+<p>Two walkers leave fading trails on an unbounded square lattice. At each step, each chooses a neighboring site using heading persistence, trail preference and random noise. Compare shared and private trails with identical random draws.</p>
+<div><button id="example13">Example 47</button> <button id="next13">Next trial</button> <select id="policy13" aria-label="Trail response"><option>Follow trails</option><option>Ignore trails</option><option>Avoid trails</option></select></div>
+<label>Step <input type="range" min="1" max="120" value="120" id="step13"></label>
+<canvas id="paths13" width="800" height="410" style="width:100%;max-width:800px;background:#091622" aria-label="Private trails on left, shared trails on right, both at the same scale"></canvas>
+<p id="motion13"></p>
+<p>Example 47 was chosen to illustrate a strong difference. For the full 5,000 paired starts per setting, the mean fraction of time within three units was</p>
+<div style="overflow-x:auto"><table><tr><th>Response</th><th>Private</th><th>Shared</th><th>Change in percentage points ± 1 SE</th></tr>
+<tr><td>Follow</td><td>3.220%</td><td>4.818%</td><td>+1.598 ± 0.089</td></tr>
+<tr><td>Ignore</td><td>1.862%</td><td>1.862%</td><td>0</td></tr>
+<tr><td>Avoid</td><td>1.844%</td><td>1.824%</td><td>−0.020 ± 0.038</td></tr></table></div>
+<p>No trajectory met the two-turn criterion. Following shared trails increased proximity in this simulation. Avoidance produced no clear separation effect. The rule explicitly rewards or penalizes trails. It contains no direct pair force and supplies no gravitational or superconductivity evidence.</p>
+<details><summary>Experiment design and limitations</summary>
+<p>Each trial starts at (−4,−2) and (4,2), heading east and west. Both mark their sites before moving. Score = heading bonus (1.8 forward, −2 backward, zero sideways) + β × 0.9ᵃᵍᵉ for a previously visited site + independent standard Gumbel noise. Use β = 3, 0 or −3. The most recent visit resets age. A shared walker reads either trail. A private walker sees its own only.</p>
+<p>Each trial uses 120 simultaneous moves. Standard errors use the 5,000 paired differences. The orbit screen requires two net turns of the relative vector from entry while separation stays in [2,8]. Initial positions, horizon and lattice restrict interpretation. This is a discrete extension with new rules, separate from the fixed-endpoint route experiment.</p>
+</details></details>
 <details open class="research8">
 <summary>Network Lab · How long does a route survive?</summary>
 <p>One unit of signal travels from S to T along 924 possible paths. Every route takes twelve steps, moving right or down. Used edges get easier to traverse. Stop the drive, then send one probe without reinforcing the network.</p>
@@ -1502,5 +1536,137 @@ function launchNetwork12(){
   refresh()
 }
 if(typeof window!=='undefined')launchNetwork12()
+// Moving sources on an unbounded square lattice. Same candidate noise in paired runs.
+function walkers13(seed,beta,r,shared,steps=120){
+  const memory=[new Map(),new Map()]
+  const paths=[[[-4,-2]],[[4,2]]],head=[0,2]
+  const directions=[[1,0],[0,1],[-1,0],[0,-1]]
+  let random=seed>>>0
+  function noise(){
+    random=(Math.imul(1664525,random)+1013904223)>>>0
+    return -Math.log(-Math.log((random+.5)/4294967296))
+  }
+  let near=0,separation=0,turn=0,maxTurn=0
+  const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])
+  let prev=null
+  for(let k=0;k<steps;k++){
+    for(let j=0;j<2;j++){
+      const key=paths[j][k].join(',')
+      memory[j].set(key,k)
+    }
+    for(let j=0;j<2;j++){
+      const [x,y]=paths[j][k]
+      let best=-Infinity,choice
+      for(let i=0;i<4;i++){
+        const [dx,dy]=directions[i],key=(x+dx)+','+(y+dy)
+        const last=Math.max(memory[j].get(key)??-Infinity,shared?(memory[1-j].get(key)??-Infinity):-Infinity)
+        const trail=Number.isFinite(last)?r**(k-last):0
+        const score=(i===head[j]?1.8:i===(head[j]+2)%4?-2:0)+beta*trail+noise()
+        if(score>best){best=score;choice=i}
+      }
+      head[j]=choice
+      paths[j].push([x+directions[choice][0],y+directions[choice][1]])
+    }
+    const [a,b]=paths.map(p=>p[k+1])
+    const d=Math.hypot(a[0]-b[0],a[1]-b[1])
+    separation+=d
+    if(d<=3)near++
+    const next=angle(a,b)
+    if(d<2||d>8){turn=0;prev=null;continue}
+    if(prev!==null)turn+=Math.atan2(Math.sin(next-prev),Math.cos(next-prev))
+    prev=next
+    maxTurn=Math.max(maxTurn,Math.abs(turn)/(2*Math.PI))
+  }
+  return {paths,near:near/steps,mean:separation/steps,turns:maxTurn}
+}
+function batch13(beta,r,count=500){
+  const diffs=[],rates=[0,0],wind=[0,0]
+  for(let i=1;i<=count;i++){
+    const seed=Math.imul(i,2654435761)
+    const runs=[false,true].map(flag=>walkers13(seed,beta,r,flag))
+    runs.forEach((run,j)=>{rates[j]+=run.near/count;wind[j]+=Number(run.turns>=2-1e-10)})
+    diffs.push(runs[1].near-runs[0].near)
+  }
+  const delta=rates[1]-rates[0]
+  return {rates,wind,delta,se:Math.sqrt(diffs.reduce((s,d)=>s+(d-delta)**2,0)/(count*(count-1)))}
+}
+// [material, parameter pressure (GPa), reference pressure (GPa), lambda, omega_log (K), reported Tc (K)]
+// Coupling and frequency from Table S3. Table S5 supplies Hg, Nb, Nb3Sn and ThH10 Tc.
+const materials13=[
+ ['Hg',0,0,1.30,86,4.16],['Nb',0,0,1.05,229,9.22],
+ ['Nb₃Sn',0,0,1.70,142,17.9],['MgB₂',0,0,.87,680,39],
+ ['ThH₁₀',170,170,1.91,1210,161],['YH₆',170,166,2.24,1330,224],
+ ['YH₉',200,201,2.75,885,243],['H₃S',157,155,1.84,1080,203]
+]
+function tc13(lambda,omega,mu){
+  const denom=lambda-mu*(1+.62*lambda)
+  if(!(denom>0&&omega>0&&mu>=0))throw RangeError('Outside model domain')
+  return omega/1.2*Math.exp(-1.04*(1+lambda)/denom)
+}
+function evaluate13(mu){
+  const samples=materials13.map(([name,p,ref,l,w,y])=>{
+    const prediction=tc13(l,w,mu)
+    return {name,p,ref,l,w,y,prediction,error:prediction-y,required:300*w/prediction}
+  })
+  const mae=group=>group.reduce((sum,s)=>sum+Math.abs(s.error),0)/group.length
+  return {samples,ambient:mae(samples.slice(0,4)),compressed:mae(samples.slice(4)),alternative:tc13(1.88,1579,mu)}
+}
+function launch13(){
+  const el=id=>document.getElementById(id)
+  const menu=el('material13')
+  for(const m of materials13)add(menu,'option',m[0])
+  menu.selectedIndex=7
+  function refresh(){
+    const mu=Number(el('mu13').value),data=evaluate13(mu)
+    el('mae13').textContent='μ* = '+mu.toFixed(2)+' · Mean absolute error at ambient pressure '+data.ambient.toFixed(2)+' K · compressed hydrides '+data.compressed.toFixed(2)+' K'
+    const table=el('table13')
+    table.replaceChildren()
+    const head=add(table,'tr','')
+    for(const col of ['Material','GPa','Reported','Model','Error'])add(head,'th',col)
+    for(const s of data.samples){
+      const row=add(table,'tr','')
+      for(const col of [s.name,s.p+' / '+s.ref,s.y,s.prediction.toFixed(1),s.error.toFixed(1)])add(row,'td',col)
+    }
+    el('sensitivity13').textContent='H₃S at 157 GPa · S3 gives '+data.samples[7].prediction.toFixed(1)+' K. Using S4 instead (λ = 1.88, ωlog = 1579 K) gives '+data.alternative.toFixed(1)+' K. This input choice alone shifts the estimate by '+(data.alternative-data.samples[7].prediction).toFixed(1)+' K.'
+    const s=data.samples[menu.selectedIndex]
+    el('target13').textContent=s.name+' · λ = '+s.l+', ωlog = '+s.w+' K. Holding λ and μ* fixed, the equation would require ωlog ≈ '+Math.round(s.required)+' K for 300 K. This algebraic target gives no evidence that such a material is stable or achievable.'
+  }
+  el('mu13').oninput=menu.onchange=refresh
+  refresh()
+  let trial=47
+  function draw(){
+    const beta=[3,0,-3][el('policy13').selectedIndex],steps=Number(el('step13').value)
+    const runs=[false,true].map(flag=>walkers13(Math.imul(trial,2654435761),beta,.9,flag,steps))
+    el('motion13').textContent='Trial '+trial+' · step '+steps+' · close together for '+runs.map(r=>(100*r.near).toFixed(1)+'%').join(' private versus ')+' shared'
+    const ctx=el('paths13').getContext('2d')
+    if(!ctx)return
+    const points=runs.flatMap(r=>r.paths.flat())
+    const extent=[0,1].map(i=>{const arr=points.map(p=>p[i]);return [Math.min(...arr),Math.max(...arr)]})
+    const scale=330/Math.max(...extent.map(([lo,hi])=>hi-lo))
+    ctx.clearRect(0,0,800,410)
+    runs.forEach(({paths},j)=>{
+      ctx.fillStyle='#e3efff';ctx.font='bold 23px system-ui';ctx.textAlign='center'
+      ctx.fillText(j?'Shared':'Private',200+400*j,30)
+      for(const [k,path] of paths.entries()){
+        ctx.strokeStyle=ctx.fillStyle=k?'#ffb168':'#7ce3ca'
+        ctx.lineWidth=3
+        ctx.beginPath()
+        let x,y
+        for(const [u,v] of path){
+          x=200+400*j+scale*(u-(extent[0][0]+extent[0][1])/2)
+          y=220-scale*(v-(extent[1][0]+extent[1][1])/2)
+          ctx.lineTo(x,y)
+        }
+        ctx.stroke()
+        ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill()
+      }
+    })
+  }
+  el('example13').onclick=()=>{trial=47;el('policy13').selectedIndex=0;el('step13').value=120;draw()}
+  el('next13').onclick=()=>{trial=trial%5000+1;draw()}
+  el('policy13').onchange=el('step13').oninput=draw
+  draw()
+}
+if(typeof window!=='undefined')launch13()
 </script>
 </html>
