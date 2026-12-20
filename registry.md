@@ -1,12 +1,21 @@
 # Equation Registry
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-20_
 
-Canonical ranking registry. Historical and manual scores retain their original rubric; gold is a curator label.
+This is the canonical ranking registry for existing and newly derived equations.
+
+Scoring model (0-150):
+- Tractability (0-20)
+- Physical plausibility (0-20)
+- Validation bonus (0-20)
+- Artifact completeness bonus (0-10)
+- Total normalized from 70-point base to 100
+- Novelty is tracked as a tag (`tags.novelty`) with score + date
+- Highlight shows curator spotlight tier; `gold` marks explicit gold-label entries
 
 ## Current Top Equations (All-Time)
 
 | Rank | Equation Name | Highlight | Equation | Source | Score | Novelty tag | Units | Theory | Animation | Image/Diagram | Description |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ------ | --------------- | --------- | -------- | -------- | ------- | ----------- | ------- | -------- | ----------- | --------------- | ------------- |
 | 1 | Surprise-Weighted Frustration-Healed BZ Conductance Law | gold | \frac{d\tilde G_{ij}}{dt}=\alpha_G(S)\,\frac{1+\kappa_\Psi\Psi}{1+\xi M_{ij}^{(U)}}\,\|I_{ij}\|\,e^{i\theta_{R,ij}}-\mu_G(S)\bigl(1-\zeta\chi_{ij}^{\mathrm{edge}}\bigr)\tilde G_{ij} | derived: Loop-Coherence + Curve-Memory BZ Conductance (#1) x Grok Surprise-Augmentation (#16) x Geometry-Normalized Edge Enrichment (#15) | 105 | 20 @ 2026-04-18 | OK | PASS-WITH-ASSUMPTIONS | planned | planned | Canonical #1 law of the Phase-Lifted ARP framework. The surprise meta-gate U_ij drives a dedicated EMA state M_ij^(U), so only topologically anomalous phase slips accrue reinforcement penalty; predictable slips are absorbed without poisoning the conductance. The decay term mu_G(S) is attenuated by the geometry-normalized edge-enrichment gate chi_edge, giving Chern boundary channels passive protection without infinite pump drive. Reduces to the parent loop-coherence/curve-memory law when U_ij=1, zeta=0; to the Grok surprise-augmented law when kappa_Psi=0; operationalizes the geometry-normalized plaquette-flux edge law as an active state variable. |
 | 2 | Loop-Coherence and Curve-Memory Stabilized BZ Conductance Law | none | \frac{d\tilde G_{ij}}{dt}=\alpha_G(S)\frac{1+\kappa_\Psi\Psi}{1+\xi M_{ij}}\|I_{ij}\|e^{i\theta_{R,ij}}-\mu_G(S)\tilde G_{ij} | derived: BZ-Averaged Phase-Lifted Complex Conductance Update + Topological Coherence Order Parameter + Curve-Memory Topological Frustration Pruning | 100 | 30 @ 2026-04-13 | OK | PASS-WITH-ASSUMPTIONS | ./assets/animations/DerivationBridge.mp4 | data/artifacts/arp_topology_benchmark_v2/arp_topology/outputs/recovery_demo/recovery_traces.png | Lineage-preserving extension of the current BZ-averaged phase-lifted complex conductance update. It inserts a bounded loop-coherence gain through Psi and a chronic-slip curve-memory stabilizer through M_ij, so reinforcement is strongest on edges that are simultaneously active, loop-consistent, and not carrying accumulated topological stress. It recovers the current #1 law exactly when kappa_Psi=0 and xi=0, recovers pure loop-coherence gating when xi=0, and recovers pure curve-memory stabilization when kappa_Psi=0. |
 | 3 | BZ-Averaged Phase-Lifted Complex Conductance Update (Entropy-Gated) | none | \frac{d\tilde{G}_{ij}}{dt} = \alpha_G(S)\;\|I_{ij}(t)\|\,e^{i\theta_{R,ij}(t)} - \mu_G(S)\;\tilde{G}_{ij}(t) | derived: Core Eqs 2–4, 6–7, 10–11 + Leaderboard #3 + #10 (chat: PR Root Guide convo 2026-02-22) | 97 | 29 @ 2026-02-22 | OK | PASS-WITH-ASSUMPTIONS | ./assets/animations/BZPhaseLiftConductance.mp4 | planned | Canonical entropy-gated Phase-Lifted ARP conductance update. Single traceable boxed equation with 4 supporting definitions (all from Core + #3/#10). Entropy dynamics are 2nd-law safe; BZ ruler self-consistency feeds a uniform m_eff into QWZ preserving the single Chern jump. |
@@ -111,7 +120,7 @@ Canonical ranking registry. Historical and manual scores retain their original r
 ## Newest Top-Ranked Equations (This Month)
 
 | Date | Equation Name | Highlight | Score | Units | Theory | Animation | Image/Diagram | Short Description |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ------ | --------------- | --------- | ------- | ------- | -------- | ----------- | --------------- | ------------------- |
 | 2026-12-15 | Extended Riemann Hypothesis | none | 91 | TBD | FORMALLY-VERIFIED-REPORTED | planned | planned | Extended Riemann hypothesis for Dedekind zeta functions. Independent formal verification reported by MIT and Waterloo; broader mathematical review pending. Not an original TopEquations result. |
 | 2026-12-14 | Adaptive Expansion and Shear Rate | none | 81 | OK | PASS-WITH-ASSUMPTIONS | planned | planned | Separates normalized expansion and symmetric shear from spin. Standard velocity-gradient identities; not a new physical law. |
 | 2026-12-14 | Adaptive Orientation Scale Shape and Parity | none | 80 | OK | PASS-WITH-ASSUMPTIONS | planned | planned | Retains orientation that the Gram matrix alone discards; conventional right polar decomposition with determinant-normalized shape, not a novel matrix theorem. |
@@ -123,7 +132,7 @@ Canonical ranking registry. Historical and manual scores retain their original r
 ## All Equations Since 2025 (Registry)
 
 | First Seen | Equation Name | Highlight | Equation | Source | Latest Status | Latest Score | Animation | Image/Diagram |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ------------ | --------------- | --------- | -------- | -------- | --------------- | -------------- | ----------- | --------------- |
 | 2025-04 | ARP Redshift Law (derived mapping) | none | z(t)=z_0\,(1-e^{-\gamma t}) | discovery-matrix #1 | PASS-WITH-ASSUMPTIONS | 91 | ./assets/animations/Eq2ARPRedshift.mp4 | planned |
 | 2025-06 | ARP Lyapunov Stability Form (template) | none | V(x)\ge 0,\ V(0)=0;\ \dot V(x)=\nabla V\cdot \dot x\le -\alpha V(x) | discovery-matrix #2 | PASS-WITH-ASSUMPTIONS | 66 | ./assets/animations/Eq5ARPLyapunov.mp4 | planned |
 | 2026-02 | Phase-Coupled Stability Threshold Law | none | \frac{dG_{ij}}{dt}=\alpha\,\|I_{ij}\|-\mu\,G_{ij}-\lambda\,G_{ij}\,\sin^2\!\left(\frac{\theta_{R,ij}}{2\pi_a}\right) | derived: ARP + Phase-Lift + Adaptive-ÃƒÂÃ¢â€šÂ¬ | PASS-WITH-ASSUMPTIONS | 77 | ./assets/animations/Eq3PhaseCoupledThreshold.mp4 | planned |
@@ -251,5 +260,7 @@ Canonical ranking registry. Historical and manual scores retain their original r
 
 ## Update Rules
 
-1. Keep `data/equations.json` as source of truth.
-2. Regenerate with `python tools/generate_leaderboard.py`.
+1. Add every daily candidate to `submissions/YYYY-MM-DD.md`.
+2. Keep `data/equations.json` as source of truth.
+3. Regenerate this file with `python tools/generate_leaderboard.py`.
+4. Keep animation/image columns as links or `planned` status only.

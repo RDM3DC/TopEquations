@@ -5,8 +5,15 @@
     {
       "type": "missing_certificates",
       "severity": "warn",
-      "message": "14 equations have no certificate",
+      "message": "21 equations have no certificate",
       "ids": [
+        "eq-adaptive-expansion-and-shear-rate",
+        "eq-adaptive-memory-cost-recurrence",
+        "eq-adaptive-memory-uncertainty-hermite-bound",
+        "eq-adaptive-orientation-scale-shape-and-parity",
+        "eq-extended-riemann-hypothesis",
+        "eq-matrix-adaptive-pi-jacobi-transport",
+        "eq-matrix-adaptive-pi-spatial-memory-metric",
         "famous-aharonov-bohm",
         "famous-berry-phase",
         "famous-dirac",
@@ -31,9 +38,13 @@
     {
       "type": "pending_submissions",
       "severity": "info",
-      "message": "1 submissions awaiting review",
+      "message": "5 submissions awaiting review",
       "ids": [
-        "sub-2026-04-13-pi-f-loop-health-balance-law-2"
+        "sub-2026-04-13-pi-f-loop-health-balance-law-2",
+        "sub-2026-12-15-external-schanuel",
+        "sub-2026-12-15-external-beal",
+        "sub-2026-12-15-external-abc",
+        "sub-2026-12-15-external-e-pi"
       ]
     }
   ]

@@ -14,11 +14,11 @@
   <meta name='twitter:title' content='TopEquations — All Submissions' />
   <meta name='twitter:description' content='Open registry for equations with normalized component scoring, published certificates, and machine-readable data exports.' />
 
-  <link rel='stylesheet' href='./assets/style.css?v=202612130415' />
+  <link rel='stylesheet' href='./assets/style.css?v=202612200335' />
   <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css' />
   
 
-  <script defer src='./assets/app.js?v=202612130415'></script>
+  <script defer src='./assets/app.js?v=202612200335'></script>
   <script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'></script>
   <script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js'></script>
   <script defer>
@@ -49,6 +49,7 @@
         <a href='./index.html'>Home</a>
         <a href='./core.html'>Core</a>
         <a href='./registry.html'>Registry</a>
+        <a href='./atlas.html'>Math Atlas</a>
         <a href='./rising.html'>Rising</a>
         <a href='./certificates.html'>Certificates</a>
         <a href='./submissions.html'>All Submissions</a>
@@ -71,19 +72,19 @@
   <div class='hero__right'>
     <div class='statbox'>
       <div class='stat'>
-        <div class='stat__num'>78</div>
+        <div class='stat__num'>83</div>
         <div class='stat__label'>Total submissions</div>
       </div>
       <div class='stat'>
-        <div class='stat__num'>70</div>
+        <div class='stat__num'>77</div>
         <div class='stat__label'>Promoted</div>
       </div>
       <div class='stat'>
-        <div class='stat__num'>6</div>
+        <div class='stat__num'>0</div>
         <div class='stat__label'>Ready</div>
       </div>
       <div class='stat'>
-        <div class='stat__num'>0</div>
+        <div class='stat__num'>4</div>
         <div class='stat__label'>In review</div>
       </div>
     </div>
@@ -108,13 +109,163 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 
 <div id='submissionCards' class='cardrow'>
 
-<section class='card' data-status='ready'>
+<section class='card' data-status='promoted'>
   <div class='card__rank'>#1</div>
+  <div class='card__body'>
+    <div class='card__head'>
+      <h2 class='card__title'>Extended Riemann Hypothesis</h2>
+      <div class='card__meta'>
+        <span class='pill pill--good'>PROMOTED</span>
+        
+        <span class='pill pill--neutral' title='units'>TBD</span>
+        <span class='pill pill--neutral' title='theory'>TBD</span>
+      </div>
+    </div>
+
+    <div class='equation' data-tex="\zeta_K(s)=0,\quad 0&lt;\Re s&lt;1\implies\Re s=\tfrac12"><div class='equation__head'><div class='equation__label'>Submitted equation</div><button type='button' class='equation__copy' aria-label='Copy LaTeX' title='Copy LaTeX to clipboard'><span class='equation__copy-icon' aria-hidden='true'>⎘</span><span class='equation__copy-text'>Copy</span></button></div><div class='equation__tex'>$$\zeta_K(s)=0,\quad 0&lt;\Re s&lt;1\implies\Re s=\tfrac12$$</div></div>
+
+    <div class='card__sub'>Source: <span class='muted'>OpenAI math — external proof claim; original conjecture attribution retained in title</span> &middot; Submitter: <span class='muted'>RDM3DC (external reference intake)</span></div>
+
+    <div class='grid'>
+      <div class='kv'><div class='k'>Description</div><div class='v'>Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.</div></div>
+      <div class='kv'><div class='k'>Assumptions</div><div class='v'><ul class='ul'><li>K a number field; zeros in open critical strip.</li></ul></div></div>
+      <div class='kv'><div class='k'>Evidence</div><div class='v'><ul class='ul'><li>https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf</li><li>https://github.com/openai/math/blob/main/CONTENTS.md</li><li>https://github.com/openai/math/blob/main/lean/docs/384.md</li><li>https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean (inspected blob 0b5f25aea7dcdb6d6c84d5cec89698d67df3bf2e)</li></ul></div></div>
+      <div class='kv'><div class='k'>Highlight</div><div class='v'>none</div></div>
+      <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-15</div></div>
+      <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
+      <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
+      <div class='kv'><div class='k'>Chain record</div><div class='v'><a href='./certificates.html#eq-extended-riemann-hypothesis'>eq-extended-riemann-hypothesis</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class='card' data-status='needs-review'>
+  <div class='card__rank'>#2</div>
+  <div class='card__body'>
+    <div class='card__head'>
+      <h2 class='card__title'>Schanuel&#x27;s Conjecture</h2>
+      <div class='card__meta'>
+        <span class='pill pill--neutral'>NEEDS REVIEW</span>
+        
+        <span class='pill pill--neutral' title='units'>TBD</span>
+        <span class='pill pill--neutral' title='theory'>TBD</span>
+      </div>
+    </div>
+
+    <div class='equation' data-tex="\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\ge n"><div class='equation__head'><div class='equation__label'>Submitted equation</div><button type='button' class='equation__copy' aria-label='Copy LaTeX' title='Copy LaTeX to clipboard'><span class='equation__copy-icon' aria-hidden='true'>⎘</span><span class='equation__copy-text'>Copy</span></button></div><div class='equation__tex'>$$\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\ge n$$</div></div>
+
+    <div class='card__sub'>Source: <span class='muted'>OpenAI math — external proof claim; original conjecture attribution retained in title</span> &middot; Submitter: <span class='muted'>RDM3DC (external reference intake)</span></div>
+
+    <div class='grid'>
+      <div class='kv'><div class='k'>Description</div><div class='v'>Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.</div></div>
+      <div class='kv'><div class='k'>Assumptions</div><div class='v'><ul class='ul'><li>Complex z_i rationally linearly independent.</li></ul></div></div>
+      <div class='kv'><div class='k'>Evidence</div><div class='v'><ul class='ul'><li>https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf</li><li>https://github.com/openai/math/blob/main/CONTENTS.md</li><li>https://github.com/openai/math/blob/main/lean/docs/382.md</li><li>https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Schanuel.lean</li></ul></div></div>
+      <div class='kv'><div class='k'>Highlight</div><div class='v'>none</div></div>
+      <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-15</div></div>
+      <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
+      <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class='card' data-status='needs-review'>
+  <div class='card__rank'>#3</div>
+  <div class='card__body'>
+    <div class='card__head'>
+      <h2 class='card__title'>Beal&#x27;s Conjecture</h2>
+      <div class='card__meta'>
+        <span class='pill pill--neutral'>NEEDS REVIEW</span>
+        
+        <span class='pill pill--neutral' title='units'>TBD</span>
+        <span class='pill pill--neutral' title='theory'>TBD</span>
+      </div>
+    </div>
+
+    <div class='equation' data-tex="A^x+B^y=C^z\implies\gcd(A,B,C)&gt;1"><div class='equation__head'><div class='equation__label'>Submitted equation</div><button type='button' class='equation__copy' aria-label='Copy LaTeX' title='Copy LaTeX to clipboard'><span class='equation__copy-icon' aria-hidden='true'>⎘</span><span class='equation__copy-text'>Copy</span></button></div><div class='equation__tex'>$$A^x+B^y=C^z\implies\gcd(A,B,C)&gt;1$$</div></div>
+
+    <div class='card__sub'>Source: <span class='muted'>OpenAI math — external proof claim; original conjecture attribution retained in title</span> &middot; Submitter: <span class='muted'>RDM3DC (external reference intake)</span></div>
+
+    <div class='grid'>
+      <div class='kv'><div class='k'>Description</div><div class='v'>Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.</div></div>
+      <div class='kv'><div class='k'>Assumptions</div><div class='v'><ul class='ul'><li>Positive integer bases; integer exponents at least three.</li></ul></div></div>
+      <div class='kv'><div class='k'>Evidence</div><div class='v'><ul class='ul'><li>https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf</li><li>https://github.com/openai/math/blob/main/CONTENTS.md</li></ul></div></div>
+      <div class='kv'><div class='k'>Highlight</div><div class='v'>none</div></div>
+      <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-15</div></div>
+      <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
+      <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class='card' data-status='needs-review'>
+  <div class='card__rank'>#4</div>
+  <div class='card__body'>
+    <div class='card__head'>
+      <h2 class='card__title'>ABC Conjecture</h2>
+      <div class='card__meta'>
+        <span class='pill pill--neutral'>NEEDS REVIEW</span>
+        
+        <span class='pill pill--neutral' title='units'>TBD</span>
+        <span class='pill pill--neutral' title='theory'>TBD</span>
+      </div>
+    </div>
+
+    <div class='equation' data-tex="c\le C_\epsilon\operatorname{rad}(abc)^{1+\epsilon}"><div class='equation__head'><div class='equation__label'>Submitted equation</div><button type='button' class='equation__copy' aria-label='Copy LaTeX' title='Copy LaTeX to clipboard'><span class='equation__copy-icon' aria-hidden='true'>⎘</span><span class='equation__copy-text'>Copy</span></button></div><div class='equation__tex'>$$c\le C_\epsilon\operatorname{rad}(abc)^{1+\epsilon}$$</div></div>
+
+    <div class='card__sub'>Source: <span class='muted'>OpenAI math — external proof claim; original conjecture attribution retained in title</span> &middot; Submitter: <span class='muted'>RDM3DC (external reference intake)</span></div>
+
+    <div class='grid'>
+      <div class='kv'><div class='k'>Description</div><div class='v'>Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.</div></div>
+      <div class='kv'><div class='k'>Assumptions</div><div class='v'><ul class='ul'><li>For every epsilon&gt;0 a constant exists for coprime positive integers a+b=c.</li></ul></div></div>
+      <div class='kv'><div class='k'>Evidence</div><div class='v'><ul class='ul'><li>https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf</li><li>https://github.com/openai/math/blob/main/CONTENTS.md</li></ul></div></div>
+      <div class='kv'><div class='k'>Highlight</div><div class='v'>none</div></div>
+      <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-15</div></div>
+      <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
+      <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class='card' data-status='needs-review'>
+  <div class='card__rank'>#5</div>
+  <div class='card__body'>
+    <div class='card__head'>
+      <h2 class='card__title'>Algebraic Independence of e and Pi</h2>
+      <div class='card__meta'>
+        <span class='pill pill--neutral'>NEEDS REVIEW</span>
+        
+        <span class='pill pill--neutral' title='units'>TBD</span>
+        <span class='pill pill--neutral' title='theory'>TBD</span>
+      </div>
+    </div>
+
+    <div class='equation' data-tex="P(e,\pi)\ne0"><div class='equation__head'><div class='equation__label'>Submitted equation</div><button type='button' class='equation__copy' aria-label='Copy LaTeX' title='Copy LaTeX to clipboard'><span class='equation__copy-icon' aria-hidden='true'>⎘</span><span class='equation__copy-text'>Copy</span></button></div><div class='equation__tex'>$$P(e,\pi)\ne0$$</div></div>
+
+    <div class='card__sub'>Source: <span class='muted'>OpenAI math — external proof claim; original conjecture attribution retained in title</span> &middot; Submitter: <span class='muted'>RDM3DC (external reference intake)</span></div>
+
+    <div class='grid'>
+      <div class='kv'><div class='k'>Description</div><div class='v'>Historical conjecture with a proof claim in the OpenAI December 2026 mathematical release. Not independently verified by TopEquations; not a confirmed theorem or original RDM3DC result.</div></div>
+      <div class='kv'><div class='k'>Assumptions</div><div class='v'><ul class='ul'><li>Every nonzero polynomial P in Q[X,Y]; claimed consequence of Schanuel.</li></ul></div></div>
+      <div class='kv'><div class='k'>Evidence</div><div class='v'><ul class='ul'><li>https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf</li><li>https://github.com/openai/math/blob/main/CONTENTS.md</li></ul></div></div>
+      <div class='kv'><div class='k'>Highlight</div><div class='v'>none</div></div>
+      <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-15</div></div>
+      <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
+      <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class='card' data-status='promoted'>
+  <div class='card__rank'>#6</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Matrix Adaptive Pi Jacobi Transport</h2>
       <div class='card__meta'>
-        <span class='pill pill--warn'>READY</span>
+        <span class='pill pill--good'>PROMOTED</span>
         
         <span class='pill pill--good' title='units'>OK</span>
         <span class='pill pill--warn' title='theory'>PASS-WITH-ASSUMPTIONS</span>
@@ -133,18 +284,18 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
       <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-06</div></div>
       <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
       <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
-      
+      <div class='kv'><div class='k'>Chain record</div><div class='v'><a href='./certificates.html#eq-matrix-adaptive-pi-jacobi-transport'>eq-matrix-adaptive-pi-jacobi-transport</a></div></div>
     </div>
   </div>
 </section>
 
-<section class='card' data-status='ready'>
-  <div class='card__rank'>#2</div>
+<section class='card' data-status='promoted'>
+  <div class='card__rank'>#7</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Orientation Scale Shape and Parity</h2>
       <div class='card__meta'>
-        <span class='pill pill--warn'>READY</span>
+        <span class='pill pill--good'>PROMOTED</span>
         
         <span class='pill pill--good' title='units'>OK</span>
         <span class='pill pill--warn' title='theory'>PASS-WITH-ASSUMPTIONS</span>
@@ -163,18 +314,18 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
       <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-06</div></div>
       <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
       <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
-      
+      <div class='kv'><div class='k'>Chain record</div><div class='v'><a href='./certificates.html#eq-adaptive-orientation-scale-shape-and-parity'>eq-adaptive-orientation-scale-shape-and-parity</a></div></div>
     </div>
   </div>
 </section>
 
-<section class='card' data-status='ready'>
-  <div class='card__rank'>#3</div>
+<section class='card' data-status='promoted'>
+  <div class='card__rank'>#8</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Expansion and Shear Rate</h2>
       <div class='card__meta'>
-        <span class='pill pill--warn'>READY</span>
+        <span class='pill pill--good'>PROMOTED</span>
         
         <span class='pill pill--good' title='units'>OK</span>
         <span class='pill pill--warn' title='theory'>PASS-WITH-ASSUMPTIONS</span>
@@ -193,18 +344,18 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
       <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-06</div></div>
       <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
       <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
-      
+      <div class='kv'><div class='k'>Chain record</div><div class='v'><a href='./certificates.html#eq-adaptive-expansion-and-shear-rate'>eq-adaptive-expansion-and-shear-rate</a></div></div>
     </div>
   </div>
 </section>
 
-<section class='card' data-status='ready'>
-  <div class='card__rank'>#4</div>
+<section class='card' data-status='promoted'>
+  <div class='card__rank'>#9</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Memory Cost Recurrence</h2>
       <div class='card__meta'>
-        <span class='pill pill--warn'>READY</span>
+        <span class='pill pill--good'>PROMOTED</span>
         
         <span class='pill pill--good' title='units'>OK</span>
         <span class='pill pill--warn' title='theory'>PASS-WITH-ASSUMPTIONS</span>
@@ -223,18 +374,18 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
       <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-06</div></div>
       <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
       <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
-      
+      <div class='kv'><div class='k'>Chain record</div><div class='v'><a href='./certificates.html#eq-adaptive-memory-cost-recurrence'>eq-adaptive-memory-cost-recurrence</a></div></div>
     </div>
   </div>
 </section>
 
-<section class='card' data-status='ready'>
-  <div class='card__rank'>#5</div>
+<section class='card' data-status='promoted'>
+  <div class='card__rank'>#10</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Memory Uncertainty Hermite Bound</h2>
       <div class='card__meta'>
-        <span class='pill pill--warn'>READY</span>
+        <span class='pill pill--good'>PROMOTED</span>
         
         <span class='pill pill--good' title='units'>OK</span>
         <span class='pill pill--warn' title='theory'>PASS-WITH-ASSUMPTIONS</span>
@@ -253,18 +404,18 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
       <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-06</div></div>
       <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
       <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
-      
+      <div class='kv'><div class='k'>Chain record</div><div class='v'><a href='./certificates.html#eq-adaptive-memory-uncertainty-hermite-bound'>eq-adaptive-memory-uncertainty-hermite-bound</a></div></div>
     </div>
   </div>
 </section>
 
-<section class='card' data-status='ready'>
-  <div class='card__rank'>#6</div>
+<section class='card' data-status='promoted'>
+  <div class='card__rank'>#11</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Matrix Adaptive Pi Spatial Memory Metric</h2>
       <div class='card__meta'>
-        <span class='pill pill--warn'>READY</span>
+        <span class='pill pill--good'>PROMOTED</span>
         
         <span class='pill pill--good' title='units'>OK</span>
         <span class='pill pill--warn' title='theory'>PASS-WITH-ASSUMPTIONS</span>
@@ -283,13 +434,13 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
       <div class='kv'><div class='k'>Submitted</div><div class='v'>2026-12-06</div></div>
       <div class='kv'><div class='k'>Animation</div><div class='v'>planned</div></div>
       <div class='kv'><div class='k'>Image/Diagram</div><div class='v'>planned</div></div>
-      
+      <div class='kv'><div class='k'>Chain record</div><div class='v'><a href='./certificates.html#eq-matrix-adaptive-pi-spatial-memory-metric'>eq-matrix-adaptive-pi-spatial-memory-metric</a></div></div>
     </div>
   </div>
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#7</div>
+  <div class='card__rank'>#12</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>ARP Kirchhoff-Coupled Lyapunov Contraction Theorem</h2>
@@ -319,7 +470,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#8</div>
+  <div class='card__rank'>#13</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Kirchhoff-Lipschitz Sufficient Condition for ARP Contraction</h2>
@@ -349,7 +500,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#9</div>
+  <div class='card__rank'>#14</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Kirchhoff Collapse-Identity Falsifier</h2>
@@ -379,7 +530,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#10</div>
+  <div class='card__rank'>#15</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Adaptive Radial Poisson Reconstruction Law</h2>
@@ -409,7 +560,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#11</div>
+  <div class='card__rank'>#16</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Curvature-Saturation Radius (Kretschmann Branch)</h2>
@@ -439,7 +590,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#12</div>
+  <div class='card__rank'>#17</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Schwarzschild Kretschmann Core Radius</h2>
@@ -469,7 +620,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#13</div>
+  <div class='card__rank'>#18</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Planck-Normalized Kretschmann Core Radius</h2>
@@ -499,7 +650,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#14</div>
+  <div class='card__rank'>#19</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Adaptive Radial Heat Kernel (Power-Law Branch, Origin Source)</h2>
@@ -529,7 +680,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#15</div>
+  <div class='card__rank'>#20</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Local Plaquette-Flux Proxy Chern</h2>
@@ -559,7 +710,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#16</div>
+  <div class='card__rank'>#21</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Geometry-Normalized Plaquette-Flux Edge Enrichment</h2>
@@ -589,7 +740,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#17</div>
+  <div class='card__rank'>#22</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Adaptive Angular Eigenfunction Law</h2>
@@ -619,7 +770,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#18</div>
+  <div class='card__rank'>#23</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Adaptive Area Inversion and Exponent Recovery</h2>
@@ -649,7 +800,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#19</div>
+  <div class='card__rank'>#24</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Adaptive Annular Green Kernel</h2>
@@ -679,7 +830,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#20</div>
+  <div class='card__rank'>#25</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Adaptive Separated Radial Sturm-Liouville Law</h2>
@@ -709,7 +860,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#21</div>
+  <div class='card__rank'>#26</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Adaptive Inverse-Square Normal Form with Kelvin-Mellin Structure</h2>
@@ -739,7 +890,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#22</div>
+  <div class='card__rank'>#27</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Adaptive Annular Capacity Law</h2>
@@ -769,7 +920,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#23</div>
+  <div class='card__rank'>#28</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Effective Dimension of the Power-Law Flat Branch</h2>
@@ -799,7 +950,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#24</div>
+  <div class='card__rank'>#29</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>History-Resolved Loop-Coherent Chern Self-Healing Law</h2>
@@ -829,7 +980,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#25</div>
+  <div class='card__rank'>#30</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Loop-Coherence and Curve-Memory Stabilized BZ Conductance Law</h2>
@@ -859,7 +1010,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#26</div>
+  <div class='card__rank'>#31</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>pi_f Loop-Health Balance Law</h2>
@@ -889,7 +1040,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='pending'>
-  <div class='card__rank'>#27</div>
+  <div class='card__rank'>#32</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>pi_f Loop-Health Balance Law</h2>
@@ -919,7 +1070,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='duplicate'>
-  <div class='card__rank'>#28</div>
+  <div class='card__rank'>#33</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Power-Law Flat Adaptive Pi Radial Operator</h2>
@@ -949,7 +1100,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#29</div>
+  <div class='card__rank'>#34</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Channel Loop Signature (pi_f Health Observable)</h2>
@@ -979,7 +1130,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#30</div>
+  <div class='card__rank'>#35</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Loop-Coherence-Gated Edge Recovery Score</h2>
@@ -1009,7 +1160,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#31</div>
+  <div class='card__rank'>#36</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Flat-Channel Deficit-Gated Self-Healing Law</h2>
@@ -1039,7 +1190,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#32</div>
+  <div class='card__rank'>#37</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>History-Resolved pi_f Anticipatory Self-Healing Conductance Law</h2>
@@ -1069,7 +1220,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#33</div>
+  <div class='card__rank'>#38</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Power-Law Flat Adaptive Pi Radial Operator</h2>
@@ -1099,7 +1250,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#34</div>
+  <div class='card__rank'>#39</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Directional-Strength Proxy Chern Law</h2>
@@ -1129,7 +1280,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#35</div>
+  <div class='card__rank'>#40</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Slip-Suppressed Edge Recovery Law</h2>
@@ -1159,7 +1310,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#36</div>
+  <div class='card__rank'>#41</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Newton&#x27;s Second Law</h2>
@@ -1189,7 +1340,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#37</div>
+  <div class='card__rank'>#42</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Boundary-Reroute Recovery Index</h2>
@@ -1219,7 +1370,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#38</div>
+  <div class='card__rank'>#43</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Entropy-Gated Edge Recovery Score</h2>
@@ -1249,7 +1400,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#39</div>
+  <div class='card__rank'>#44</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Chern Self-Healing Conductance Law</h2>
@@ -1279,7 +1430,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#40</div>
+  <div class='card__rank'>#45</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Chern Self-Healing Conductance Law</h2>
@@ -1309,7 +1460,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#41</div>
+  <div class='card__rank'>#46</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Phase-Lifted Thouless Pump Memory Law</h2>
@@ -1339,7 +1490,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#42</div>
+  <div class='card__rank'>#47</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Landauer-Phase-Lift Conductance Law</h2>
@@ -1369,7 +1520,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#43</div>
+  <div class='card__rank'>#48</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Phase-Lifted RG Memory Flow</h2>
@@ -1399,7 +1550,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#44</div>
+  <div class='card__rank'>#49</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Surprise-Augmented History-Resolved Complex Conductance with Curve-Memory Pruning</h2>
@@ -1429,7 +1580,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#45</div>
+  <div class='card__rank'>#50</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Phase-Resolved Operator (General)</h2>
@@ -1459,7 +1610,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#46</div>
+  <div class='card__rank'>#51</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Branch Fault Criterion</h2>
@@ -1489,7 +1640,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#47</div>
+  <div class='card__rank'>#52</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>History-Resolved Phase with Adaptive Ruler</h2>
@@ -1519,7 +1670,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#48</div>
+  <div class='card__rank'>#53</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Phase-Lift Commutator Bound</h2>
@@ -1549,7 +1700,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#49</div>
+  <div class='card__rank'>#54</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Topological Self-Healing Conductance Law</h2>
@@ -1579,7 +1730,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#50</div>
+  <div class='card__rank'>#55</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Phase-Lift Clipped Unwrap (Branch-Safe)</h2>
@@ -1609,7 +1760,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#51</div>
+  <div class='card__rank'>#56</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive-π Bound Dynamics (Event-Driven Geometry)</h2>
@@ -1639,7 +1790,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#52</div>
+  <div class='card__rank'>#57</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Winding–Parity Estimator and Flip-Rate Order Parameter</h2>
@@ -1669,7 +1820,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#53</div>
+  <div class='card__rank'>#58</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Entropy-Gated Complex Conductance (ARP Network)</h2>
@@ -1699,7 +1850,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#54</div>
+  <div class='card__rank'>#59</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Entropy Production / Event Injection (S-Field)</h2>
@@ -1729,7 +1880,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#55</div>
+  <div class='card__rank'>#60</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Phase-Coupled Suppression Conductance Law</h2>
@@ -1759,7 +1910,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#56</div>
+  <div class='card__rank'>#61</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>ARP Redshift Law with Bounded Oscillatory Steering</h2>
@@ -1789,7 +1940,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#57</div>
+  <div class='card__rank'>#62</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive-Ruler QWZ Effective Mass (Geometry-Induced Transition)</h2>
@@ -1819,7 +1970,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#58</div>
+  <div class='card__rank'>#63</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>ARP Cosmological Redshift Mapping</h2>
@@ -1849,7 +2000,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#59</div>
+  <div class='card__rank'>#64</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Mean-Event Equilibrium for Adaptive πₐ (discrete)</h2>
@@ -1879,7 +2030,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#60</div>
+  <div class='card__rank'>#65</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Topological Coherence Order Parameter (ARP Locking)</h2>
@@ -1909,7 +2060,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#61</div>
+  <div class='card__rank'>#66</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Mesh-Synced Certificate Consistency</h2>
@@ -1939,7 +2090,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#62</div>
+  <div class='card__rank'>#67</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Slack Test Equation</h2>
@@ -1969,7 +2120,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#63</div>
+  <div class='card__rank'>#68</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>EGATL Phase-Coupled Conductance Update</h2>
@@ -1999,7 +2150,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#64</div>
+  <div class='card__rank'>#69</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Entropy-Modulated Phase-Lift Conductance Equation (EM-PLC)</h2>
@@ -2029,7 +2180,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#65</div>
+  <div class='card__rank'>#70</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Entropy Production Rate (AEPR)</h2>
@@ -2059,7 +2210,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#66</div>
+  <div class='card__rank'>#71</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Entropy Production Rate (AEPR)</h2>
@@ -2089,7 +2240,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#67</div>
+  <div class='card__rank'>#72</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>HLATN Three-Force Conductance Lock</h2>
@@ -2119,7 +2270,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#68</div>
+  <div class='card__rank'>#73</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>HLATN Phase-Lift Branch-Safe Update</h2>
@@ -2149,7 +2300,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#69</div>
+  <div class='card__rank'>#74</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>HLATN Plaquette Holonomy</h2>
@@ -2179,7 +2330,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#70</div>
+  <div class='card__rank'>#75</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Adaptive Damped Harmonic Oscillator</h2>
@@ -2209,7 +2360,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#71</div>
+  <div class='card__rank'>#76</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Grok Surprise-Augmented Phase-Lifted Entropy-Gated Conductance Update</h2>
@@ -2239,7 +2390,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#72</div>
+  <div class='card__rank'>#77</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>Gemini Curve-Memory Topological Frustration Pruning</h2>
@@ -2269,7 +2420,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#73</div>
+  <div class='card__rank'>#78</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>EGATL-HLATN-AEPR-AdaptiveEntropyProduction</h2>
@@ -2299,7 +2450,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#74</div>
+  <div class='card__rank'>#79</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>EGATL-HLATN-ThreeForceConductance</h2>
@@ -2329,7 +2480,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#75</div>
+  <div class='card__rank'>#80</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>EGATL-HLATN-PhaseLiftUpdate</h2>
@@ -2359,7 +2510,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#76</div>
+  <div class='card__rank'>#81</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>EGATL-HLATN-AdaptiveRuler</h2>
@@ -2389,7 +2540,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#77</div>
+  <div class='card__rank'>#82</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>EGATL-HLATN-PlaquetteHolonomy</h2>
@@ -2419,7 +2570,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </section>
 
 <section class='card' data-status='promoted'>
-  <div class='card__rank'>#78</div>
+  <div class='card__rank'>#83</div>
   <div class='card__body'>
     <div class='card__head'>
       <h2 class='card__title'>EGATL-HLATN-ParityFlipRate</h2>
@@ -2454,7 +2605,7 @@ python tools/promote_submission.py --submission-id sub-... --from-review</code><
 </div>
 
     <footer class='footer'>
-      <div>Last built: <strong>2026-12-13 04:15</strong></div>
+      <div>Last built: <strong>2026-12-20 03:35</strong></div>
       <div style='margin-top:.5rem'>
         <a href='https://cash.app/$rdm3d' target='_blank' rel='noopener'
            style='color:#00d632;font-weight:600;text-decoration:none'>

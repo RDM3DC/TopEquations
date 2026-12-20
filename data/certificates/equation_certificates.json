@@ -1,9 +1,9 @@
 {
   "schema": "top-equations-certificate-v1",
-  "generated_at": "2026-12-13T04:15:03.153957+00:00",
+  "generated_at": "2026-12-20T03:35:16.124160+00:00",
   "source_file": "/home/runner/work/TopEquations/TopEquations/data/equations.json",
-  "source_sha256": "e7e6166ccfcc2da66c2b9c1fef967b34a051fa1c39dcc9451f43c8941955e431",
-  "count": 131,
+  "source_sha256": "d68082e86ddf39a97042189bc4c4f06ba454374071768d6bf1368317227cef8b",
+  "count": 138,
   "entries": [
     {
       "token_id": "core-phase-ambiguity",
@@ -3918,6 +3918,216 @@
       "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
       "version": 1,
       "metadata_hash": "124d617b9ddf45170db3a89f0e2a306fdff884a31b8548243e0b97f7949a023b"
+    },
+    {
+      "token_id": "eq-extended-riemann-hypothesis",
+      "name": "Extended Riemann Hypothesis",
+      "equation_latex": "\\zeta_K(s)=0,\\quad 0<\\Re s<1\\implies\\Re s=\\tfrac12",
+      "equation_hash": "13927b05ce9c936e60ceb5256d067e334295d742220e41595ffd2e0fe9ac068a",
+      "score": 91,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 19,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 30,
+        "date": "2026-12-15"
+      },
+      "source": "Bernhard Riemann (classical hypothesis); extended number-field formulation; OpenAI December 2026 proof claim",
+      "date": "2026-12-15",
+      "description": "Extended Riemann hypothesis for Dedekind zeta functions. Independent formal verification reported by MIT and Waterloo; broader mathematical review pending. Not an original TopEquations result.",
+      "units": "TBD",
+      "theory": "FORMALLY-VERIFIED-REPORTED",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "d84fbca15e75068796100e38747cbb064217664ce9de1050d1d74471153f1a86",
+      "version": 1,
+      "metadata_hash": "2eeac140a3c7ed8e84cdbddd6b8825122719bf723721f22adad95dfe84783657"
+    },
+    {
+      "token_id": "eq-matrix-adaptive-pi-jacobi-transport",
+      "name": "Matrix Adaptive Pi Jacobi Transport",
+      "equation_latex": "(s\\boldsymbol{\\Pi}_a)''=-\\mathbf R_{\\mathrm{opt}}(s\\boldsymbol{\\Pi}_a),\\qquad \\boldsymbol{\\Pi}_a=\\pi J/s",
+      "equation_hash": "6976e827e645ecf136918dd0be7b54208c9fc3e944cde9d8b12a45e65a8e460c",
+      "score": 78,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 25,
+        "date": "2026-12-06"
+      },
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "date": "2026-12-14",
+      "description": "Normalized transverse Jacobi propagation; ordinary Jacobi equation expressed in Adaptive Pi notation. Not a new gravity law.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "7052456827611d2ad2e32cdb4b5d45cfb805801f1e4c1f863cc06f6cd0e20bb6"
+    },
+    {
+      "token_id": "eq-adaptive-orientation-scale-shape-and-parity",
+      "name": "Adaptive Orientation Scale Shape and Parity",
+      "equation_latex": "\\boldsymbol{\\Pi}_a=\\pi\\rho_a\\mathbf O_a\\sqrt{\\boldsymbol{\\Sigma}_a},\\quad P_a=\\det\\mathbf O_a=\\operatorname{sgn}\\det\\boldsymbol{\\Pi}_a",
+      "equation_hash": "50589614b1acd73baef3eaa163ac2c8c2c13e4d7426a776f85307aabf9613645",
+      "score": 80,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 27,
+        "date": "2026-12-06"
+      },
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "date": "2026-12-14",
+      "description": "Retains orientation that the Gram matrix alone discards; conventional right polar decomposition with determinant-normalized shape, not a novel matrix theorem.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "baf947a885904de04b7554fb7d76ce77aaa121c6e72a4cbce9f52ef9cc62edc6"
+    },
+    {
+      "token_id": "eq-adaptive-expansion-and-shear-rate",
+      "name": "Adaptive Expansion and Shear Rate",
+      "equation_latex": "L=\\boldsymbol{\\Pi}_a'\\boldsymbol{\\Pi}_a^{-1},\\quad H_a=\\frac{\\operatorname{tr}L}{m}=(\\log\\rho_a)',\\quad \\mathbf S_a=\\frac{L+L^T}{2}-H_a I",
+      "equation_hash": "ee377379bdcd27b8578f4634b3440348a4d7c7ede31b51ffbfe6ac227b782c10",
+      "score": 81,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 20,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 27,
+        "date": "2026-12-06"
+      },
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "date": "2026-12-14",
+      "description": "Separates normalized expansion and symmetric shear from spin. Standard velocity-gradient identities; not a new physical law.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "cbbb7054bbf87d7691f826e35055592c70bb02db84c65f5027ea7b97b59e1be3"
+    },
+    {
+      "token_id": "eq-adaptive-memory-cost-recurrence",
+      "name": "Adaptive Memory Cost Recurrence",
+      "equation_latex": "\\mathcal C_a(I,\\epsilon)=\\min\\{B(I,\\epsilon),\\mathcal C_a(I_L,\\epsilon)+\\mathcal C_a(I_R,\\epsilon)+b_{\\mathrm{split}}\\}",
+      "equation_hash": "8d6891f5cbac8f12b5044ef13f70ad3ae108c17aacefba9637130da223a521d9",
+      "score": 77,
+      "scores": {
+        "tractability": 18,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 21,
+        "date": "2026-12-06"
+      },
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "date": "2026-12-14",
+      "description": "Dynamic programming on a fixed midpoint partition tree chooses the smaller feasible serialized byte cost. It is an optimizer over declared candidates, not a codec or a claim of beating Zstandard.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "b27efe85de88a55500fad4f7e071de894b62e4fff824196684de088e2afd085b"
+    },
+    {
+      "token_id": "eq-adaptive-memory-uncertainty-hermite-bound",
+      "name": "Adaptive Memory Uncertainty Hermite Bound",
+      "equation_latex": "\\mathcal U_a(I)=\\frac{M_4h^4}{384}",
+      "equation_hash": "88fecf7f661c3fce9037da629ef255f789770a5a102e6383f5f9e43794c48369",
+      "score": 75,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 18,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 19,
+        "date": "2026-12-06"
+      },
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "date": "2026-12-14",
+      "description": "Classical cubic Hermite interpolation remainder used as a Curve Memory subdivision criterion. Not a newly discovered bound.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "8163fa6de14e30e6ac4dd2c403889f9b700f213895dd8b67497df191c95222c0"
+    },
+    {
+      "token_id": "eq-matrix-adaptive-pi-spatial-memory-metric",
+      "name": "Matrix Adaptive Pi Spatial Memory Metric",
+      "equation_latex": "g_a=e^{2u}\\operatorname{diag}(e^{2a},e^{-2a}),\\quad K=-e^{-2u}(e^{-2a}u_{xx}+e^{2a}u_{yy})",
+      "equation_hash": "ced7c0f597e73bebd2239b4b9bdae47b160371814e8ad3fc73eb8b24b683e18f",
+      "score": 74,
+      "scores": {
+        "tractability": 17,
+        "plausibility": 17,
+        "validation": 16,
+        "artifactCompleteness": 4
+      },
+      "novelty": {
+        "score": 19,
+        "date": "2026-12-06"
+      },
+      "source": "Canonical Core / Matrix Adaptive Pi research (manual intake)",
+      "date": "2026-12-14",
+      "description": "Reduced ARP/Curve Memory/ACFN experiment: a smooth path-memory field modifies an explicitly declared material metric. Curvature is computed analytically; this is a modeling proposal, not reconstructed spacetime.",
+      "units": "OK",
+      "theory": "PASS-WITH-ASSUMPTIONS",
+      "artifact_refs": {
+        "animation": "",
+        "image": ""
+      },
+      "tier": "derived",
+      "submitter_hash": "31fd8f32fde9836cb7a612ca4ce3dc15c074ecdfb94876782b30705bf40bc29b",
+      "version": 1,
+      "metadata_hash": "ef5ce1e8ae1afb450cddc9ba4283784f553b21d1a14ae8d0ddc2cacd1a260d7a"
     }
   ]
 }
