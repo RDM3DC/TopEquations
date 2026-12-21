@@ -82,7 +82,7 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 </style>
 <a href="./index.html">← TopEquations</a>
 <h1>Math Atlas</h1>
-<small>500 objects · 7 collections · 11 fields</small>
+<small>501 objects · 7 collections · 11 fields</small>
 <p><a href="#strategies17">Strategy leaderboard</a> · <a href="#openai16">OpenAI research</a> · <a href="#goals15">Research goals</a> · <a href="#board">Mathematical rankings</a></p>
 <details open id="openai16" class="research8">
 <summary>OpenAI mathematics research catalog</summary>
@@ -370,7 +370,7 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <p>Each graph is undirected with no loops or repeated edges. Relabelings count separately. The first failure has the fewest vertices in this search. An equality example shows why the constant cannot be reduced. Only a general argument establishes the universal bound.</p>
 </details>
 <details id="lab" open>
-<summary>Discovery Lab · explore 500 objects in 3D</summary>
+<summary>Discovery Lab · explore 501 objects in 3D</summary>
 <div id="labgrid">
 <div>
 <div id="sky"><canvas id="space" width="900" height="720" aria-label="Rotating field clusters. Use the object menu for keyboard navigation."></canvas></div>
@@ -396,7 +396,7 @@ button:disabled{opacity:.45;cursor:default} label{display:flex;align-items:cente
 <button id="follow">Explore the gradient</button>
 </details>
 <details><summary>How the Mathematical Importance Index works</summary>
-<p>Each measure contributes up to 25 points. Divide the raw count by its highest value among all 500 entries, then multiply by 25. Add the four contributions and round once to one decimal. Filters change the comparison group while scores stay fixed.</p>
+<p>Each measure contributes up to 25 points. Divide the raw count by its highest value among all 501 entries, then multiply by 25. Add the four contributions and round once to one decimal. Filters change the comparison group while scores stay fixed.</p>
 <p>Other fields counts distinct primary fields reached by following outgoing links, excluding the starting field. Each object has one editorial field. The index measures prominence in this sample. Notation links, uneven coverage and the chosen weights can change the leaders. New entries have introductory notes and optional reference searches, without independent review.</p></details>
 <nav>
 <select aria-label="Collection" id="kind"><option>Theorem</option><option>Symbol</option><option>Operator</option><option>Invariant</option><option>Symmetry</option><option>Geometry</option><option>Structure</option><option selected>All</option></select>
@@ -634,11 +634,15 @@ function render(selected){
     btn.onclick=()=>showAtlasSelection(name)
   }
   if(!selected){add(panel,'p','No matches. Try All or clear your search.');return}
-  const [name,type,inputs,note,ref]=rows.find(r=>r[0]===selected)
+  const [name,type,inputs,note,ref,,source]=rows.find(r=>r[0]===selected)
   add(panel,'small',primary.get(name)+' · '+type+' · '+scores.get(name)[0]+' downstream theorems')
   add(panel,'h2',name)
   add(panel,'p',note)
   add(panel,'a',ref?'Background ↗':'Search for background ↗').href='https://en.wikipedia.org/wiki/'+(ref||'Special:Search?search='+encodeURIComponent(name))
+  if(source){
+    add(panel,'p',source.label+' · The graph score counts recorded uses, not proof quality.')
+    add(panel,'a','Read preprint and reproduction files ↗').href=source.url
+  }
   breakdown(name)
   explorer(name)
   const map=add(panel,'div','')
@@ -674,6 +678,8 @@ function render(selected){
 
 }
 for(const control of [kind,metric,query,field])control.oninput=()=>render()
+const initialQuery=new URLSearchParams(globalThis.location?.search||'').get('q')
+if(initialQuery)query.value=initialQuery.slice(0,150)
 render()
 function launchLab(){
   const get=id=>document.getElementById(id)

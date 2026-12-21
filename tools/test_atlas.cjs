@@ -11,7 +11,7 @@ for(const [name,,deps] of rows){
  assert(deps.every(d=>rows.some(r=>r[0]===d)))
  assert(!walk(name).includes(name))
 }
-assert.equal(rows.length,500)
+assert.equal(rows.length,501)
 assert.equal(new Set(rows.map(r=>r[1])).size,7)
 assert.equal(walk('Derivative').filter(n=>n==='Integration by parts').length,1)
 assert(reach('Derivative').includes('Laplacian trace identity'))
@@ -45,6 +45,15 @@ field.value='Surveying'
 render()
 assert.equal(board.children.length,20)
 field.value=''
+query.value='Four-Sample Recovery v2'
+render()
+assert.equal(board.children.length,1)
+assert.equal(board.children[0].children[1].textContent,query.value)
+assert.equal(board.children[0].children[2].textContent,0)
+assert(panel.children.some(e=>e.textContent?.includes('Not peer reviewed')))
+assert(panel.children.some(e=>e.href?.includes('/four-sample-recovery-v2')))
+console.log('Preprint rank:',board.children[0].children[0].textContent,'of',rows.length,'· score',scores.get(query.value)[5])
+query.value=''
 console.log([...scores].sort((a,b)=>b[1][5]-a[1][5]).slice(0,6))
 
 for(const [name,type] of rows){
@@ -92,8 +101,8 @@ follow.onclick()
 assert.equal(panel.children[1].textContent,'Gradient')
 assert.equal(document.activeElement,panel)
 console.log([...impact].map(([n,a])=>[n,a.length]).sort((a,b)=>b[1]-a[1]).slice(0,5))
-assert.equal(stars.length,500)
-assert.equal(new Set(stars.map(s=>s.name)).size,500)
+assert.equal(stars.length,501)
+assert.equal(new Set(stars.map(s=>s.name)).size,501)
 for(const s of stars)assert(project(s.xyz,1,2).every(Number.isFinite))
 assert(proposals.length>0)
 for(const {target,n,v} of proposals){
@@ -136,7 +145,7 @@ for(const c of proved){
   assert.equal(chain.reduce((total,r)=>total+r.offset,0),c.offset)
   assert.equal(derive({...c,offset:c.offset-1}),null)
 }
-assert.equal(trials,905)
+assert.equal(trials,908)
 assert(hits>baselineHits)
 assert(strictHits>0&&strictHits<=hits)
 console.log({strictHits,baselineHits,trials,hits,eligible,pairs:proposals.length,bridges:bridges.slice(0,4),first:proposals.slice(0,3).map(p=>[p.n,p.target,p.v.length])})
@@ -154,7 +163,7 @@ sky.setPointerCapture=()=>{}
 globalThis.window={matchMedia:()=>({matches:true})}
 const requestAnimationFrame=()=>{}
 launchLab()
-assert.equal(controls.get('focus').children.length,500)
+assert.equal(controls.get('focus').children.length,501)
 for(const k of ['spin','plus','minus','home'])controls.get(k).onclick()
 sky.onpointerdown({clientX:32,clientY:40})
 sky.onpointermove({clientX:80,clientY:20})

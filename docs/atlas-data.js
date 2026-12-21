@@ -1,4 +1,4 @@
-// Name, collection, selected inputs, note, optional article, primary field.
+// Name, collection, selected inputs, note, optional article, primary field, optional research source.
 const atlasRows = [
 ["′", "Symbol", [], "Prime denotes the derivative of a function.", "Prime_(symbol)", "Analysis"],
 ["∫", "Symbol", [], "Integral sign, used here for definite integrals.", "Integral_symbol", "Analysis"],
@@ -499,5 +499,6 @@ const atlasRows = [
 ["Parabolic vertical curve elevation", "Operator", ["Euclidean space", "Percent grade", "Polynomial ring"], "use z₀ + g₀x + (g₁−g₀)x²/(2L) for horizontal distance x along a curve of positive length L and decimal grades.", null, "Surveying"],
 ["Vertical curve extremum", "Operator", ["Euclidean space", "Parabolic vertical curve elevation", "Fermat’s theorem"], "solve x = −g₀L/(g₁−g₀) for distinct grades and check station bounds and endpoints.", null, "Surveying"],
 ["Directional grade", "Operator", ["Euclidean space", "Gradient", "Inner product"], "project a differentiable terrain gradient onto a horizontal unit direction.", null, "Surveying"],
-["Plane fit", "Operator", ["Euclidean space", "Least squares fit", "Plane"], "estimate elevation as a linear combination of east, north and a constant by least squares.", null, "Surveying"]
+["Plane fit", "Operator", ["Euclidean space", "Least squares fit", "Plane"], "estimate elevation as a linear combination of east, north and a constant by least squares.", null, "Surveying"],
+["Four-Sample Recovery v2","Theorem",["Polynomial ring","Triangle inequality","Inner product"],"Four bounded-error samples of a positive repeated exponential: exact scalar and Hilbert-space overlap thresholds, plus a scoped small-noise minimax radius. The universal upper bound follows from Gautschi (1963).",null,"Analysis",{"label":"Preprint · Not peer reviewed","url":"https://github.com/RDM3DC/TopEquations/tree/43ce77d53967e3682a1b61050d49eb76edb1f6e7/research/adaptive-pi-space/four-sample-recovery-v2"}]
 ]
