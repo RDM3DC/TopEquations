@@ -1,0 +1,7 @@
+LP and witness pairs 171 maximum absolute discrepancy in full distance 2.850299748828611e-16
+dimension 1 largest observed / allowed 0.9999999999999997
+dimension 2 largest observed / allowed 0.9997910041011564
+dimension 6 largest observed / allowed 0.9842329033408169
+example [0.9, 0.1, 0.04620938628158846, 0.04620938628158843, np.float64(0.046199876813708275), 5.551115123125783e-17]
+0.0004 diameter 0.22025811377137366 minimax 0.11012905688568683
+5e-05 diameter 0.11354176077366415 minimax 0.056770880386832076

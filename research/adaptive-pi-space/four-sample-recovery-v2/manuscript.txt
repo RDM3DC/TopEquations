@@ -1,0 +1,86 @@
+#Four samples of a repeated exponential
++Exact ambiguity thresholds under bounded observation errors
+!Abstract
+Four exact readings determine the decay factor of a nonzero signal of the form rʲ(A + jB). We ask how far apart two factors can be when each observation carries an unknown bounded error. With an intercept norm bounded below and unrestricted slopes, we derive the exact overlap threshold for any fixed pair of factors in real scalar and Hilbert spaces. We also obtain a sharp universal cube-root bound in arbitrary normed spaces. For small errors we give the exact worst-case recovery radius, including its finite-error correction.
+!1   Model and objective
+Let V be a nonzero real normed space. Fix an intercept floor a > 0. For a node 0 < r < 1, define the four samples
+= Xⱼ(r) = rʲ(A + jB),     j = 0, 1, 2, 3,     ‖A‖ ≥ a.
+Here A and B belong to V and may vary between candidates. Write Yⱼ for observed values, with ‖Yⱼ − Xⱼ‖ ≤ ε at every index. No independence or distributional assumptions are imposed. Two candidates are compatible with a common observation exactly when their maximum sample difference is at most 2ε. Necessity follows by the triangle inequality. Sufficiency follows by taking the pointwise midpoint.
+For r > s, let ε*(r,s) be the infimum of error budgets allowing such an overlap. Estimating a scalar node under absolute loss amounts to finding the midpoint between the infimum and supremum of the feasible nodes. Any two feasible nodes at distance d force worst-case error at least d/2. Thus the global minimax error is half the supremal compatible separation, with no requirement that an endpoint be attained.
+!Application to memory recovery
+For real symmetric matrices and λ > 0, take S(t) = exp(−λt)(A + λtM). Readings spaced by h > 0 have r = exp(−λh) and B = λhM. A positive definite metric exp(2S) yields S by a half matrix logarithm. The noise assumption is on S. It does not specify the uncertainty of a physical metric sensor. Symmetric matrices with the Frobenius norm form a real Hilbert space.
+@
+#A polynomial certificate
+!2   An inverse formula for the intercepts
+Set d = r − s > 0 and define
+= T = 1 + 3(r + s)/2 + 3rs,
+= u = r²(3s − r)/2,      v = s²(3r − s)/2.
+Then v − u = d³/2 and v > 0. Write Δⱼ = Xⱼ(s) − Xⱼ(r), with separate intercepts and slopes for each node. Define
+= W = Δ₃ − 3(r + s)Δ₂/2 + 3rsΔ₁.
+The intercepts satisfy the exact identities
+= (d³/2) Aₛ = W − uΔ₀,      (d³/2) Aᵣ = W − vΔ₀.       (1)
+Proof. For any polynomial p of degree at most three, the coefficient-weighted sum of the samples at node x is p(x)A + xp′(x)B. Choose
+= p(z) = (z − r)²(z − (3s − r)/2).
+Its derivative vanishes at r and s, p(r) = 0, and p(s) = d³/2. Expanding proves the first identity. Subtracting (v − u)Δ₀ gives the second.
+Conversely every four-vector Δ is realizable before imposing the intercept floor. Use (1) for both intercepts and solve indices 1 and 2 for the slopes. The determinant of that system is −2rsd, which is nonzero. Index 0 follows by subtraction and index 3 by the first identity, whose last coefficient is one.
+!3   Sharp universal coefficient
+If the candidates overlap then ‖W‖ ≤ 2εT and ‖Δ₀‖ ≤ 2ε. Equation (1) gives ad³ ≤ 4ε(T + |u|). Since T ≤ 7 and |u| ≤ 1, we obtain
+= |r − s|³ ≤ 32 ε/a.                                      (2)
+The argument covers arbitrary real norms. Section 5 constructs nearly saturating scalar examples, which embed in any nonzero real normed space. Sharpness concerns the universal coefficient, not equality at a fixed positive separation.
+@
+#Exact overlap for two fixed nodes
+!4   The scalar and Hilbert cases
+Theorem. For distinct nodes 0 < s < r < 1 the threshold is
+= ε*(r,s) = ad³/(4L).
+The factor L depends on the observation space and on the sign of u.
+= u ≥ 0, any norm                 L = T + u
+= u < 0, real scalars              L = T
+= u < 0, Hilbert dimension ≥ 2    L = √(T² − uv)
+In particular the scalar and Hilbert answers coincide for r ≤ 3s. At larger ratios, two independent directions can hide a slightly greater node separation at the same error budget.
+!Proof
+For ε > 0 normalize the differences by 2ε and write w = Δ₀/(2ε), Z = W/(2ε). We can choose ‖w‖ ≤ 1 and ‖Z‖ ≤ T independently. To realize any such Z choose the normalized differences at indices 1, 2, 3 to be Z/T, −Z/T, Z/T. Equation (1) reduces L to the supremum of
+= min(‖Z − uw‖, ‖Z − vw‖).
+If u ≥ 0 the first term is at most T + u. Taking Z = Te and w = −e for a unit vector e attains this bound because v > u.
+If u < 0 in the real scalar case, one of the two shifts opposes Z. Its magnitude is at most one, since |u| and v are at most one. That shifted value has absolute value at most max(|Z|,1) ≤ T. The choice w = 0, Z = T attains T.
+For a real Hilbert space with u < 0, average the squared norms with positive weights v/(v − u) and −u/(v − u). The mixed terms cancel, giving
+= ‖Z‖² − uv‖w‖² ≤ T² − uv.
+In dimension at least two choose ‖Z‖ = T and ‖w‖ = 1 with inner product (u + v)/2. This is feasible since |u + v| ≤ 2T. Both squared norms equal the upper bound. Substituting these maxima into (1) proves the threshold, including attainment at equality.
+@
+#From a pair to worst-case error
+!5   Exact small-noise minimax radius
+For 0 ≤ ε/a ≤ 1/54 the worst-case absolute error in recovering r, over any nonzero real normed space, is D/2. Here D is the unique nonnegative solution of
+= D³ = 4(ε/a)(8 − 6D).                                   (3)
+Proof. Fix d and vary r with s = r − d. The function T + |u| is strictly increasing in r. Indeed T′ = 3 + 3(r + s) while u′ = 3rs and hence T′ > |u′| on both smooth pieces. At r tending to one its limiting value is
+= 8 − 6d   for d ≤ 2/3,       6 − 3d   for d ≥ 2/3.
+Both branches decrease with d and meet at 4. For ε/a ≤ 1/54 the inequality ad³ ≤ 4ε(T + |u|) therefore excludes d > 2/3 and gives d ≤ D. For 0 < d < D, choose r sufficiently close to one. Then u > 0 and the first case of Section 4 provides an overlapping pair. This proves the asserted supremum. At ε = 0 uniqueness follows from (2).
+As ε/a tends to zero, (3) gives D³/(ε/a) tending to 32. This proves the optimality claim in Section 3. For a fixed dimensionless error of 0.0004, D is about 0.220258, and the minimax factor error is about 0.110129. An average trial error can be far smaller than this worst case.
+!What this result does and does not estimate
+If every admissible node is at least m > 0, the logarithm gives a rate-error upper bound D/(2hm) for the midpoint rule in the small-noise regime. Without a positive node floor, arbitrarily small nodes can have very different logarithms. No uniform conversion is then justified.
+The lower bound on ‖A‖ is essential to this formulation. With arbitrarily small intercepts and B = 0, any two factors can give signals hidden inside a positive noise budget. The slopes here are unrestricted. Constraining them or adding samples changes the extremal problem.
+@
+#Evidence and prior work
+!6   Reproducibility and attempts to falsify the formulas
+The companion code solves scalar linear programs from the original four observations. It minimizes maximum sample difference under both relative intercept signs with a = 1. Simultaneous sign reversal covers the other cases. The grid uses 171 ordered pairs from 0.05 through 0.95 in increments of 0.05. Maximum discrepancy in full distance was below 3 × 10⁻¹⁶ in this run.
+In two dimensions the code constructs the proposed extremal differences, inverts the original four-by-four system and checks both the intercept floor and sample residuals for all 171 pairs. A seeded search also tested 513,000 perturbation patterns in dimensions 1, 2 and 6. None exceeded the proposed maximum within tolerance. These checks support the algebra. They are not independent peer review.
+For r = 0.9, s = 0.1 and a = 1, the scalar threshold is about 0.04620939. The Hilbert threshold is about 0.04619988. Thus extending the scalar formula unchanged to symmetric matrices would give the wrong threshold.
+!7   Position in the literature
+A single repeated node in confluent Prony theory yields the recurrence used here [1, Proposition 2.1]. Indeed B j rʲ is the derivative term with coefficient rB. The coefficient 32 follows from Gautschi [5] as detailed on page 6. Earlier work treats generalized spikes and Fourier data [2,3] and clustered point sources [4]. These works motivate attention to singular limits and power laws.
+Our question fixes exactly four real-node samples and bounds the intercept away from zero while allowing the derivative coefficient to vanish. The claims to compare against prior results are simultaneous attainment and the piecewise scalar and Hilbert thresholds under these precise hypotheses. This draft makes no claim of historical priority.
+!References
+[1] D. Batenkov and Y. Yomdin. On the accuracy of solving confluent Prony systems. arXiv:1106.1137.
+[2] D. Batenkov. Stability and super-resolution of generalized spike recovery. arXiv:1409.3137.
+[3] D. Batenkov and N. Diab. Super-resolution of generalized spikes and spectra of confluent Vandermonde matrices. arXiv:2203.11923.
+[4] D. Batenkov, G. Goldman and Y. Yomdin. Super-resolution of near-colliding point sources. arXiv:1904.09186.
+@
+#Prior bound and scope correction
+!8   What follows from Gautschi’s 1963 result
+Gautschi [5, equations 1.1–1.2] bounds the maximum absolute row sum of the inverse confluent Vandermonde matrix. Use nodes s and r, each with multiplicity two. The four columns multiply Aₛ, −Aᵣ, sBₛ and −rBᵣ, since the derivative columns contain jxʲ⁻¹. His Hermite polynomial for s in (3.2) equals 2p(z)/d³ from Section 2.
+After multiplication by d³, the two value-row bounds in that theorem become
+= (1+r)²(2+|3s−r|),       (1+s)²(2+3r−s).
+The derivative-row terms are bounded by 8 after scaling because d < 1 and each node is below one. For the first value row |3s−r| ≤ 2. For the second, (1+s)²(5−s) is increasing on [0,1] and ends at 16. Hence the scaled inverse norm is at most 16. An input bounded by 2ε yields (2), also for vector data by the triangle inequality. The universal upper estimate is therefore a corollary of earlier work.
+A maximum row sum by itself does not settle the simultaneous lower constraints on both intercepts. For u ≥ 0 the two signed coefficient rows can be saturated together. For u < 0 the scalar and Hilbert optimizations in Section 4 differ. These distinctions are the focus for further prior-art review.
+!9   Why the infimum matters
+For general infinite-dimensional norms an extremizer can fail to exist. Choose r = 0.7 and s = 0.2, so 0 < −u < v. Take the square-summable direct sum of real two-dimensional spaces with p-norms p = 1 + 1/n, n ≥ 1. This space is strictly convex by strict convexity in each component and the outer Euclidean sum.
+In component n take Z = T times the first coordinate vector and w the second. As n grows the smaller norm tends to T + |u|, the triangle upper bound. Attaining it would require Z = Tw with w of norm one by strict convexity. But then the other norm is T − v. Thus the infimum budget need not be feasible. The scalar and Hilbert constructions still attain their thresholds.
+!Reference
+[5] W. Gautschi. On inverses of Vandermonde and confluent Vandermonde matrices. II. Numerische Mathematik 5 (1963), 425–430.
