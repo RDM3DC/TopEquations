@@ -1,0 +1,523 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "cadquery": "2.8.0",
+    "zstd": "1.5.7"
+  },
+  "models": {
+    "flange": {
+      "vertices": 3380,
+      "triangles": 3392,
+      "fine_vertices": 12620,
+      "fine_triangles": 12632,
+      "sha256": "9e0e7ac6ca1924f8bdf3033509c5b65ff8ffb29a7631f318b70c3263f7ed2e95",
+      "solid_valid": true
+    },
+    "bracket": {
+      "vertices": 1400,
+      "triangles": 1388,
+      "fine_vertices": 5096,
+      "fine_triangles": 5084,
+      "sha256": "1f52e87ef8d6707fe5f225db547c99418fc81b8d9e90a59f8e1f794adb01ed9e",
+      "solid_valid": true
+    },
+    "pulley": {
+      "vertices": 2028,
+      "triangles": 2016,
+      "fine_vertices": 7572,
+      "fine_triangles": 7560,
+      "sha256": "bd547b5670be6b7b8241d68d962f03df4b7a5870834d262fc4b3bb04ba3de065",
+      "solid_valid": true
+    }
+  },
+  "exact_frame_checks": 1215,
+  "raw_bytes": 6626268,
+  "totals": {
+    "zip": {
+      "bytes": 2107499,
+      "encode_ms": 358.1056,
+      "decode_ms": 19.9275,
+      "discovery_ms": 0
+    },
+    "zstd_stream": {
+      "bytes": 1695480,
+      "encode_ms": 25.0541,
+      "decode_ms": 6.45,
+      "discovery_ms": 0
+    },
+    "zstd_frames": {
+      "bytes": 2198847,
+      "encode_ms": 27.929,
+      "decode_ms": 8.5077,
+      "discovery_ms": 0
+    },
+    "delta": {
+      "bytes": 1674795,
+      "encode_ms": 47.471,
+      "decode_ms": 7.7887,
+      "discovery_ms": 0
+    },
+    "transform": {
+      "bytes": 1478828,
+      "encode_ms": 63.9816,
+      "decode_ms": 8.1102,
+      "discovery_ms": 9.9514
+    }
+  },
+  "rows": [
+    {
+      "model": "flange",
+      "regime": "rigid",
+      "raw_bytes": 731484,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 193857,
+          "encode_ms": 29.9108,
+          "decode_ms": 1.8152,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 74536,
+          "encode_ms": 1.4203,
+          "decode_ms": 0.4389,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 209894,
+          "encode_ms": 2.4039,
+          "decode_ms": 0.8667,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 74572,
+          "encode_ms": 3.531,
+          "decode_ms": 0.5474,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 1,
+            "D": 8
+          }
+        },
+        "transform": {
+          "bytes": 24311,
+          "encode_ms": 6.2151,
+          "decode_ms": 0.7076,
+          "discovery_ms": 1.6163,
+          "modes": {
+            "R": 1,
+            "T": 8
+          }
+        }
+      }
+    },
+    {
+      "model": "flange",
+      "regime": "local_edit",
+      "raw_bytes": 731484,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 199360,
+          "encode_ms": 47.4867,
+          "decode_ms": 2.4365,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 76019,
+          "encode_ms": 1.6059,
+          "decode_ms": 0.4582,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 210780,
+          "encode_ms": 2.4951,
+          "decode_ms": 0.8159,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 76069,
+          "encode_ms": 3.3281,
+          "decode_ms": 0.5949,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 1,
+            "D": 8
+          }
+        },
+        "transform": {
+          "bytes": 25559,
+          "encode_ms": 7.1329,
+          "decode_ms": 0.7238,
+          "discovery_ms": 1.8237,
+          "modes": {
+            "R": 1,
+            "T": 8
+          }
+        }
+      }
+    },
+    {
+      "model": "flange",
+      "regime": "reordered_remesh",
+      "raw_bytes": 1840284,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 704786,
+          "encode_ms": 115.1642,
+          "decode_ms": 6.412,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 709531,
+          "encode_ms": 9.8846,
+          "decode_ms": 2.3168,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 693379,
+          "encode_ms": 8.4678,
+          "decode_ms": 2.2506,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 693379,
+          "encode_ms": 15.9269,
+          "decode_ms": 2.2988,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "transform": {
+          "bytes": 693379,
+          "encode_ms": 17.215,
+          "decode_ms": 2.2107,
+          "discovery_ms": 0.2597,
+          "modes": {
+            "R": 9
+          }
+        }
+      }
+    },
+    {
+      "model": "bracket",
+      "regime": "rigid",
+      "raw_bytes": 301212,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 75988,
+          "encode_ms": 13.093,
+          "decode_ms": 0.6896,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 28586,
+          "encode_ms": 0.4486,
+          "decode_ms": 0.1824,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 79979,
+          "encode_ms": 1.06,
+          "decode_ms": 0.4339,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 28461,
+          "encode_ms": 1.6468,
+          "decode_ms": 0.3011,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 1,
+            "D": 8
+          }
+        },
+        "transform": {
+          "bytes": 9387,
+          "encode_ms": 3.7928,
+          "decode_ms": 0.4033,
+          "discovery_ms": 1.6691,
+          "modes": {
+            "R": 1,
+            "T": 8
+          }
+        }
+      }
+    },
+    {
+      "model": "bracket",
+      "regime": "local_edit",
+      "raw_bytes": 301212,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 78237,
+          "encode_ms": 13.8991,
+          "decode_ms": 0.7833,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 30371,
+          "encode_ms": 0.546,
+          "decode_ms": 0.1807,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 81182,
+          "encode_ms": 1.3297,
+          "decode_ms": 0.4545,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 29351,
+          "encode_ms": 1.8074,
+          "decode_ms": 0.6737,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 1,
+            "D": 8
+          }
+        },
+        "transform": {
+          "bytes": 9996,
+          "encode_ms": 3.5298,
+          "decode_ms": 0.5216,
+          "discovery_ms": 1.4448,
+          "modes": {
+            "R": 1,
+            "T": 8
+          }
+        }
+      }
+    },
+    {
+      "model": "bracket",
+      "regime": "reordered_remesh",
+      "raw_bytes": 744732,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 248022,
+          "encode_ms": 38.1672,
+          "decode_ms": 2.1391,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 280343,
+          "encode_ms": 3.6164,
+          "decode_ms": 0.9097,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 276885,
+          "encode_ms": 3.0667,
+          "decode_ms": 0.9156,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 276885,
+          "encode_ms": 5.8534,
+          "decode_ms": 0.9474,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "transform": {
+          "bytes": 276885,
+          "encode_ms": 6.0769,
+          "decode_ms": 0.9466,
+          "discovery_ms": 0.1243,
+          "modes": {
+            "R": 9
+          }
+        }
+      }
+    },
+    {
+      "model": "pulley",
+      "regime": "rigid",
+      "raw_bytes": 436860,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 109139,
+          "encode_ms": 17.8401,
+          "decode_ms": 1.0126,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 41864,
+          "encode_ms": 0.694,
+          "decode_ms": 0.2997,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 115554,
+          "encode_ms": 1.6715,
+          "decode_ms": 0.5114,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 40528,
+          "encode_ms": 1.9628,
+          "decode_ms": 0.3627,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 1,
+            "D": 8
+          }
+        },
+        "transform": {
+          "bytes": 12303,
+          "encode_ms": 4.0991,
+          "decode_ms": 0.5383,
+          "discovery_ms": 1.3689,
+          "modes": {
+            "R": 1,
+            "T": 8
+          }
+        }
+      }
+    },
+    {
+      "model": "pulley",
+      "regime": "local_edit",
+      "raw_bytes": 436860,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 112023,
+          "encode_ms": 19.0129,
+          "decode_ms": 1.1813,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 43731,
+          "encode_ms": 0.7661,
+          "decode_ms": 0.2542,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 117351,
+          "encode_ms": 1.3774,
+          "decode_ms": 0.5061,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 41707,
+          "encode_ms": 2.156,
+          "decode_ms": 0.418,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 1,
+            "D": 8
+          }
+        },
+        "transform": {
+          "bytes": 13165,
+          "encode_ms": 4.3217,
+          "decode_ms": 0.5012,
+          "discovery_ms": 1.5073,
+          "modes": {
+            "R": 1,
+            "T": 8
+          }
+        }
+      }
+    },
+    {
+      "model": "pulley",
+      "regime": "reordered_remesh",
+      "raw_bytes": 1102140,
+      "frames": 9,
+      "codecs": {
+        "zip": {
+          "bytes": 386087,
+          "encode_ms": 63.5316,
+          "decode_ms": 3.4579,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_stream": {
+          "bytes": 410499,
+          "encode_ms": 6.0722,
+          "decode_ms": 1.4094,
+          "discovery_ms": 0,
+          "modes": {}
+        },
+        "zstd_frames": {
+          "bytes": 413843,
+          "encode_ms": 6.0569,
+          "decode_ms": 1.753,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "delta": {
+          "bytes": 413843,
+          "encode_ms": 11.2586,
+          "decode_ms": 1.6447,
+          "discovery_ms": 0,
+          "modes": {
+            "R": 9
+          }
+        },
+        "transform": {
+          "bytes": 413843,
+          "encode_ms": 11.5983,
+          "decode_ms": 1.5571,
+          "discovery_ms": 0.1373,
+          "modes": {
+            "R": 9
+          }
+        }
+      }
+    }
+  ]
+}
