@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "tolerance": 1e-10,
+  "sphere_samples": 10008,
+  "chart_transition_checks": 26003,
+  "path_samples": 8192,
+  "matched_hysteresis_checks": 8192,
+  "min_best_three": 0.8164965809277261,
+  "min_best_two": 0.7071067811865475,
+  "defect_indices": [
+    0.9999999999999999,
+    0.9999999999999999
+  ],
+  "index_sum": 1.9999999999999998,
+  "errors": {
+    "projector": 4.440892098500626e-16,
+    "tangent": 1.6653345369377348e-16,
+    "orthonormal": 8.881784197001252e-16,
+    "vector_transition": 6.661338147750939e-16,
+    "matrix_transition": 3.608224830031759e-16,
+    "rollback": 1.3322676295501878e-15,
+    "transition_cocycle": 9.992007221626409e-16,
+    "defect_index": 1.1102230246251565e-16,
+    "holonomy_polygon": 3.4883887728134354e-14,
+    "holonomy_refinement": 0
+  },
+  "paths": [
+    {
+      "type": "seam_jitter",
+      "greedy_switches": 243,
+      "memory_switches": 0,
+      "conventional_hysteresis_switches": 0,
+      "min_memory_magnitude": 0.8601579703716868,
+      "min_fixed_z_magnitude": 0.7106690545187014
+    },
+    {
+      "type": "great_circle",
+      "greedy_switches": 2,
+      "memory_switches": 1,
+      "conventional_hysteresis_switches": 1,
+      "min_memory_magnitude": 0.7509325873858143,
+      "min_fixed_z_magnitude": 0
+    },
+    {
+      "type": "latitude",
+      "greedy_switches": 4,
+      "memory_switches": 4,
+      "conventional_hysteresis_switches": 4,
+      "min_memory_magnitude": 0.7501472367003766,
+      "min_fixed_z_magnitude": 0.7999999999999998
+    },
+    {
+      "type": "mixed",
+      "greedy_switches": 32,
+      "memory_switches": 18,
+      "conventional_hysteresis_switches": 18,
+      "min_memory_magnitude": 0.7502401400925771,
+      "min_fixed_z_magnitude": 0.3814809689151912
+    }
+  ],
+  "loops": [
+    {
+      "z": 0.2,
+      "segments": 64,
+      "polygon_error": 6.432490598706546e-16,
+      "smooth_latitude_error": 0.0009698247971356759
+    },
+    {
+      "z": 0.2,
+      "segments": 256,
+      "polygon_error": 9.525033256871907e-15,
+      "smooth_latitude_error": 0.00006056256349460319
+    },
+    {
+      "z": 0.2,
+      "segments": 1024,
+      "polygon_error": 3.4883887728134354e-14,
+      "smooth_latitude_error": 0.0000037849592968479527
+    },
+    {
+      "z": 0.5,
+      "segments": 64,
+      "polygon_error": 2.220446049250313e-15,
+      "smooth_latitude_error": 0.0018936134577351993
+    },
+    {
+      "z": 0.5,
+      "segments": 256,
+      "polygon_error": 2.6645352591003757e-15,
+      "smooth_latitude_error": 0.00011828401216407158
+    },
+    {
+      "z": 0.5,
+      "segments": 1024,
+      "polygon_error": 1.5987211554602254e-14,
+      "smooth_latitude_error": 0.000007392489826507643
+    },
+    {
+      "z": 0.8,
+      "segments": 64,
+      "polygon_error": 6.661338147750939e-16,
+      "smooth_latitude_error": 0.0014534750146404374
+    },
+    {
+      "z": 0.8,
+      "segments": 256,
+      "polygon_error": 1.7763568394002505e-15,
+      "smooth_latitude_error": 0.00009083892003691751
+    },
+    {
+      "z": 0.8,
+      "segments": 1024,
+      "polygon_error": 1.176836406102666e-14,
+      "smooth_latitude_error": 0.000005677419685268248
+    }
+  ],
+  "novelty_gate": "FAIL: conventional chart hysteresis matches every selection; projector, gauge and holonomy are standard geometry"
+}
