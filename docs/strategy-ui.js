@@ -4,6 +4,7 @@ function launchStrategyLab() {
   const el=(tag,txt)=>{const node=document.createElement(tag); if(txt!==undefined) node.textContent=txt; return node}
   const ns='http://www.w3.org/2000/svg'
   let instance=null, bench=null, custom=null, selected='', source=null, studyResult=null, version=0
+  let connections=()=>{}
   function setSizes() {
     const tsp=$('Problem').value==='TSP', size=$('Size')
     size.replaceChildren()
@@ -73,6 +74,7 @@ function launchStrategyLab() {
       body.append(tr)
     }
     drawSelected(known)
+    connections()
   }
   function svgElement(tag, attrs, txt) {
     const node=document.createElementNS(ns,tag)
@@ -180,6 +182,61 @@ function launchStrategyLab() {
   }
   $('StudyExport').onclick=()=>{
     if(studyResult) save({format:'math-atlas-strategy-study-v1',...studyResult},'math-atlas-'+studyResult.problem.toLowerCase()+'-study.json')
+  }
+  if(typeof window!=='undefined' && typeof strategyLinks18==='function'){
+    const links=strategyLinks18(), cache={}
+    const label=r=>r[0]+' · '+(r[1]==='__exact'?'Exact solver':r[1])
+    function go(r){
+      if(r[0]!==bench.problem){
+        cache[bench.problem]={instance,source,custom,size:$('Size').value,seed:$('Seed').value}
+        const old=cache[r[0]]
+        $('Problem').value=r[0]
+        setSizes()
+        custom=old?.custom||null
+        if(old){
+          $('Size').value=old.size
+          $('Seed').value=old.seed
+          if(old.source.layout)$('Layout').value=old.source.layout
+          if(old.source.capacity)$('Capacity').value=String(old.source.capacity)
+        }
+        run()
+      }
+      if(bench.problem!==r[0])return
+      if(r[1]==='__exact'&&!bench.exact){$('Exact').checked=true; run()}
+      selected=r[1]
+      draw()
+      document.getElementById('strategies17').open=true
+      $('Detail').scrollIntoView({block:'center'})
+    }
+    window.openStrategy18=go
+    connections=()=>{
+      const box=$('Links'), current=links.find(r=>r[0]===bench.problem&&r[1]===selected)
+      const [problem,name,family,topic,why,[id,proposal]]=current
+      box.replaceChildren(el('small','Connections · '+family),el('h3',label(current)))
+      function button(title,action){
+        const b=el('button',title); b.type='button'; b.onclick=action; box.append(b)
+      }
+      button('Math · '+topic,()=>{
+        field.value=query.value=''; kind.value='All'; showAtlasSelection(topic)
+      })
+      box.append(el('p',why))
+      button('Proposed use · '+goals15[id][0],()=>{
+        document.getElementById('goals15').open=true
+        window.chooseGoal18(id)
+      })
+      box.append(el('p',proposal),el('strong','Related methods'))
+      const group=el('div'); box.append(group)
+      const related=links.filter(r=>r!==current&&(r[2]===family||
+        (r[0]===problem&&(name==='__exact'||r[1]==='__exact'||r[5][0]===id||
+        [name,r[1]].every(n=>['Value per weight','Best of ratio or single'].includes(n))))))
+      for(const r of related){
+        const why=r[2]===family?family:r[1]==='__exact'||name==='__exact'?'Exact comparison':
+          r[5][0]===id?'Shared goal':'Uses ratio greedy'
+        button(label(r)+' · '+why,()=>go(r))
+      }
+    }
+    render(panel.querySelector('h2')?.textContent)
+    document.getElementById('order15').onchange()
   }
   setSizes(); run()
 }
