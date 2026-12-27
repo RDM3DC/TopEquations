@@ -5,15 +5,8 @@
     {
       "type": "missing_certificates",
       "severity": "warn",
-      "message": "21 equations have no certificate",
+      "message": "14 equations have no certificate",
       "ids": [
-        "eq-adaptive-expansion-and-shear-rate",
-        "eq-adaptive-memory-cost-recurrence",
-        "eq-adaptive-memory-uncertainty-hermite-bound",
-        "eq-adaptive-orientation-scale-shape-and-parity",
-        "eq-extended-riemann-hypothesis",
-        "eq-matrix-adaptive-pi-jacobi-transport",
-        "eq-matrix-adaptive-pi-spatial-memory-metric",
         "famous-aharonov-bohm",
         "famous-berry-phase",
         "famous-dirac",
